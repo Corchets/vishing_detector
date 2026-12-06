@@ -2,7 +2,7 @@
 
 > Registro de las fuentes primarias leídas; es la base del marco teórico del informe. Se recortó el
 > 2026-11-28 para dejar solo lo vigente: la versión completa está en el tag
-> [`archivo/pre-informe`](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/docs/investigacion/SINTESIS-ESTADO-DEL-ARTE.md).
+> [`archivo/pre-informe`](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/docs/investigacion/SINTESIS-ESTADO-DEL-ARTE.md).
 
 ## 1. Antecedentes por sistema
 

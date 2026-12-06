@@ -1,11 +1,11 @@
 # Criterio de «legítima dudosa» para el corpus de desarrollo
 
 Fecha: 2026-11-09. Lo preparó un agente a pedido de Mateo Antenucci, para decidir antes de la próxima corrida de
-[#143](https://github.com/Corchets/bitacora_tesis/issues/143) cómo se cuentan las legítimas poco creíbles
+[#143](https://github.com/Corchets/vishing_detector/issues/143) cómo se cuentan las legítimas poco creíbles
 ([`PROPUESTA-SIGUIENTE.md`](../corridas/2026-11-07_alcance-etapa-2/PROPUESTA-SIGUIENTE.md) §3.5, sin commitear).
 
 > **Estado: propuesta sin discutir.** El criterio lo adopta o lo cambia el equipo. La credibilidad de una llamada es un
-> juicio humano ([#145](https://github.com/Corchets/bitacora_tesis/issues/145)): esto solo marca lo que las fuentes
+> juicio humano ([#145](https://github.com/Corchets/vishing_detector/issues/145)): esto solo marca lo que las fuentes
 > externas dicen que una entidad real no hace por teléfono. **No se borra ningún caso:** las dudosas se informan aparte.
 
 ## Para qué

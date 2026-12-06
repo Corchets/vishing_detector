@@ -5,8 +5,8 @@
 - **Estado:** superado por [H10](H10-c-avisa-antes-del-pedido.md).
 - **Evidencia:**
   - [Cuadro de `2026-11-05_tito-2-v4`](../../experiments/slm-directo/corridas/2026-11-05_tito-2-v4/analisis.md#resultados).
-  - [Comentario de Mateo en #51](https://github.com/Corchets/bitacora_tesis/issues/51) del 2026-11-05.
-- **Afecta a:** la elección de prompt en [#51](https://github.com/Corchets/bitacora_tesis/issues/51).
+  - [Comentario de Mateo en #51](https://github.com/Corchets/vishing_detector/issues/51) del 2026-11-05.
+- **Afecta a:** la elección de prompt en [#51](https://github.com/Corchets/vishing_detector/issues/51).
 
 ## Qué encontramos
 

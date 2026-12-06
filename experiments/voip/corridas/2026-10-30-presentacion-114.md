@@ -5,8 +5,8 @@
 Comprobar que al terminar o reconectar el panel la Presentación conserva una
 escena coherente con texto y detecciones, y que las fallas de captura, conexión
 o detector se ven sin anunciar una llamada segura. Cuarta entrega de
-[#110](https://github.com/Corchets/bitacora_tesis/issues/110), verificada contra
-[#114](https://github.com/Corchets/bitacora_tesis/issues/114).
+[#110](https://github.com/Corchets/vishing_detector/issues/110), verificada contra
+[#114](https://github.com/Corchets/vishing_detector/issues/114).
 
 Código: `2381e37` más el ajuste de pruebas descripto abajo. Se verificó el HTML
 real de [`panel.html`](../panel.html) con Chrome headless y CDP. Como en las
@@ -53,9 +53,9 @@ python -m unittest discover -s experiments/voip/tests -p 'test_*.py' -q
 
 Capturas con datos sintéticos:
 
-- [Escena final conservada tras reconectar, 1920 × 1080](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/experiments/voip/corridas/2026-10-30-presentacion-114-fin-conservado-1920x1080.png).
-- [Falla de fuente y error del detector, 1920 × 1080](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/experiments/voip/corridas/2026-10-30-presentacion-114-fallo-1920x1080.png).
-- [Notebook, 1366 × 768](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/experiments/voip/corridas/2026-10-30-presentacion-114-notebook-1366x768.png).
+- [Escena final conservada tras reconectar, 1920 × 1080](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/experiments/voip/corridas/2026-10-30-presentacion-114-fin-conservado-1920x1080.png).
+- [Falla de fuente y error del detector, 1920 × 1080](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/experiments/voip/corridas/2026-10-30-presentacion-114-fallo-1920x1080.png).
+- [Notebook, 1366 × 768](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/experiments/voip/corridas/2026-10-30-presentacion-114-notebook-1366x768.png).
 
 ## Límites
 

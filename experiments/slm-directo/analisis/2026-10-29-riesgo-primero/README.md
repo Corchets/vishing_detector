@@ -1,7 +1,7 @@
 # «Riesgo primero»: ¿baja la latencia si el SLM escribe solo el riesgo?
 
 > **Estado: propuesta sin discutir.** Ensayo de desarrollo de Evaristo sobre
-> [#50](https://github.com/Corchets/bitacora_tesis/issues/50). No elige modelo
+> [#50](https://github.com/Corchets/vishing_detector/issues/50). No elige modelo
 > ([D09](../../../../docs/gestion/MAPA-DECISIONES.md#d09--elegir-asr-y-detector)) ni cierra la
 > política de alerta ([D08](../../../../docs/gestion/MAPA-DECISIONES.md#d08--congelar-protocolo-experimental)).
 

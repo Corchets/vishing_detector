@@ -6,8 +6,8 @@ Comprobar que cada evaluación del detector se adjunta a la frase que la
 disparó, que la vista distingue «Analizando», «Sin aviso», «Posible estafa»,
 «No evaluado» y «Error», y que el primer aviso real aparece en el teléfono de la
 persona protegida con motivo y evidencia, sin repetirse al alternar vistas.
-Tercera entrega de [#110](https://github.com/Corchets/bitacora_tesis/issues/110),
-verificada contra [#113](https://github.com/Corchets/bitacora_tesis/issues/113).
+Tercera entrega de [#110](https://github.com/Corchets/vishing_detector/issues/110),
+verificada contra [#113](https://github.com/Corchets/vishing_detector/issues/113).
 
 Código: `33f2c9d` más la corrección de revisión descripta abajo. Se verificó el
 HTML real de [`panel.html`](../panel.html) con Chrome headless y CDP. Como en
@@ -59,11 +59,11 @@ alternancia de vistas.
 
 Capturas con datos sintéticos:
 
-- [Aviso activo, 1920 × 1080](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/experiments/voip/corridas/2026-10-30-presentacion-113-aviso-1920x1080.png).
-- [Notebook, 1366 × 768](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/experiments/voip/corridas/2026-10-30-presentacion-113-notebook-1366x768.png) y
-  [proyección, 1920 × 1080](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/experiments/voip/corridas/2026-10-30-presentacion-113-proyeccion-1920x1080.png):
+- [Aviso activo, 1920 × 1080](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/experiments/voip/corridas/2026-10-30-presentacion-113-aviso-1920x1080.png).
+- [Notebook, 1366 × 768](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/experiments/voip/corridas/2026-10-30-presentacion-113-notebook-1366x768.png) y
+  [proyección, 1920 × 1080](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/experiments/voip/corridas/2026-10-30-presentacion-113-proyeccion-1920x1080.png):
   escena final de una llamada sin aviso, sin tarjeta.
-- [Movimiento reducido, 1920 × 1080](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/experiments/voip/corridas/2026-10-30-presentacion-113-reducido-1920x1080.png).
+- [Movimiento reducido, 1920 × 1080](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/experiments/voip/corridas/2026-10-30-presentacion-113-reducido-1920x1080.png).
 
 ## Límites
 

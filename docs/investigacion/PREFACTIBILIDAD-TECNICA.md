@@ -4,9 +4,9 @@
 
 **Alcance:** prototipo de laboratorio y eventual demo Android
 
-**Issue:** [#24](https://github.com/Corchets/bitacora_tesis/issues/24)
+**Issue:** [#24](https://github.com/Corchets/vishing_detector/issues/24)
 
-> **Nota del 2026-11-21:** [#24](https://github.com/Corchets/bitacora_tesis/issues/24) está cerrado y los capítulos usan estos umbrales como criterio interno del proyecto ([capítulo 3](../tesis/CAP-03-REQUISITOS-Y-ANALISIS.md#33-requisitos-no-funcionales), [capítulo 7](../tesis/CAP-07-VERIFICACION-Y-PRUEBAS.md)).
+> **Nota del 2026-11-21:** [#24](https://github.com/Corchets/vishing_detector/issues/24) está cerrado y los capítulos usan estos umbrales como criterio interno del proyecto ([capítulo 3](../tesis/CAP-03-REQUISITOS-Y-ANALISIS.md#33-requisitos-no-funcionales), [capítulo 7](../tesis/CAP-07-VERIFICACION-Y-PRUEBAS.md)).
 
 Este documento define cómo decidir si el pipeline incremental `audio → ASR → detector → alerta`
 es técnicamente prefactible. Fija umbrales de aceptación; no afirma que los modelos ya los cumplan.

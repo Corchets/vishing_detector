@@ -4,7 +4,7 @@
 - **Tipo:** método
 - **Estado:** vigente
 - **Evidencia:** [conclusiones de `2026-11-04_sin-indicio-150`](../../experiments/slm-directo/corridas/2026-11-04_sin-indicio-150/conclusiones.md#conclusiones), conclusión 1.
-- **Afecta a:** la regla de decisión de [#51](https://github.com/Corchets/bitacora_tesis/issues/51) y la de adopción de [#143](https://github.com/Corchets/bitacora_tesis/issues/143).
+- **Afecta a:** la regla de decisión de [#51](https://github.com/Corchets/vishing_detector/issues/51) y la de adopción de [#143](https://github.com/Corchets/vishing_detector/issues/143).
 
 ## Qué encontramos
 

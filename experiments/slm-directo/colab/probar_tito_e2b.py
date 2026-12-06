@@ -5,7 +5,7 @@ import os, sys, subprocess, pathlib, json, hashlib, time, shutil
 REPO = pathlib.Path('/content/bitacora_tesis')
 COMMIT = '833a3fb5b2330ea3755b60880006a7d49b1e2e1b'
 if not REPO.exists():
-    subprocess.run(['git', 'clone', 'https://github.com/Corchets/bitacora_tesis.git', str(REPO)], check=True)
+    subprocess.run(['git', 'clone', 'https://github.com/Corchets/vishing_detector.git', str(REPO)], check=True)
 subprocess.run(['git', '-C', str(REPO), 'checkout', '--detach', COMMIT], check=True)
 print('Commit:', subprocess.check_output(['git', '-C', str(REPO), 'rev-parse', 'HEAD'], text=True).strip())
 subprocess.run(['nvidia-smi'], check=True)

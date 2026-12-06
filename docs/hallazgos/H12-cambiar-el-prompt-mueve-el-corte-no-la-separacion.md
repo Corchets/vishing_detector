@@ -5,10 +5,10 @@
 - **Estado:** vigente
 - **Evidencia:** [exploración con los conjuntos reales](../../experiments/slm-directo/corridas/2026-11-20_exploracion-reales/analisis.md),
   posterior a la [evaluación final](../../experiments/slm-directo/corridas/2026-11-12_evaluacion-final/analisis.md)
-  de [#52](https://github.com/Corchets/bitacora_tesis/issues/52).
+  de [#52](https://github.com/Corchets/vishing_detector/issues/52).
 - **Afecta a:** el [ADR 0008](../ingenieria/adr/0008-prompt-del-detector-c-consejos.md), que queda como está; los
   resultados y la discusión de la tesis ([capítulo 8](../tesis/CAP-08-RESULTADOS-EXPERIMENTALES.md) y
-  [capítulo 9](../tesis/CAP-09-DISCUSION.md)); y [#176](https://github.com/Corchets/bitacora_tesis/issues/176).
+  [capítulo 9](../tesis/CAP-09-DISCUSION.md)); y [#176](https://github.com/Corchets/vishing_detector/issues/176).
 
 ## Qué encontramos
 
@@ -47,7 +47,7 @@ y 23/33 falsas alarmas (FA).
   coreanas aguantan uno alto; no hay estafas reales argentinas para decidir.
 
 > **Estado: propuesta sin discutir.** Lo que queda por probar no es otro prompt: ajustar el modelo
-> ([#176](https://github.com/Corchets/bitacora_tesis/issues/176)) o un aviso en dos niveles en la app, uno suave con
+> ([#176](https://github.com/Corchets/vishing_detector/issues/176)) o un aviso en dos niveles en la app, uno suave con
 > «riesgo ≥ 0,3» y uno fuerte con «riesgo ≥ 0,5». Las dos son trabajo futuro. `p-niveles` es el único candidato que
 > cambia mucho los conjuntos reales; integrarlo o no lo decide Mateo.
 >

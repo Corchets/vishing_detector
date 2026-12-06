@@ -88,7 +88,7 @@ Las salidas están en [`salida_json_p_tres.txt`](../../prompts/salida_json_p_tre
   Mateo pidió no seguir probando.
 - **La cascada que propuso el crítico:** las reglas de palabras clave marcan el momento, el modelo contesta solo sobre
   la última intervención de OTRA y la app lleva la memoria. Necesita una regla nueva en la app; queda como trabajo futuro.
-- **Leer los logits del primer número** para tener un puntaje continuo. Es [#176](https://github.com/Corchets/bitacora_tesis/issues/176).
+- **Leer los logits del primer número** para tener un puntaje continuo. Es [#176](https://github.com/Corchets/vishing_detector/issues/176).
 
 ## Las dos políticas de aviso
 

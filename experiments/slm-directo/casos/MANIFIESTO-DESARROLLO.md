@@ -1,7 +1,7 @@
 # Manifiesto del corpus de desarrollo
 
 Fecha: 2026-11-09. Lo preparó un agente con las decisiones de Mateo Antenucci del mismo día, para la etapa 3 de
-[#143](https://github.com/Corchets/bitacora_tesis/issues/143), que corre el 2026-11-12.
+[#143](https://github.com/Corchets/vishing_detector/issues/143), que corre el 2026-11-12.
 
 > **Estado: propuesta sin discutir.** Ordena el corpus: dice qué casos cuentan y cuáles quedan aparte o como
 > históricos. **No borra ni cambia ningún caso** (`texto/`, `referencia/`) ni las listas que ya existían. No toca la
@@ -15,7 +15,7 @@ Fecha: 2026-11-09. Lo preparó un agente con las decisiones de Mateo Antenucci d
 2. **Un solo manifiesto de desarrollo** que diga qué cuenta y qué queda como histórico: este archivo y
    [`MANIFIESTO-DESARROLLO.json`](MANIFIESTO-DESARROLLO.json).
 3. **Las estafas sin pedido no llevan una hoja aparte.** La pregunta a/b/c se suma al formulario de #145
-   ([`PREGUNTA-145-ESTAFAS-SIN-PEDIDO.md`](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/docs/corpus/PREGUNTA-145-ESTAFAS-SIN-PEDIDO.md)).
+   ([`PREGUNTA-145-ESTAFAS-SIN-PEDIDO.md`](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/docs/corpus/PREGUNTA-145-ESTAFAS-SIN-PEDIDO.md)).
 
 ## Qué cuenta
 

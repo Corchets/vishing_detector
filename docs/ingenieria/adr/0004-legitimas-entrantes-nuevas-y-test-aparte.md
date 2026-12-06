@@ -3,9 +3,9 @@
 - **Fecha:** 2026-11-06, actualizada el 2026-11-09
 - **Estado:** Aceptada (Mateo Antenucci, por el equipo, 2026-11-09)
 - **Participantes de la discusión:** el equipo, con Mateo Antenucci, en la segunda vuelta de
-  [#143](https://github.com/Corchets/bitacora_tesis/issues/143). Evaristo Villalobo generó las legítimas de desarrollo.
-  Cómo se rehace la reserva se define en [#45](https://github.com/Corchets/bitacora_tesis/issues/45). Se registra en
-  [#151](https://github.com/Corchets/bitacora_tesis/issues/151).
+  [#143](https://github.com/Corchets/vishing_detector/issues/143). Evaristo Villalobo generó las legítimas de desarrollo.
+  Cómo se rehace la reserva se define en [#45](https://github.com/Corchets/vishing_detector/issues/45). Se registra en
+  [#151](https://github.com/Corchets/vishing_detector/issues/151).
 - **Ámbito:** corpus
 
 ## Contexto
@@ -27,13 +27,13 @@ WhatsApp, que en un teléfono real estarían agendados. El sesgo salió del gene
 
 1. **No se sacan casos.** El alcance se aplica en el análisis, con la anotación a ciegas.
 2. **Desarrollo suma 94 legítimas entrantes de números desconocidos:** las 91 de Evaristo, en los lotes `LEG`, `LEG2` y
-   `ENT-L`, y 3 de selección de personal ([PR #155](https://github.com/Corchets/bitacora_tesis/pull/155)).
+   `ENT-L`, y 3 de selección de personal ([PR #155](https://github.com/Corchets/vishing_detector/pull/155)).
 3. **El test es la reserva rehecha:** sus 100 estafas, que ningún detector corrió, y 56 legítimas entrantes nuevas.
    Las 56 se generaron a ciegas el 2026-11-07, con un largo parecido al de las estafas y sin reescribir casos de
    desarrollo (`legitimas-entrantes-test.jsonl`). El test queda en `laboratorio-luciano`, con la reserva, y no entra en
    `laboratorio-main`.
 4. **Antes de correr nada, un agente distinto del detector corrige el test** con la guía de
-   [#145](https://github.com/Corchets/bitacora_tesis/issues/145), sin ver prompts ni resultados. El equipo lee una
+   [#145](https://github.com/Corchets/vishing_detector/issues/145), sin ver prompts ni resultados. El equipo lee una
    muestra, y después el test se congela con SHA-256.
 
 La evaluación final se informa en dos partes. La principal es dentro del alcance, con las estafas de la reserva y las
@@ -46,7 +46,7 @@ legítimas nuevas de test. Aparte se informan las 100 legítimas viejas de la re
 | Medir dentro del alcance con lo que hay | No hay que generar nada | En desarrollo hay 7 legítimas: una falsa alarma vale 14 puntos | Las cifras no se pueden defender |
 | Seguir midiendo sin alcance | Se compara con las corridas anteriores | Mide otro producto: las consultas que inicia la persona dominan las falsas alarmas | Queda como vista aparte |
 | La reserva tal cual como test | No hay que generar otro lote | Tiene 26 legítimas entrantes, casi todas de contactos | Hace falta un lote nuevo |
-| Llamadas reales o un corpus externo | No salen de nuestro generador | Las reales piden consentimiento, y las externas ([#144](https://github.com/Corchets/bitacora_tesis/issues/144)) no traen legítimas difíciles | #144 queda como prueba de generalización |
+| Llamadas reales o un corpus externo | No salen de nuestro generador | Las reales piden consentimiento, y las externas ([#144](https://github.com/Corchets/vishing_detector/issues/144)) no traen legítimas difíciles | #144 queda como prueba de generalización |
 
 ## Consecuencias
 
@@ -55,7 +55,7 @@ legítimas nuevas de test. Aparte se informan las 100 legítimas viejas de la re
   vieron dos:
   - las `LEG` y `LEG2` son más cortas que las estafas;
   - el DNI aparece en el 37 % de las legítimas de Evaristo y en el 7 % de las estafas (R29,
-    [#154](https://github.com/Corchets/bitacora_tesis/issues/154)).
+    [#154](https://github.com/Corchets/vishing_detector/issues/154)).
 
   Por eso los resultados de desarrollo se informan por lote.
 - Las corridas anteriores sobre los 150 casos se leen como «sin alcance».
@@ -69,4 +69,4 @@ legítimas nuevas de test. Aparte se informan las 100 legítimas viejas de la re
 - [`alcance-desarrollo.json`](../../../experiments/slm-directo/casos/alcance-desarrollo.json): regla y conteo de
   desarrollo. La anotación de la reserva va por #45.
 - [Diseño de corpus_v2](../../../experiments/slm-directo/casos/DISENO-CORPUS-V2.md) y
-  [método del corpus, §9](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/docs/corpus/METODO-CREACION-CORPUS.md#9-división-de-datos).
+  [método del corpus, §9](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/docs/corpus/METODO-CREACION-CORPUS.md#9-división-de-datos).

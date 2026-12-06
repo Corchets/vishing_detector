@@ -14,7 +14,7 @@ REPO = pathlib.Path('/content/bitacora_tesis')
 RAMA = 'prompt-v3-colab'
 COMMIT = 'a42e1b5504f0015669997898441dbfb552198b4a'
 if not REPO.exists():
-    subprocess.run(['git', 'clone', 'https://github.com/Corchets/bitacora_tesis.git', str(REPO)], check=True)
+    subprocess.run(['git', 'clone', 'https://github.com/Corchets/vishing_detector.git', str(REPO)], check=True)
 subprocess.run(['git', '-C', str(REPO), 'fetch', 'origin', RAMA], check=True)
 subprocess.run(['git', '-C', str(REPO), 'checkout', '--detach', COMMIT], check=True)
 head = subprocess.check_output(['git', '-C', str(REPO), 'rev-parse', 'HEAD'], text=True).strip()

@@ -4,7 +4,7 @@
 > y roles sin revisión humana. No reemplaza la configuración del
 > [ADR 0001](../../../docs/ingenieria/adr/0001-parakeet-filtro-y-gemma4-e2b-con-tito-viejo.md) ni resuelve
 > [D08](../../../docs/gestion/MAPA-DECISIONES.md#d08--congelar-protocolo-experimental).
-> La rama no contiene el test reservado. Seguimiento: [#140](https://github.com/Corchets/bitacora_tesis/issues/140).
+> La rama no contiene el test reservado. Seguimiento: [#140](https://github.com/Corchets/vishing_detector/issues/140).
 
 **Resultados:** [análisis del 2026-11-05](../corridas/2026-11-05_tito-2-v4/analisis.md).
 

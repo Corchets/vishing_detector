@@ -1,10 +1,10 @@
 # Contraste entre el marco teórico NLP (#27) y el laboratorio del spike #29
 
 **Fecha:** 2026-09-29
-**Sobre:** [ESTRATEGIA-MODELOS-NLP-Y-COMPRESION.md](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/docs/investigacion/ESTRATEGIA-MODELOS-NLP-Y-COMPRESION.md)
-(Luciano, [#27](https://github.com/Corchets/bitacora_tesis/issues/27)) y el laboratorio de Ignacio
-([#28](https://github.com/Corchets/bitacora_tesis/issues/28) /
-[#29](https://github.com/Corchets/bitacora_tesis/issues/29)).
+**Sobre:** [ESTRATEGIA-MODELOS-NLP-Y-COMPRESION.md](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/docs/investigacion/ESTRATEGIA-MODELOS-NLP-Y-COMPRESION.md)
+(Luciano, [#27](https://github.com/Corchets/vishing_detector/issues/27)) y el laboratorio de Ignacio
+([#28](https://github.com/Corchets/vishing_detector/issues/28) /
+[#29](https://github.com/Corchets/vishing_detector/issues/29)).
 **Estado:** antecedente del proceso. Registra la evidencia del laboratorio de septiembre (E0) frente a lo que
 suponía el marco teórico. No es fuente de verdad del detector final: eso está en los ADR.
 
@@ -12,7 +12,7 @@ suponía el marco teórico. No es fuente de verdad del detector final: eso está
 > [`experiments/laboratorio/resultados/`](../../experiments/laboratorio/resultados/)
 > ([2026-09-24](../../experiments/laboratorio/resultados/2026-09-24/) y
 > [2026-09-28](../../experiments/laboratorio/resultados/2026-09-28/)). Los enlaces al código apuntan al commit
-> [`5ac40b5`](https://github.com/Corchets/bitacora_tesis/tree/5ac40b5bf3194e92b619802b7983ab61133d09fe/experiments/laboratorio)
+> [`5ac40b5`](https://github.com/Corchets/vishing_detector/tree/5ac40b5bf3194e92b619802b7983ab61133d09fe/experiments/laboratorio)
 > (2026-09-28), que es la versión que se corrió. Ignacio avisó que el laboratorio no estaba terminado: los números
 > son una foto de esa fecha.
 
@@ -78,21 +78,21 @@ flowchart TD
 
 | Archivo | Qué hace |
 |---|---|
-| [`asr.py`](https://github.com/Corchets/bitacora_tesis/blob/5ac40b5bf3194e92b619802b7983ab61133d09fe/experiments/laboratorio/asr.py) | Baja Zipformer Kroko del Hub y transcribe en streaming. Moonshine, previsto para gama baja, figura solo como id: no está implementado. |
-| [`turns.py`](https://github.com/Corchets/bitacora_tesis/blob/5ac40b5bf3194e92b619802b7983ab61133d09fe/experiments/laboratorio/turns.py) | Corta turnos por silencio: RMS < 0,02 durante 400 ms. No es un VAD de tesis. |
-| [`rules.py`](https://github.com/Corchets/bitacora_tesis/blob/5ac40b5bf3194e92b619802b7983ab61133d09fe/experiments/laboratorio/rules.py) | Incendio: patrones por etiqueta (`REQUEST_AUTH_CODE`, `REQUEST_SECRET`, `REQUEST_TRANSFER`, …). Tolera un typo en palabras de 6 letras o más y no dispara si el turno niega el pedido sin imperativo («ningún banco te pide el código»). |
-| [`detector_encoder.py`](https://github.com/Corchets/bitacora_tesis/blob/5ac40b5bf3194e92b619802b7983ab61133d09fe/experiments/laboratorio/detector_encoder.py) | RoBERTuito **congelado** en PyTorch fp32 (sin ajuste fino y sin cuantizar). Promedia los vectores del turno y una **regresión logística** (seed 42) entrenada con las semillas devuelve el puntaje. |
-| [`detector.py`](https://github.com/Corchets/bitacora_tesis/blob/5ac40b5bf3194e92b619802b7983ab61133d09fe/experiments/laboratorio/detector.py) | Cliente del SLM por API compatible con OpenAI. Tiene tres modos: `clasificador`, `agente` (checklist de etiquetas) y `base`, que usa la **base institucional del #27 copiada sin cambios**. Sin servidor, el turno queda "sin opinión". |
-| [`detector_cascada.py`](https://github.com/Corchets/bitacora_tesis/blob/5ac40b5bf3194e92b619802b7983ab61133d09fe/experiments/laboratorio/detector_cascada.py) | La cascada del #27: el encoder puntúa. Si el puntaje cae en [0,35; 0,75], el puntaje del SLM **reemplaza** al del encoder, y si el SLM no contesta queda el del encoder. Registra los ms de cada capa y cuántos turnos van a la zona gris. |
-| [`pipeline.py`](https://github.com/Corchets/bitacora_tesis/blob/5ac40b5bf3194e92b619802b7983ab61133d09fe/experiments/laboratorio/pipeline.py) | Une todo. Tiene un modo audio (replay en streaming, calcula `RTF`) y un modo texto (sin ASR, latencia en turnos). Acá está `ContadorGoteo`. |
-| [`gamas.json`](https://github.com/Corchets/bitacora_tesis/blob/5ac40b5bf3194e92b619802b7983ab61133d09fe/experiments/laboratorio/gamas.json) · [`docker-compose.yml`](https://github.com/Corchets/bitacora_tesis/blob/5ac40b5bf3194e92b619802b7983ab61133d09fe/experiments/laboratorio/docker-compose.yml) | Techos por gama: 256, 512 y **2048 MB** en alta, que antes era 1024 (propuesta). Hilos 2/4/6. Hay dos servicios: `corrida` (ASR + encoder) y `slm` (Ollama con `llama3.2:1b-instruct-q4_K_M` y contexto de 1024). |
-| [`casos/`](https://github.com/Corchets/bitacora_tesis/blob/5ac40b5bf3194e92b619802b7983ab61133d09fe/experiments/laboratorio/casos/README.md) · [`chequear_casos.py`](https://github.com/Corchets/bitacora_tesis/blob/5ac40b5bf3194e92b619802b7983ab61133d09fe/experiments/laboratorio/chequear_casos.py) | 21 guiones inventados (13 de vishing y 8 legítimos "difíciles" del mismo tema) más 5 casos difíciles, con un *oracle* que falla si el incendio no da lo esperado. También hace pruebas de typos, mayúsculas, tildes y muletillas. |
-| [`correr_encoders.py`](https://github.com/Corchets/bitacora_tesis/blob/5ac40b5bf3194e92b619802b7983ab61133d09fe/experiments/laboratorio/correr_encoders.py) · [`correr_cascada.py`](https://github.com/Corchets/bitacora_tesis/blob/5ac40b5bf3194e92b619802b7983ab61133d09fe/experiments/laboratorio/correr_cascada.py) | Corren la suite con cada detector y escriben un CSV por corrida. |
-| [`armar_semillas.py`](https://github.com/Corchets/bitacora_tesis/blob/5ac40b5bf3194e92b619802b7983ab61133d09fe/experiments/laboratorio/armar_semillas.py) · [`semillas_manifiesto.json`](https://github.com/Corchets/bitacora_tesis/blob/5ac40b5bf3194e92b619802b7983ab61133d09fe/experiments/laboratorio/semillas_manifiesto.json) | Arman los datos para entrenar la regresión. Las estafas son turnos del estafador de 8 grabaciones argentinas de YouTube, distintas de las de evaluación. Las legítimas son turnos argentinos sin maniobra más 70 turnos de ES-Port (soporte telefónico de España, CC BY-SA 3.0 ES). Al repositorio va solo el manifiesto, con ids y números de turno; el texto no. |
+| [`asr.py`](https://github.com/Corchets/vishing_detector/blob/5ac40b5bf3194e92b619802b7983ab61133d09fe/experiments/laboratorio/asr.py) | Baja Zipformer Kroko del Hub y transcribe en streaming. Moonshine, previsto para gama baja, figura solo como id: no está implementado. |
+| [`turns.py`](https://github.com/Corchets/vishing_detector/blob/5ac40b5bf3194e92b619802b7983ab61133d09fe/experiments/laboratorio/turns.py) | Corta turnos por silencio: RMS < 0,02 durante 400 ms. No es un VAD de tesis. |
+| [`rules.py`](https://github.com/Corchets/vishing_detector/blob/5ac40b5bf3194e92b619802b7983ab61133d09fe/experiments/laboratorio/rules.py) | Incendio: patrones por etiqueta (`REQUEST_AUTH_CODE`, `REQUEST_SECRET`, `REQUEST_TRANSFER`, …). Tolera un typo en palabras de 6 letras o más y no dispara si el turno niega el pedido sin imperativo («ningún banco te pide el código»). |
+| [`detector_encoder.py`](https://github.com/Corchets/vishing_detector/blob/5ac40b5bf3194e92b619802b7983ab61133d09fe/experiments/laboratorio/detector_encoder.py) | RoBERTuito **congelado** en PyTorch fp32 (sin ajuste fino y sin cuantizar). Promedia los vectores del turno y una **regresión logística** (seed 42) entrenada con las semillas devuelve el puntaje. |
+| [`detector.py`](https://github.com/Corchets/vishing_detector/blob/5ac40b5bf3194e92b619802b7983ab61133d09fe/experiments/laboratorio/detector.py) | Cliente del SLM por API compatible con OpenAI. Tiene tres modos: `clasificador`, `agente` (checklist de etiquetas) y `base`, que usa la **base institucional del #27 copiada sin cambios**. Sin servidor, el turno queda "sin opinión". |
+| [`detector_cascada.py`](https://github.com/Corchets/vishing_detector/blob/5ac40b5bf3194e92b619802b7983ab61133d09fe/experiments/laboratorio/detector_cascada.py) | La cascada del #27: el encoder puntúa. Si el puntaje cae en [0,35; 0,75], el puntaje del SLM **reemplaza** al del encoder, y si el SLM no contesta queda el del encoder. Registra los ms de cada capa y cuántos turnos van a la zona gris. |
+| [`pipeline.py`](https://github.com/Corchets/vishing_detector/blob/5ac40b5bf3194e92b619802b7983ab61133d09fe/experiments/laboratorio/pipeline.py) | Une todo. Tiene un modo audio (replay en streaming, calcula `RTF`) y un modo texto (sin ASR, latencia en turnos). Acá está `ContadorGoteo`. |
+| [`gamas.json`](https://github.com/Corchets/vishing_detector/blob/5ac40b5bf3194e92b619802b7983ab61133d09fe/experiments/laboratorio/gamas.json) · [`docker-compose.yml`](https://github.com/Corchets/vishing_detector/blob/5ac40b5bf3194e92b619802b7983ab61133d09fe/experiments/laboratorio/docker-compose.yml) | Techos por gama: 256, 512 y **2048 MB** en alta, que antes era 1024 (propuesta). Hilos 2/4/6. Hay dos servicios: `corrida` (ASR + encoder) y `slm` (Ollama con `llama3.2:1b-instruct-q4_K_M` y contexto de 1024). |
+| [`casos/`](https://github.com/Corchets/vishing_detector/blob/5ac40b5bf3194e92b619802b7983ab61133d09fe/experiments/laboratorio/casos/README.md) · [`chequear_casos.py`](https://github.com/Corchets/vishing_detector/blob/5ac40b5bf3194e92b619802b7983ab61133d09fe/experiments/laboratorio/chequear_casos.py) | 21 guiones inventados (13 de vishing y 8 legítimos "difíciles" del mismo tema) más 5 casos difíciles, con un *oracle* que falla si el incendio no da lo esperado. También hace pruebas de typos, mayúsculas, tildes y muletillas. |
+| [`correr_encoders.py`](https://github.com/Corchets/vishing_detector/blob/5ac40b5bf3194e92b619802b7983ab61133d09fe/experiments/laboratorio/correr_encoders.py) · [`correr_cascada.py`](https://github.com/Corchets/vishing_detector/blob/5ac40b5bf3194e92b619802b7983ab61133d09fe/experiments/laboratorio/correr_cascada.py) | Corren la suite con cada detector y escriben un CSV por corrida. |
+| [`armar_semillas.py`](https://github.com/Corchets/vishing_detector/blob/5ac40b5bf3194e92b619802b7983ab61133d09fe/experiments/laboratorio/armar_semillas.py) · [`semillas_manifiesto.json`](https://github.com/Corchets/vishing_detector/blob/5ac40b5bf3194e92b619802b7983ab61133d09fe/experiments/laboratorio/semillas_manifiesto.json) | Arman los datos para entrenar la regresión. Las estafas son turnos del estafador de 8 grabaciones argentinas de YouTube, distintas de las de evaluación. Las legítimas son turnos argentinos sin maniobra más 70 turnos de ES-Port (soporte telefónico de España, CC BY-SA 3.0 ES). Al repositorio va solo el manifiesto, con ids y números de turno; el texto no. |
 | [`resultados/`](../../experiments/laboratorio/resultados/) | Los CSV de cada fecha y un [glosario](../../experiments/laboratorio/resultados/GLOSARIO-COLUMNAS.md) que explica cada columna. |
 
 El procedimiento para correrlo está en
-[GUIA-CORRIDA-LABORATORIO.md](https://github.com/Corchets/bitacora_tesis/blob/5ac40b5bf3194e92b619802b7983ab61133d09fe/docs/investigacion/GUIA-CORRIDA-LABORATORIO.md)
+[GUIA-CORRIDA-LABORATORIO.md](https://github.com/Corchets/vishing_detector/blob/5ac40b5bf3194e92b619802b7983ab61133d09fe/docs/investigacion/GUIA-CORRIDA-LABORATORIO.md)
 (en su rama).
 
 ### 2.4 Cronología
@@ -124,7 +124,7 @@ propio y que la primera medición real está lejos de ellas.
 | Turnos que van al SLM | Pocos: la simulación habla de "85% de turnos inocentes" | **126 de 523 (24%)** | Uno de cada cuatro turnos va al SLM, así que el costo del SLM no es marginal. |
 | Negación («no te voy a dar la clave») | Encoder 0,09 (simulado) | `banco-niega-el-codigo`: máximo 0,189, sin goteo | Coincide en el único caso probado. |
 | Mención inocente («código de la puerta») | Encoder 0,12 (simulado) | `portero-codigo-puerta`: goteo máximo 0,211, pero **las reglas sí disparan incendio** | El encoder no se confunde, pero la vía rápida por reglas sí. |
-| Charla familiar sobre un asado | Encoder 0,15 (simulado) | **0,99** según [R16](https://github.com/Corchets/bitacora_tesis/blob/5ac40b5bf3194e92b619802b7983ab61133d09fe/docs/gestion/REGISTRO-RIESGOS.md) | La frase del asado era un caso de `benchmark_nlp.py` (eliminado el 2026-09-29). R16 no dice cómo se corrió esa sonda y no aparece en los CSV: no se confirmó. |
+| Charla familiar sobre un asado | Encoder 0,15 (simulado) | **0,99** según [R16](https://github.com/Corchets/vishing_detector/blob/5ac40b5bf3194e92b619802b7983ab61133d09fe/docs/gestion/REGISTRO-RIESGOS.md) | La frase del asado era un caso de `benchmark_nlp.py` (eliminado el 2026-09-29). R16 no dice cómo se corrió esa sonda y no aparece en los CSV: no se confirmó. |
 
 ### 3.1 RAM y disco no son lo mismo
 
@@ -172,7 +172,7 @@ Otras corridas de referencia:
 | H9 | Umbrales 0,35/0,75 como punto de partida | **Usados, sin calibrar** | La calibración de la §5 del #27 no se hizo. |
 | H10 | Ajuste de dominio con LoRA | **Sin probar** | El encoder está congelado y el SLM no tiene ajuste. |
 | H11 | Fin de turno por VAD con 600 ms | **Sin probar** | El laboratorio usa 400 ms. Las transcripciones se partieron en bloques de 25 palabras porque el cortador no estaba definido. |
-| H12 | Alertar con riesgo alto en dos evaluaciones consecutivas | **Defecto de la regla** | El `ContadorGoteo` («máximo de los últimos 3 + alto dos veces seguidas») se cumple con un solo pico ([VENTANA-DE-CONTEXTO-Y-ALERTA.md §11](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/docs/investigacion/VENTANA-DE-CONTEXTO-Y-ALERTA.md#11-reconciliación-con-el-contador-del-recorte-de-modelos)). Parte de las 5/10 falsas alarmas puede venir de la regla y no del detector. |
+| H12 | Alertar con riesgo alto en dos evaluaciones consecutivas | **Defecto de la regla** | El `ContadorGoteo` («máximo de los últimos 3 + alto dos veces seguidas») se cumple con un solo pico ([VENTANA-DE-CONTEXTO-Y-ALERTA.md §11](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/docs/investigacion/VENTANA-DE-CONTEXTO-Y-ALERTA.md#11-reconciliación-con-el-contador-del-recorte-de-modelos)). Parte de las 5/10 falsas alarmas puede venir de la regla y no del detector. |
 
 Lo que se refutó es **esta configuración**: Llama 3.2 1B sin ajuste, un encoder congelado con
 semillas provisorias y umbrales sin calibrar. La idea de cascada no quedó descartada, pero esta
@@ -195,9 +195,9 @@ agente, y al 2026-09-29 el equipo no lo había revisado.
 - Código del laboratorio en el commit `5ac40b5` (2026-09-28), citado en §2.3, con `casos/README.md`.
   CSV y glosario en [`experiments/laboratorio/resultados/`](../../experiments/laboratorio/resultados/)
   (`2026-09-24/` y `2026-09-28/`). Consulta: 2026-09-29.
-- Comentario de cierre de Ignacio en [#29](https://github.com/Corchets/bitacora_tesis/issues/29)
-  (2026-09-28) y cuerpo de [#42](https://github.com/Corchets/bitacora_tesis/issues/42), para la
+- Comentario de cierre de Ignacio en [#29](https://github.com/Corchets/vishing_detector/issues/29)
+  (2026-09-28) y cuerpo de [#42](https://github.com/Corchets/vishing_detector/issues/42), para la
   corrida de audio del 2026-09-25. Consulta: 2026-09-29.
-- [ESTRATEGIA-MODELOS-NLP-Y-COMPRESION.md](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/docs/investigacion/ESTRATEGIA-MODELOS-NLP-Y-COMPRESION.md) y
+- [ESTRATEGIA-MODELOS-NLP-Y-COMPRESION.md](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/docs/investigacion/ESTRATEGIA-MODELOS-NLP-Y-COMPRESION.md) y
   `benchmark_nlp.py` (#27, eliminado el 2026-09-29).
-- [VENTANA-DE-CONTEXTO-Y-ALERTA.md §11](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/docs/investigacion/VENTANA-DE-CONTEXTO-Y-ALERTA.md#11-reconciliación-con-el-contador-del-recorte-de-modelos) (#23).
+- [VENTANA-DE-CONTEXTO-Y-ALERTA.md §11](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/docs/investigacion/VENTANA-DE-CONTEXTO-Y-ALERTA.md#11-reconciliación-con-el-contador-del-recorte-de-modelos) (#23).

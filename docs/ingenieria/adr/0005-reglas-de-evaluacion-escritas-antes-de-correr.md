@@ -3,7 +3,7 @@
 - **Fecha:** 2026-11-06
 - **Estado:** aceptada (2026-11-30)
 - **Participantes de la discusión:** Mateo Antenucci, en la segunda vuelta de
-  [#143](https://github.com/Corchets/bitacora_tesis/issues/143). Junta prácticas que el equipo ya aplicaba, como aislar
+  [#143](https://github.com/Corchets/vishing_detector/issues/143). Junta prácticas que el equipo ya aplicaba, como aislar
   cada cambio (Luciano Grosso, 2026-11-04).
 - **Ámbito:** metodología
 
@@ -58,7 +58,7 @@ Para comparar y elegir configuraciones aplicamos estas reglas:
 
 ## Referencias
 
-- [#143](https://github.com/Corchets/bitacora_tesis/issues/143): reglas de elección y de adopción, escritas antes de
+- [#143](https://github.com/Corchets/vishing_detector/issues/143): reglas de elección y de adopción, escritas antes de
   correr.
 - [`FUENTES.md`](../../../experiments/slm-directo/corridas/2026-11-06_puntaje-token-2/FUENTES.md), §2, §4 y §5.
-- [Método del corpus, §9](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/docs/corpus/METODO-CREACION-CORPUS.md#9-división-de-datos).
+- [Método del corpus, §9](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/docs/corpus/METODO-CREACION-CORPUS.md#9-división-de-datos).

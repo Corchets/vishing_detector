@@ -1,7 +1,7 @@
 # Escenarios de las 94 legítimas de desarrollo
 
 Fecha: 2026-11-09. Lo preparó un agente a pedido de Mateo Antenucci, para decidir antes de la próxima corrida de
-[#143](https://github.com/Corchets/bitacora_tesis/issues/143) cómo se cuentan las legítimas repetidas
+[#143](https://github.com/Corchets/vishing_detector/issues/143) cómo se cuentan las legítimas repetidas
 ([`PROPUESTA-SIGUIENTE.md`](../corridas/2026-11-07_alcance-etapa-2/PROPUESTA-SIGUIENTE.md) §3.5, sin commitear).
 
 > **Estado: propuesta sin discutir.** El agrupamiento lo decide el método de #45. Las legítimas las generaron agentes,
@@ -19,7 +19,7 @@ nadie miró resultados de detectores para armarlo.
 
 ## Método
 
-Es el de #45 ([`TEST-ALCANCE.md`](https://github.com/Corchets/bitacora_tesis/blob/laboratorio-luciano/experiments/slm-directo/casos/TEST-ALCANCE.md)
+Es el de #45 ([`TEST-ALCANCE.md`](https://github.com/Corchets/vishing_detector/blob/laboratorio-luciano/experiments/slm-directo/casos/TEST-ALCANCE.md)
 §2, `test_alcance.py` en `laboratorio-luciano`), copiado sin cambios en
 [`corpus_desarrollo.py`](../corpus_desarrollo.py):
 

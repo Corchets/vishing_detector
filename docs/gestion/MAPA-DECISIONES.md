@@ -75,12 +75,12 @@ Las cinco opciones con el detalle técnico se encuentran en [ALTERNATIVAS-CAPTUR
   fraudulentas y legítimas comparables, interpretadas por el equipo o familiares.
 - **Piloto:** 14 conversaciones iniciales, siete de cada clase, con hasta seis
   repeticiones dirigidas por problemas concretos. No fija el tamaño del corpus final.
-- **Fuente:** [método y selección del piloto](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/docs/corpus/METODO-CREACION-CORPUS.md#6-piloto)
+- **Fuente:** [método y selección del piloto](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/docs/corpus/METODO-CREACION-CORPUS.md#6-piloto)
   y [catálogo](../corpus/CATALOGO-ESCENARIOS.csv).
-- **Ejecución:** [primer par #39](https://github.com/Corchets/bitacora_tesis/issues/39)
-  y [piloto completo #54](https://github.com/Corchets/bitacora_tesis/issues/54).
+- **Ejecución:** [primer par #39](https://github.com/Corchets/vishing_detector/issues/39)
+  y [piloto completo #54](https://github.com/Corchets/vishing_detector/issues/54).
   El piloto permite revisar escenarios, calidad de grabación, anotación y costo.
-- **Condiciones operativas (acordadas el 2026-09-24, [PR #35](https://github.com/Corchets/bitacora_tesis/pull/35)):**
+- **Condiciones operativas (acordadas el 2026-09-24, [PR #35](https://github.com/Corchets/vishing_detector/pull/35)):**
   participantes adultos con datos ficticios, consentimiento previo de ambos
   interlocutores, resguardo local a cargo de Mateo, sin permiso de publicar voces.
   Antes de grabar falta completar fuera de Git el domicilio y contacto reales de los consentimientos.
@@ -119,7 +119,7 @@ Las cinco opciones con el detalle técnico se encuentran en [ALTERNATIVAS-CAPTUR
   para un grupo etario. El encuadre vigente de D12 quedó parcial: ver
   [D12](#d12--encuadre-del-foco-en-adultos-mayores).
 - **Contribución defendible (consolidación PR #58):** la arquitectura incremental
-  documentada (capas 3 y 4 del [diseño integrado](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/docs/investigacion/DISENO-INTEGRADO.md)),
+  documentada (capas 3 y 4 del [diseño integrado](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/docs/investigacion/DISENO-INTEGRADO.md)),
   el hueco que deja la patente de Google US 2024/0388655 A1.
 - **Alternativa con modelo por API (JEV), descartada (2026-10-28):**
   no entra en la tesis como modo del sistema: la transcripción no sale del teléfono. La inferencia sigue siendo
@@ -136,9 +136,9 @@ Las cinco opciones con el detalle técnico se encuentran en [ALTERNATIVAS-CAPTUR
 ### D04 — Aprobar preguntas e hipótesis
 
 - **Pregunta:** ¿qué afirmaciones se evaluarán y qué observación podría refutarlas?
-- **Evidencia:** [Plan de Trabajo §5](../propuesta/PLAN-DE-TRABAJO.md#5-preguntas-de-investigación) y [PREGUNTAS-DE-INVESTIGACION.md](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/docs/investigacion/PREGUNTAS-DE-INVESTIGACION.md).
+- **Evidencia:** [Plan de Trabajo §5](../propuesta/PLAN-DE-TRABAJO.md#5-preguntas-de-investigación) y [PREGUNTAS-DE-INVESTIGACION.md](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/docs/investigacion/PREGUNTAS-DE-INVESTIGACION.md).
 - **Salida:** PI1–PI2 aprobadas, evaluación E1 diagnóstica y E2 secundaria.
-  - **2026-11-10 ([#54](https://github.com/Corchets/bitacora_tesis/issues/54)):** E1 queda fuera y se declara como límite en el [protocolo §7.2](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/docs/evaluacion/PROTOCOLO-EXPERIMENTAL.md#72-amenazas-a-la-validez).
+  - **2026-11-10 ([#54](https://github.com/Corchets/vishing_detector/issues/54)):** E1 queda fuera y se declara como límite en el [protocolo §7.2](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/docs/evaluacion/PROTOCOLO-EXPERIMENTAL.md#72-amenazas-a-la-validez).
 - **Estado:** resuelto (2026-09-09).
 - **Candidata nueva (consolidación PR #58):** discutir entre los cuatro agregar
   «cuánto contexto mira el detector» como eje de PI1 (VENTANA §9).
@@ -172,7 +172,7 @@ Las cinco opciones con el detalle técnico se encuentran en [ALTERNATIVAS-CAPTUR
   adjudicar ambigüedades.
 - **Prioridad de revisión planteada por Luciano (2026-11-04):** comprobar si los casos
   son ambiguos o están mal construidos antes de atribuir los errores al prompt o a
-  RoBERTuito. El [panel de lectura](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/experiments/slm-directo/analisis/tablero/revision-casos.html)
+  RoBERTuito. El [panel de lectura](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/experiments/slm-directo/analisis/tablero/revision-casos.html)
   expone diálogos, fichas y dudas originales. Es una hipótesis a contrastar caso por
   caso; no adjudica referencias, no da por probada la causa ni cambia D09.
 - **Para cerrar:** manual probado en una muestra común por los cuatro integrantes,
@@ -188,7 +188,7 @@ D07 precisa cómo observar `T_R` y `T_C`; D08 fija la política que produce `T_A
 ### D08 — Congelar protocolo experimental
 
 - **Pregunta:** ¿cómo se muestrea, divide y evalúa sin fuga de información?
-- **Estado:** resuelta con límites (Mateo, 2026-11-21, al cerrar [#33](https://github.com/Corchets/bitacora_tesis/issues/33)). El protocolo quedó fijado por partes
+- **Estado:** resuelta con límites (Mateo, 2026-11-21, al cerrar [#33](https://github.com/Corchets/vishing_detector/issues/33)). El protocolo quedó fijado por partes
   antes de la evaluación final del 2026-11-19, sin D07 resuelta. El detalle está en la nota del 2026-11-21, al final
   de esta ficha.
 - **Estado anterior (hasta el 2026-11-21):** abierta. Puede prepararse el diseño con el piloto; se congela antes de
@@ -196,15 +196,15 @@ D07 precisa cómo observar `T_R` y `T_C`; D08 fija la política que produce `T_A
 - **Salida:** composición del corpus, particiones, comparadores, política de alerta,
   métricas y criterio de interpretación definidos; test reservado y procedimiento repetible.
 - **Antes de ampliar:** acordar separación de semillas y variantes en
-  [#55](https://github.com/Corchets/bitacora_tesis/issues/55). Ver
-  [método del corpus §9](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/docs/corpus/METODO-CREACION-CORPUS.md#9-división-de-datos).
+  [#55](https://github.com/Corchets/vishing_detector/issues/55). Ver
+  [método del corpus §9](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/docs/corpus/METODO-CREACION-CORPUS.md#9-división-de-datos).
 - **Antes del test:** congelar el protocolo en
-  [#33](https://github.com/Corchets/bitacora_tesis/issues/33): unidades e instantes de evaluación, falsas alarmas,
+  [#33](https://github.com/Corchets/vishing_detector/issues/33): unidades e instantes de evaluación, falsas alarmas,
   referencias temporales, configuración e incertidumbre a informar. Ver
   [METRICAS.md](../evaluacion/METRICAS.md#5-pendientes-para-congelar-la-evaluación).
   Las preguntas caracterizan desempeño; no requieren inventar un umbral de éxito.
-- **Antecedentes:** [ventana y alerta](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/docs/investigacion/VENTANA-DE-CONTEXTO-Y-ALERTA.md)
-  y [diseño integrado](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/docs/investigacion/DISENO-INTEGRADO.md) proponen mecanismos.
+- **Antecedentes:** [ventana y alerta](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/docs/investigacion/VENTANA-DE-CONTEXTO-Y-ALERTA.md)
+  y [diseño integrado](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/docs/investigacion/DISENO-INTEGRADO.md) proponen mecanismos.
   Sus números sintéticos no prueban rendimiento ni congelan el protocolo.
 - **Por fijar antes de medir (consolidación PR #58):** la restricción de falsos
   positivos por revisión (VENTANA §7.1: máximo de llamadas legítimas con alerta y
@@ -213,9 +213,9 @@ D07 precisa cómo observar `T_R` y `T_C`; D08 fija la política que produce `T_A
   franjas de duración.
 - **Evidencia nueva disponible (2026-10-17, material de desarrollo, no test):**
   - Módulo de cálculo según `METRICAS.md` probado en [`experiments/metricas/`](../../experiments/metricas/) y evaluado sobre los 53 casos de `slm-directo` ([`experiments/metricas/salidas/2026-10-17-desarrollo/metricas.md`](../../experiments/metricas/salidas/2026-10-17-desarrollo/metricas.md)); revela alta sensibilidad a falsas alarmas en negativos difíciles (58.3 % en reglas, 62.5 % en Qwen3.5 4B, 33.3 % en 0.8B y 8.3 % en 2B).
-  - Simulación incremental con cola secuencial y política de aviso único implementada en [`experiments/replay/`](../../experiments/replay/) ([#28](https://github.com/Corchets/bitacora_tesis/issues/28)), con corrida de punta a punta sobre ASR de audio sintético TTS ([`experiments/replay/corridas/2026-10-17_e2e-zipformer-reglas-sc_wa_code_01/`](../../experiments/replay/corridas/2026-10-17_e2e-zipformer-reglas-sc_wa_code_01/)).
-  - Cuatro propuestas metodológicas derivadas de literatura para congelar el protocolo experimental en D08 documentadas en [`docs/investigacion/SINTESIS-ESTADO-DEL-ARTE.md §7`](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/docs/investigacion/SINTESIS-ESTADO-DEL-ARTE.md#7-qué-cambia-para-la-evaluación) ([#25](https://github.com/Corchets/bitacora_tesis/issues/25)).
-  - Propuesta de protocolo experimental redactada en [`docs/evaluacion/PROTOCOLO-EXPERIMENTAL.md`](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/docs/evaluacion/PROTOCOLO-EXPERIMENTAL.md) ([#33](https://github.com/Corchets/bitacora_tesis/issues/33)), definiendo unidades de análisis (conversación, actualización), instantes de corte y métricas operativas candidatas; corrida replay E2E evaluada con SLM directo (0.8B y 2B GGUF) sobre audio TTS mono y estéreo ([`experiments/replay/corridas/2026-10-17_RESUMEN-E2E.md`](../../experiments/replay/corridas/2026-10-17_RESUMEN-E2E.md)) y métricas formales temporales en [`experiments/metricas/salidas/2026-10-17-e2e-tts/`](../../experiments/metricas/salidas/2026-10-17-e2e-tts/).
+  - Simulación incremental con cola secuencial y política de aviso único implementada en [`experiments/replay/`](../../experiments/replay/) ([#28](https://github.com/Corchets/vishing_detector/issues/28)), con corrida de punta a punta sobre ASR de audio sintético TTS ([`experiments/replay/corridas/2026-10-17_e2e-zipformer-reglas-sc_wa_code_01/`](../../experiments/replay/corridas/2026-10-17_e2e-zipformer-reglas-sc_wa_code_01/)).
+  - Cuatro propuestas metodológicas derivadas de literatura para congelar el protocolo experimental en D08 documentadas en [`docs/investigacion/SINTESIS-ESTADO-DEL-ARTE.md §7`](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/docs/investigacion/SINTESIS-ESTADO-DEL-ARTE.md#7-qué-cambia-para-la-evaluación) ([#25](https://github.com/Corchets/vishing_detector/issues/25)).
+  - Propuesta de protocolo experimental redactada en [`docs/evaluacion/PROTOCOLO-EXPERIMENTAL.md`](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/docs/evaluacion/PROTOCOLO-EXPERIMENTAL.md) ([#33](https://github.com/Corchets/vishing_detector/issues/33)), definiendo unidades de análisis (conversación, actualización), instantes de corte y métricas operativas candidatas; corrida replay E2E evaluada con SLM directo (0.8B y 2B GGUF) sobre audio TTS mono y estéreo ([`experiments/replay/corridas/2026-10-17_RESUMEN-E2E.md`](../../experiments/replay/corridas/2026-10-17_RESUMEN-E2E.md)) y métricas formales temporales en [`experiments/metricas/salidas/2026-10-17-e2e-tts/`](../../experiments/metricas/salidas/2026-10-17-e2e-tts/).
 
 - **Meta de trabajo propuesta (2026-10-23, Luciano Grosso):** avisar en al menos el 95 %
   de las estafas con a lo sumo 5 % de falsas alarmas en legítimas (95/5). Falta el acuerdo
@@ -267,7 +267,7 @@ D07 precisa cómo observar `T_R` y `T_C`; D08 fija la política que produce `T_A
   separado; seguir probando con pruebas unitarias y recién después congelar la configuración. Primero pidió modificar el detector para
   avisar esas estafas. Al leer los controles planteó que, hasta donde cortan, no hay evidencia suficiente para avisar, y pidió completar
   esas llamadas en la reserva (rama `reserva-sin-cortes`). El 2026-11-07, Luciano y Mateo descartaron esa corrección: las
-  estafas cortadas se escribieron así a propósito, y completarlas ajustaría el test al detector que busca pedidos ([#45](https://github.com/Corchets/bitacora_tesis/issues/45)). El [prompt v5](../../experiments/slm-directo/corridas/2026-11-05_prompt-v5-tito-sin-indicio/analisis.md) no las avisa ni le gana a v4 con una
+  estafas cortadas se escribieron así a propósito, y completarlas ajustaría el test al detector que busca pedidos ([#45](https://github.com/Corchets/vishing_detector/issues/45)). El [prompt v5](../../experiments/slm-directo/corridas/2026-11-05_prompt-v5-tito-sin-indicio/analisis.md) no las avisa ni le gana a v4 con una
   diferencia defendible; la candidata propuesta es v4 con roles, sin indicio y primer aviso. No cierra D07 ni D08: falta
   el acuerdo del equipo, y adoptar otro prompt implica reabrir el [ADR 0001](../ingenieria/adr/0001-parakeet-filtro-y-gemma4-e2b-con-tito-viejo.md).
 - **Nota del 2026-11-21, qué quedó fijado antes del test:**
@@ -275,7 +275,7 @@ D07 precisa cómo observar `T_R` y `T_C`; D08 fija la política que produce `T_A
     ([ADR 0003](../ingenieria/adr/0003-detector-solo-en-entrantes-de-no-agendados.md), aceptado el 2026-11-28).
   - **Corpus y particiones:** legítimas entrantes nuevas y test aparte
     ([ADR 0004](../ingenieria/adr/0004-legitimas-entrantes-nuevas-y-test-aparte.md)). Luciano verificó las particiones el
-    2026-11-11, en [#33](https://github.com/Corchets/bitacora_tesis/issues/33).
+    2026-11-11, en [#33](https://github.com/Corchets/vishing_detector/issues/33).
   - **Reglas para elegir:** escritas antes de correr, con la reserva mirada una sola vez
     ([ADR 0005](../ingenieria/adr/0005-reglas-de-evaluacion-escritas-antes-de-correr.md), aceptado el 2026-11-30).
   - **Política de alerta:** un aviso por llamada, en la primera consulta con riesgo ≥ 0,3
@@ -292,7 +292,7 @@ D07 precisa cómo observar `T_R` y `T_C`; D08 fija la política que produce `T_A
   - Lo de «Por fijar antes de medir» no se usó: ni la persistencia del contador, ni la restricción de falsos positivos
     por revisión, ni las franjas de duración. El aviso es el primer cruce.
   - Los márgenes en segundos no se midieron: la anticipación se informó en líneas.
-  - El [protocolo experimental](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/docs/evaluacion/PROTOCOLO-EXPERIMENTAL.md) sigue como propuesta del 2026-10-17 y no se
+  - El [protocolo experimental](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/docs/evaluacion/PROTOCOLO-EXPERIMENTAL.md) sigue como propuesta del 2026-10-17 y no se
     reescribió con lo de arriba.
   - La referencia del control de desarrollo pasó de un punto a un rango el 2026-11-19, después de una primera pasada
     que cortó antes de tocar el test. Está declarado en el README de la corrida.
@@ -300,7 +300,7 @@ D07 precisa cómo observar `T_R` y `T_C`; D08 fija la política que produce `T_A
 ### D09 — Elegir ASR y detector
 
 - **Pregunta:** ¿qué combinación satisface la calidad y el presupuesto de cómputo?
-- **Ejecución:** [issue #51](https://github.com/Corchets/bitacora_tesis/issues/51).
+- **Ejecución:** [issue #51](https://github.com/Corchets/vishing_detector/issues/51).
 - **Estado:** resuelta (Luciano por el equipo, 2026-11-03). ASR: Parakeet con corte RMS 0,8 s / 0,008
   y filtro Silero. Detector: Tito viejo como compuerta de Gemma 4 E2B. Motivo, alternativas y límites
   en [ADR 0001](../ingenieria/adr/0001-parakeet-filtro-y-gemma4-e2b-con-tito-viejo.md). Se resolvió sin
@@ -308,19 +308,19 @@ D07 precisa cómo observar `T_R` y `T_C`; D08 fija la política que produce `T_A
   reservado, con [D07](#d07--aprobar-taxonomía-y-evento-crítico) y
   [D08](#d08--congelar-protocolo-experimental) todavía abiertas.
 - **Nota del 2026-11-07:** el ADR 0001 ahora fija solo el ASR. Tito se está descartando, y el detector lo fija el
-  ADR 0002 ([#143](https://github.com/Corchets/bitacora_tesis/issues/143)).
-- **Nota del 2026-11-10 ([#152](https://github.com/Corchets/bitacora_tesis/issues/152)):** E2B como ASR transcribe
+  ADR 0002 ([#143](https://github.com/Corchets/vishing_detector/issues/143)).
+- **Nota del 2026-11-10 ([#152](https://github.com/Corchets/vishing_detector/issues/152)):** E2B como ASR transcribe
   peor que Parakeet y más lento sobre el mismo audio TTS, y E2B escuchando directo queda afuera sin medir
   ([corrida](../../experiments/asr-local/corridas/2026-11-10_152-opcion-b-e2b-transcribe/resumen.md)).
   > **Estado: propuesta sin discutir.** Seguir con Parakeet; se decide en la reunión del equipo del 2026-11-11.
-- **Nota del 2026-11-11 ([#51](https://github.com/Corchets/bitacora_tesis/issues/51)):** el detector queda fijado en el
+- **Nota del 2026-11-11 ([#51](https://github.com/Corchets/vishing_detector/issues/51)):** el detector queda fijado en el
   [ADR 0002](../ingenieria/adr/0002-detector-gemma4-e2b-solo-con-prompt-c-premisa.md): Gemma 4 E2B solo, sin Tito, con
   `c-premisa-corte-riesgo`, aviso con riesgo ≥ 0,3 y consulta solo en las líneas de OTRA. La configuración está
   elegida; el protocolo con que se corre la reserva sigue en [D08](#d08--congelar-protocolo-experimental).
-- **Nota del 2026-11-18 ([#143](https://github.com/Corchets/bitacora_tesis/issues/143)):** el prompt pasa a
+- **Nota del 2026-11-18 ([#143](https://github.com/Corchets/vishing_detector/issues/143)):** el prompt pasa a
   `c-consejos-corte-riesgo` ([ADR 0008](../ingenieria/adr/0008-prompt-del-detector-c-consejos.md)). Lo eligió Mateo después de la revisión de
   producto, por fuera de la regla escrita antes de correr, que dejaba `c-premisa-corte-riesgo`.
-- **Nota del 2026-11-21 ([#172](https://github.com/Corchets/bitacora_tesis/issues/172)):** en el teléfono el modelo genera solo el número
+- **Nota del 2026-11-21 ([#172](https://github.com/Corchets/vishing_detector/issues/172)):** en el teléfono el modelo genera solo el número
   del riesgo ([ADR 0009](../ingenieria/adr/0009-en-el-telefono-el-modelo-genera-solo-el-numero.md)). No cambia el prompt ni
   ningún aviso en desarrollo; la demo y Colab, con Ollama, siguen con la salida de 14 tokens.
 - **Nota del 2026-11-30 (el equipo):** el modelo del detector pasa a Gemma 4 E4B
@@ -340,14 +340,14 @@ D07 precisa cómo observar `T_R` y `T_C`; D08 fija la política que produce `T_A
   La matriz es exploratoria y sin audio. Antecedente de la resolución del 2026-11-03.
   Desde el 2026-11-03 el panel ofrece solo Gemma 4 E2B con Tito viejo, o reglas (Luciano).
 - **Material para consultar cuando corresponda:**
-  [recorte inicial de modelos](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/docs/investigacion/PRIMERA-INVESTIGACION-MODELOS.md),
-  [estrategia NLP](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/docs/investigacion/ESTRATEGIA-MODELOS-NLP-Y-COMPRESION.md) y
+  [recorte inicial de modelos](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/docs/investigacion/PRIMERA-INVESTIGACION-MODELOS.md),
+  [estrategia NLP](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/docs/investigacion/ESTRATEGIA-MODELOS-NLP-Y-COMPRESION.md) y
   [contraste con el laboratorio](../investigacion/CONTRASTE-NLP-TEORIA-Y-LABORATORIO.md).
   Son antecedentes de candidatos y pruebas, no requisitos nuevos. La comparación
   debe declarar qué código y datos reutiliza y qué cambió.
 - **Preparación delegada por el usuario (2026-10-29):** el usuario aprobó las veinte
   conversaciones de #101 y delegó resolver los parámetros técnicos sin nuevas
-  aprobaciones genéricas. [Preparación operativa](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/experiments/slm-directo/DATOS-TITO.md#preparación-técnica-delegada--2026-10-29):
+  aprobaciones genéricas. [Preparación operativa](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/experiments/slm-directo/DATOS-TITO.md#preparación-técnica-delegada--2026-10-29):
   particiones por ID/hash, historial acumulado como entrada principal del Tito nuevo,
   búsqueda acotada y supervisión IA explícita para desarrollo. #98–#102 actualizados
   en GitHub. La auditoría semántica entre fuentes y las etiquetas de prefijos siguen
@@ -356,11 +356,11 @@ D07 precisa cómo observar `T_R` y `T_C`; D08 fija la política que produce `T_A
 - **Plan exploratorio acordado con el usuario (2026-10-26):** Tito como filtro
   que activa al SLM ante sospecha, con contexto completo e indicio falible; ocho
   conversaciones de desarrollo, todos los SLM previamente ejecutados y umbral
-  inicial 0,5. [Plan y matriz exacta en ARQUITECTURA §7](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/docs/ingenieria/ARQUITECTURA.md#7-plan-de-experimento-tito-como-filtro-de-consulta-al-slm).
-  Especificación publicada en [#68](https://github.com/Corchets/bitacora_tesis/issues/68)
+  inicial 0,5. [Plan y matriz exacta en ARQUITECTURA §7](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/docs/ingenieria/ARQUITECTURA.md#7-plan-de-experimento-tito-como-filtro-de-consulta-al-slm).
+  Especificación publicada en [#68](https://github.com/Corchets/vishing_detector/issues/68)
   con `ready-for-agent`, asignada a Ignacio; punto principal de prueba confirmado
   por el usuario. Descomposición aprobada y publicada en seis subissues de #68,
-  con bloqueos nativos; primera entrega [#69](https://github.com/Corchets/bitacora_tesis/issues/69).
+  con bloqueos nativos; primera entrega [#69](https://github.com/Corchets/vishing_detector/issues/69).
   Sin entrenamiento ni corridas nuevas; no cierra D09 ni reabre automáticamente
   los issues históricos retirados.
 - **Antecedentes del laboratorio (spike #29, medidos con semillas provisorias con
@@ -394,32 +394,32 @@ D07 precisa cómo observar `T_R` y `T_C`; D08 fija la política que produce `T_A
   [PREFACTIBILIDAD-TECNICA.md](../investigacion/PREFACTIBILIDAD-TECNICA.md).
 
 - **Evidencia nueva disponible (2026-10-17, material de desarrollo, no test):**
-  - ASR local repetible en [`experiments/asr-local/`](../../experiments/asr-local/) ([#19](https://github.com/Corchets/bitacora_tesis/issues/19)) con Zipformer Kroko (streaming, RTF 0.10–0.17, RSS ~357–423 MB, WER 4.35–5.00 % sobre audio TTS de humo) y Faster-Whisper base (lotes, RTF 0.27, WER 17.39 % con pérdida de dígitos "cero"); la corrida de entrega espera audio humano de #39.
-  - Ensayo SLM local directo en [`experiments/slm-directo/`](../../experiments/slm-directo/) ([#50](https://github.com/Corchets/bitacora_tesis/issues/50)) sobre 53 casos de texto con Qwen3.5 (0.8B, 2B, 4B); en CPU con 2 hilos la latencia p50 sube a 3.9 s (0.8B) y 8.2 s (2B), superando el presupuesto de tiempo real. Corridas completas comparadas frente a reglas en [`experiments/metricas/salidas/2026-10-17-desarrollo/metricas.md`](../../experiments/metricas/salidas/2026-10-17-desarrollo/metricas.md).
+  - ASR local repetible en [`experiments/asr-local/`](../../experiments/asr-local/) ([#19](https://github.com/Corchets/vishing_detector/issues/19)) con Zipformer Kroko (streaming, RTF 0.10–0.17, RSS ~357–423 MB, WER 4.35–5.00 % sobre audio TTS de humo) y Faster-Whisper base (lotes, RTF 0.27, WER 17.39 % con pérdida de dígitos "cero"); la corrida de entrega espera audio humano de #39.
+  - Ensayo SLM local directo en [`experiments/slm-directo/`](../../experiments/slm-directo/) ([#50](https://github.com/Corchets/vishing_detector/issues/50)) sobre 53 casos de texto con Qwen3.5 (0.8B, 2B, 4B); en CPU con 2 hilos la latencia p50 sube a 3.9 s (0.8B) y 8.2 s (2B), superando el presupuesto de tiempo real. Corridas completas comparadas frente a reglas en [`experiments/metricas/salidas/2026-10-17-desarrollo/metricas.md`](../../experiments/metricas/salidas/2026-10-17-desarrollo/metricas.md).
   - **2026-10-28 (voz real, sin referencia):** Zipformer Kroko transcribe mal la voz de Luciano en el panel. Parakeet TDT 0.6B v3 int8 (`sherpa-onnx`, por frases con borrador cada 0,5 s) se ve mejor en 4 llamadas reales, con ~1,0–1,2 GB de RSS y palabras inventadas en inglés ante ruido; Whisper large-v3-turbo no sirve para vivo. Ambos ASR se eligen en el panel. El 2026-10-29 se agregó un filtro para los borradores en inglés ([§9.1](../../experiments/asr-local/PLAN-VOZ-REAL.md#91-el-borrador-sale-en-inglés-y-después-se-corrige-2026-10-29)). **Estado: propuesta sin discutir**; no cambia el candidato de D09 ([detalle](../../experiments/asr-local/PLAN-VOZ-REAL.md#9-zipformer-anda-mal-con-voz-real-probamos-parakeet-2026-10-28)).
   - **2026-10-29 (Luciano Grosso):** Zipformer Kroko queda como antecedente histórico, retirado de la selección activa por los errores observados con su voz; se conservan código y corridas para reproducción. Parakeet sigue en prueba, sin seleccionar reemplazo ni cerrar D09. La [auditoría de VAD y preaudio](../../experiments/asr-local/PLAN-VOZ-REAL.md#10-auditoría-de-vad-preaudio-y-comparación-de-modelos-2026-10-29) confirma RMS y preaudio de hasta 300 ms en el motor por frases; no hay Silero en esa ruta ni medición móvil de batería. El valor por defecto del panel sigue siendo Zipformer: la retirada documental no modifica el arranque del software.
   - **2026-10-30 (Luciano Grosso):** el corte de Parakeet se define comparando en diálogos reales dos opciones: Silero solo (0,9 / 0,3 s) y el RMS 0,8 s / 0,008 con filtro Silero. Sale de las mediciones con voz real del [§12.7–§12.8](../../experiments/asr-local/PLAN-VOZ-REAL.md#128-toma-4-audio-nuevo-para-las-mezclas-y-silero-solo-2026-10-30): con lectura rápida, Silero solo da WER 13,4 % contra 17,0 % del RMS, y el filtro da el mismo texto que el RMS sin transcribir ruido. Hasta esa comparación no cambian los valores por defecto (RMS 0,8 s / 0,008 en «Probar el ASR», 0,9 s / 0,003 en la llamada) ni se cierra D09 ([cómo se graba y se decide](../../experiments/asr-local/PLAN-VOZ-REAL.md#129-dos-candidatos-para-comparar-en-diálogos-reales-2026-10-30)).
   - **2026-11-02 (voz real, 9 llamadas guionadas por Meet con dos voces, no es rendimiento):** Parakeet con Silero solo (A) y con RMS 0,8 s / 0,008 y filtro Silero (B), con Gemma 4 E2B: aviso en las 7 estafas y ninguno en las 2 legítimas, con las dos. Sobre el mismo audio, B da WER 25,6 % y A 32,8 %, 127 y 205 segmentos para 129 frases, y A saca la frase final 0,75 s antes y mete más palabras en otro idioma. E2B no cumple los 2 s de #84: mediana de 3,74 s por consulta en el M1 de 8 GB. Luciano eligió B para la demo y como valor por defecto del panel; eso no cambia el candidato de D09 ([corrida](../../experiments/voip/corridas/2026-11-02-voz-real-meet.md)). El audio original [se perdió](../../experiments/voip/corridas/2026-11-02-voz-real-meet.md#audio-original-perdido) el mismo día: la medición no se puede repetir con esos archivos.
-  - Comparación de candidatos sobre desarrollo en [`docs/evaluacion/COMPARACION-CANDIDATOS-DESARROLLO.md`](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/docs/evaluacion/COMPARACION-CANDIDATOS-DESARROLLO.md) ([#51](https://github.com/Corchets/bitacora_tesis/issues/51)); corridas en Apple M1 (`2026-10-17_150516_m1-gguf`) con Qwen3.5 0.8B y 2B completas y 4B interrumpida por swap/memoria ([`experiments/slm-directo/corridas/2026-10-17_150516_m1-gguf/resumen.md`](../../experiments/slm-directo/corridas/2026-10-17_150516_m1-gguf/resumen.md)), junto con el estudio de reproducibilidad M1 vs Windows 11 en [`experiments/slm-directo/analisis/2026-10-17-m1-vs-windows/`](../../experiments/slm-directo/analisis/2026-10-17-m1-vs-windows/).
-- Matriz Tito→SLM ejecutada el 2026-10-26 (material de desarrollo, no test): 6 artefactos × 8 conversaciones × 2 variantes = 96 evaluaciones con Tito real único y umbral 0,5; consolidado y regeneración en [`experiments/slm-directo/analisis/2026-10-26-tito-slm-consolidado/`](../../experiments/slm-directo/analisis/2026-10-26-tito-slm-consolidado/CONSOLIDADO.md) ([#74](https://github.com/Corchets/bitacora_tesis/issues/74), parte de #68). No cierra D07/D08/D09 ni #51; revisión cruzada pendiente.
-- **Continuación acordada con el usuario (2026-10-27):** [#95](https://github.com/Corchets/bitacora_tesis/issues/95)
+  - Comparación de candidatos sobre desarrollo en [`docs/evaluacion/COMPARACION-CANDIDATOS-DESARROLLO.md`](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/docs/evaluacion/COMPARACION-CANDIDATOS-DESARROLLO.md) ([#51](https://github.com/Corchets/vishing_detector/issues/51)); corridas en Apple M1 (`2026-10-17_150516_m1-gguf`) con Qwen3.5 0.8B y 2B completas y 4B interrumpida por swap/memoria ([`experiments/slm-directo/corridas/2026-10-17_150516_m1-gguf/resumen.md`](../../experiments/slm-directo/corridas/2026-10-17_150516_m1-gguf/resumen.md)), junto con el estudio de reproducibilidad M1 vs Windows 11 en [`experiments/slm-directo/analisis/2026-10-17-m1-vs-windows/`](../../experiments/slm-directo/analisis/2026-10-17-m1-vs-windows/).
+- Matriz Tito→SLM ejecutada el 2026-10-26 (material de desarrollo, no test): 6 artefactos × 8 conversaciones × 2 variantes = 96 evaluaciones con Tito real único y umbral 0,5; consolidado y regeneración en [`experiments/slm-directo/analisis/2026-10-26-tito-slm-consolidado/`](../../experiments/slm-directo/analisis/2026-10-26-tito-slm-consolidado/CONSOLIDADO.md) ([#74](https://github.com/Corchets/vishing_detector/issues/74), parte de #68). No cierra D07/D08/D09 ni #51; revisión cruzada pendiente.
+- **Continuación acordada con el usuario (2026-10-27):** [#95](https://github.com/Corchets/vishing_detector/issues/95)
   prioriza evaluación independiente revisada y diagnóstico del Tito actual;
   mantiene RoBERTuito para este trabajo y permite comparar encoder congelado y
   fine-tuning condicionado a calidad insuficiente, además de frase aislada y
   contexto reciente. Después se mide el flujo completo y una política de
-  reconsulta. [Acuerdo y alcance en ARQUITECTURA §7.5](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/docs/ingenieria/ARQUITECTURA.md#75-continuación-acordada-validar-tito-antes-de-optimizar-consultas).
+  reconsulta. [Acuerdo y alcance en ARQUITECTURA §7.5](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/docs/ingenieria/ARQUITECTURA.md#75-continuación-acordada-validar-tito-antes-de-optimizar-consultas).
   La especificación tiene `ready-for-agent`, está asignada a Ignacio en H4 y
   conserva pendientes explícitos de referencia, particiones, criterio de
   insuficiencia y margen preventivo mínimo. No se ejecutaron nuevas corridas
   ni se resolvieron D07/D08/D09 por publicar este plan.
   Descomposición aprobada el 2026-10-27 y publicada en siete subissues (#96–#102)
   de #95, con seis bloqueos nativos; las primeras entregas disponibles son
-  [#96](https://github.com/Corchets/bitacora_tesis/issues/96) y
-  [#97](https://github.com/Corchets/bitacora_tesis/issues/97), en paralelo.
+  [#96](https://github.com/Corchets/vishing_detector/issues/96) y
+  [#97](https://github.com/Corchets/vishing_detector/issues/97), en paralelo.
 
 - **Aceptación de la curación de Tito (2026-10-28):** el usuario revisó los
   informes y aprobó #96 expresamente; el issue queda cerrado para continuar
-  la secuencia de #95. [Registro de aprobación](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/experiments/slm-directo/CURACION-TITO-2026-10-28.md#aprobación-del-usuario--2026-10-28).
+  la secuencia de #95. [Registro de aprobación](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/experiments/slm-directo/CURACION-TITO-2026-10-28.md#aprobación-del-usuario--2026-10-28).
   Codex creó #103 por interpretar incorrectamente que se aprobaban solo informes;
   se retiró como no planificado y se eliminó su bloqueo de #98. No constituye una
   nueva condición ni exige otra aprobación de #96. Se conserva la distinción entre
@@ -447,10 +447,10 @@ D07 precisa cómo observar `T_R` y `T_C`; D08 fija la política que produce `T_A
 - **Decisión registrada:** detector sobre transcripción y contexto de la llamada
   actual. El audio se usa para ASR y mediciones; los rasgos acústicos quedan como
   trabajo futuro.
-- **Evidencia nueva disponible (2026-10-17, material de desarrollo, no test):** En el replay E2E sobre audio TTS ([`experiments/replay/corridas/2026-10-17_RESUMEN-E2E.md`](../../experiments/replay/corridas/2026-10-17_RESUMEN-E2E.md) y [`docs/evaluacion/COMPARACION-CANDIDATOS-DESARROLLO.md`](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/docs/evaluacion/COMPARACION-CANDIDATOS-DESARROLLO.md)), se observaron falsas alarmas de 0.8B y 2B en la única legítima mono y una confusión de mención con pedido. Cambian también la segmentación y las latencias entre mono y estéreo: este par TTS no aísla el efecto del hablante ni establece la separación de canales como requisito. D11 sigue abierta.
+- **Evidencia nueva disponible (2026-10-17, material de desarrollo, no test):** En el replay E2E sobre audio TTS ([`experiments/replay/corridas/2026-10-17_RESUMEN-E2E.md`](../../experiments/replay/corridas/2026-10-17_RESUMEN-E2E.md) y [`docs/evaluacion/COMPARACION-CANDIDATOS-DESARROLLO.md`](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/docs/evaluacion/COMPARACION-CANDIDATOS-DESARROLLO.md)), se observaron falsas alarmas de 0.8B y 2B en la única legítima mono y una confusión de mención con pedido. Cambian también la segmentación y las latencias entre mono y estéreo: este par TTS no aísla el efecto del hablante ni establece la separación de canales como requisito. D11 sigue abierta.
 - **Cómo seguir:** ratificar entre los cuatro «solo transcripción» para acotar el
   pipeline; seguimiento en
-  [#51](https://github.com/Corchets/bitacora_tesis/issues/51).
+  [#51](https://github.com/Corchets/vishing_detector/issues/51).
 
 ### D12 — Encuadre del foco en adultos mayores
 
@@ -481,13 +481,13 @@ D07 precisa cómo observar `T_R` y `T_C`; D08 fija la política que produce `T_A
 - **Pregunta:** ¿cómo facilitar al equipo de cuatro la reincorporación al trabajo, la consulta de hitos y la entrada a los issues sin añadir sobrecarga de gestión en GitHub ni crear un segundo backlog?
 - **Tipo:** herramienta de coordinación interna y consulta del repositorio.
 - **Responsable:** Mateo Antenucci / Equipo.
-- **Evidencia:** [issue #57](https://github.com/Corchets/bitacora_tesis/issues/57), [README de ayuda-memoria](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/ayuda-memoria/README.md), [sistema de diseño](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/ayuda-memoria/DESIGN.md) y [skill de proyecto](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/.agents/skills/actualizar-ayuda-memoria/SKILL.md).
+- **Evidencia:** [issue #57](https://github.com/Corchets/vishing_detector/issues/57), [README de ayuda-memoria](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/ayuda-memoria/README.md), [sistema de diseño](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/ayuda-memoria/DESIGN.md) y [skill de proyecto](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/.agents/skills/actualizar-ayuda-memoria/SKILL.md).
 - **Desbloquea:** incorporación fluida del equipo al hito H2 sin fricción ni reconstrucción del repositorio.
 - **Estado:** resuelta (2026-10-07).
 - **Conclusión:** sitio web estático (`ayuda-memoria/`, HTML/CSS/JS con generador Node) con vistas para `laboratorio-main` (entrada principal) y `main`. Muestra hitos, issues abiertos agrupados, roadmap, glosario y briefs de arranque para H2 (#19, #32, #39, #50, #54). Los briefs son orientaciones mantenidas en la web, no campos obligatorios de los issues en GitHub ni un segundo backlog. Se actualizan mediante la skill explícita `$actualizar-ayuda-memoria` a nivel proyecto. El build consulta datos de GitHub y archivos de cada commit sin publicar copias viejas. Publicación por enlace en Vercel alimentada por workflow ante pushes y cambios en issues (requiere secrets de despliegue). No altera el alcance de tesis, no ejecuta IA desatendida y no cierra D07/D08/D09.
-- **Evolución (2026-10-08):** por pedido del usuario, el roadmap local pasa a un grafo navegable de dependencias reales con filtros, zoom, panel de contexto y alternativa accesible en lista. [Diseño y fuentes de la librería](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/ayuda-memoria/DESIGN.md#24-componentes-del-mapa-de-entregas-roadmap). Bundle y licencia servidos localmente, versión fijada en lockfile. PR #58 agrega la vista de arquitectura y simulador ilustrativo, con decisiones cargadas desde el mapa adoptado. Estas mejoras están en el árbol local; falta integrar y publicar la rama.
-- **Evolución (2026-10-21):** por pedido del usuario, el roadmap se organiza por componentes con avances, pendientes e issues relacionados, sin modificar la visualización de arquitectura; deja de requerir Cytoscape. Integrado en `main` mediante [PR #60](https://github.com/Corchets/bitacora_tesis/pull/60), con [deploy exitoso](https://github.com/Corchets/bitacora_tesis/actions/runs/39687885945). Integrado también en `laboratorio-main` mediante [PR #61](https://github.com/Corchets/bitacora_tesis/pull/61), sin conflictos, con [deploy exitoso](https://github.com/Corchets/bitacora_tesis/actions/runs/39688319419). Se corrigió el workflow de laboratorio para descargar el SHA del evento; los pushes de ambas ramas publican al mismo proyecto Vercel. Configuración y límites en [README](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/ayuda-memoria/README.md#publicar-y-automatizar).
-- **Skill de cierre (2026-10-21):** el usuario pidió ampliar `$actualizar-ayuda-memoria` para que el equipo invoque el circuito de actualización de seguimiento y preparación del PR después de trabajar un issue. Conserva invocación explícita y modo solo briefs; integrar y comprobar Vercel requiere que ese sea el alcance solicitado. Procedimiento y límites en su [SKILL.md](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/.agents/skills/actualizar-ayuda-memoria/SKILL.md).
+- **Evolución (2026-10-08):** por pedido del usuario, el roadmap local pasa a un grafo navegable de dependencias reales con filtros, zoom, panel de contexto y alternativa accesible en lista. [Diseño y fuentes de la librería](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/ayuda-memoria/DESIGN.md#24-componentes-del-mapa-de-entregas-roadmap). Bundle y licencia servidos localmente, versión fijada en lockfile. PR #58 agrega la vista de arquitectura y simulador ilustrativo, con decisiones cargadas desde el mapa adoptado. Estas mejoras están en el árbol local; falta integrar y publicar la rama.
+- **Evolución (2026-10-21):** por pedido del usuario, el roadmap se organiza por componentes con avances, pendientes e issues relacionados, sin modificar la visualización de arquitectura; deja de requerir Cytoscape. Integrado en `main` mediante [PR #60](https://github.com/Corchets/vishing_detector/pull/60), con [deploy exitoso](https://github.com/Corchets/vishing_detector/actions/runs/39687885945). Integrado también en `laboratorio-main` mediante [PR #61](https://github.com/Corchets/vishing_detector/pull/61), sin conflictos, con [deploy exitoso](https://github.com/Corchets/vishing_detector/actions/runs/39688319419). Se corrigió el workflow de laboratorio para descargar el SHA del evento; los pushes de ambas ramas publican al mismo proyecto Vercel. Configuración y límites en [README](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/ayuda-memoria/README.md#publicar-y-automatizar).
+- **Skill de cierre (2026-10-21):** el usuario pidió ampliar `$actualizar-ayuda-memoria` para que el equipo invoque el circuito de actualización de seguimiento y preparación del PR después de trabajar un issue. Conserva invocación explícita y modo solo briefs; integrar y comprobar Vercel requiere que ese sea el alcance solicitado. Procedimiento y límites en su [SKILL.md](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/.agents/skills/actualizar-ayuda-memoria/SKILL.md).
 
 ## Decisiones cerradas
 
@@ -507,7 +507,7 @@ D07 precisa cómo observar `T_R` y `T_C`; D08 fija la política que produce `T_A
 - **No hacer detección de deepfake en el núcleo:** responde una pregunta distinta
   a detectar manipulación y pedidos peligrosos.
 - **Línea base registrada:** reglas solas, según el cambio documental del
-  [2026-09-29](https://github.com/Corchets/bitacora_tesis/commit/9eda2948321466124ec4789882882fb0ab8ce154).
+  [2026-09-29](https://github.com/Corchets/vishing_detector/commit/9eda2948321466124ec4789882882fb0ab8ce154).
   Ese cambio también retiró TF–IDF basándose en el laboratorio. La justificación
   debe revisarse en D09: una prueba con datos reutilizados o fuga no demuestra que
   el método sea inútil en general.
@@ -523,16 +523,16 @@ D07 precisa cómo observar `T_R` y `T_C`; D08 fija la política que produce `T_A
 
 - Diseño exacto del warning y método de evaluación con usuarios.
 - Modelo de estado temporal, ventana y política final de alerta: los valores de
-  [VENTANA-DE-CONTEXTO-Y-ALERTA.md](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/docs/investigacion/VENTANA-DE-CONTEXTO-Y-ALERTA.md)
+  [VENTANA-DE-CONTEXTO-Y-ALERTA.md](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/docs/investigacion/VENTANA-DE-CONTEXTO-Y-ALERTA.md)
   son hipótesis de laboratorio, no D08 cerrada. Las configuraciones de memoria e hilos
   de [PREFACTIBILIDAD-TECNICA.md](../investigacion/PREFACTIBILIDAD-TECNICA.md) son
   presupuestos de medición, no evidencia de que una combinación de modelos funcione
-  en Android. El [recorte #29](https://github.com/Corchets/bitacora_tesis/issues/29)
+  en Android. El [recorte #29](https://github.com/Corchets/vishing_detector/issues/29)
   tampoco cierra D09.
   **Observación (2026-09-18, issue #23):** con el máximo de 3 turnos, "dos veces seguidas" se
   cumple con un solo pico y la histéresis no reduce las falsas alarmas. Compite con el riesgo con
   decaimiento y doble umbral de la ventana de contexto. Cuenta y opciones en
-  [VENTANA-DE-CONTEXTO-Y-ALERTA.md §11](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/docs/investigacion/VENTANA-DE-CONTEXTO-Y-ALERTA.md#11-reconciliación-con-el-contador-del-recorte-de-modelos). Propuesta sin discutir.
+  [VENTANA-DE-CONTEXTO-Y-ALERTA.md §11](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/docs/investigacion/VENTANA-DE-CONTEXTO-Y-ALERTA.md#11-reconciliación-con-el-contador-del-recorte-de-modelos). Propuesta sin discutir.
 - Dispositivo Android concreto para la demo y mediciones de rendimiento, batería y temperatura.
   Los presupuestos de laboratorio ya están definidos en
   [PREFACTIBILIDAD-TECNICA.md](../investigacion/PREFACTIBILIDAD-TECNICA.md), pero no prueban

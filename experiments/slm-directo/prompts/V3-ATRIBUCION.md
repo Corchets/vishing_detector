@@ -1,7 +1,7 @@
 # Versión 3 — Atribuir el pedido dentro de la llamada
 
 **Fecha:** 2026-11-04. **Rama:** `laboratorio-luciano`. Avance de
-[#51](https://github.com/Corchets/bitacora_tesis/issues/51), que sigue abierto.
+[#51](https://github.com/Corchets/vishing_detector/issues/51), que sigue abierto.
 
 > **Estado: propuesta sin discutir.** Borrador para Gemma 4 E2B, sin inferencia
 > nueva ni resultado medido. Las ambigüedades de referencia siguen en

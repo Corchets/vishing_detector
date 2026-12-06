@@ -159,7 +159,7 @@ En llamadas de duración prolongada (de 10 a 20 minutos), la estrategia ingenua 
 
 1. **Acumulación binomial de falsas alarmas:** Si un detector posee una probabilidad $p$ de emitir un falso positivo en una revisión aislada de una llamada legítima, y el sistema evalúa la llamada periódicamente cada $\Delta t$ segundos generando $N$ revisiones ($N = \text{duración} / \Delta t$), la probabilidad acumulada de que la persona usuaria sufra al menos una falsa alarma en la llamada viene dada por:
    $$P(\text{al menos una falsa alarma}) = 1 - (1 - p)^N$$
-   Como se demostró en la investigación de diseño de [VENTANA-DE-CONTEXTO-Y-ALERTA.md](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/docs/investigacion/VENTANA-DE-CONTEXTO-Y-ALERTA.md), un clasificador con un rendimiento aparentemente excepcional del $99\ \%$ de acierto por turno ($p = 0.01$), al ser consultado cada 15 segundos en una llamada de 20 minutos ($N = 80$ revisiones), genera al menos una falsa alarma en el **$55.2\ \%$** de las llamadas perfectamente legítimas.
+   Como se demostró en la investigación de diseño de [VENTANA-DE-CONTEXTO-Y-ALERTA.md](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/docs/investigacion/VENTANA-DE-CONTEXTO-Y-ALERTA.md), un clasificador con un rendimiento aparentemente excepcional del $99\ \%$ de acierto por turno ($p = 0.01$), al ser consultado cada 15 segundos en una llamada de 20 minutos ($N = 80$ revisiones), genera al menos una falsa alarma en el **$55.2\ \%$** de las llamadas perfectamente legítimas.
 2. **Envenenamiento contextual y saturación de memoria:** Menciones inocuas o ambiguas ocurridas al inicio de la llamada (por ejemplo, hablar de una urgencia médica o comentar una compra) permanecen indefinidamente en la ventana si no existe olvido, diluyendo la atención del modelo o provocando correlaciones espurias cuando se combinan con pedidos posteriores neutros.
 
 Para mitigar estas patologías, se investigaron dos familias de alternativas arquitectónicas:
@@ -200,7 +200,7 @@ flowchart LR
 | **Tito nuevo con E2B** | 2/10 · 0/10 | Pierde casi todas las estafas. Se probó sin ajuste fino del encoder. |
 | **Qwen3.5 9B con `v2`** | 10/10 · 1/10 | 6,6 GB: techo experimental, no entra en el teléfono. |
 | **Riesgo primero (`gemma3n:e2b`)** | 10/10 · 3–6/10, o 2/10 · 0/10 | Lo elegido en selección no se transfiere al informe. |
-| **Cross-encoder y NLI** | bge: 4/10 · 1/10 | Miden tema, no intención ([#123](https://github.com/Corchets/bitacora_tesis/issues/123)). |
+| **Cross-encoder y NLI** | bge: 4/10 · 1/10 | Miden tema, no intención ([#123](https://github.com/Corchets/vishing_detector/issues/123)). |
 | **Modelo por API** | Sin medir | Lo descartó el tutor, por la restricción de privacidad. Se mide como techo, solo en desarrollo, en #174. |
 
 ### 5.5.2. Captura de audio

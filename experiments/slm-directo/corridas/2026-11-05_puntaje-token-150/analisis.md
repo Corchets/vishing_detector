@@ -1,7 +1,7 @@
 # #143: P(SÍ) del primer token en los 150 de desarrollo
 
 > **Estado: propuesta sin discutir.** Prueba de desarrollo; la reserva no se tocó. Diseño y regla de elección en
-> [#143](https://github.com/Corchets/bitacora_tesis/issues/143). Las cifras salen de [`analizar.py`](analizar.py)
+> [#143](https://github.com/Corchets/vishing_detector/issues/143). Las cifras salen de [`analizar.py`](analizar.py)
 > (`python -I analizar.py`); la salida completa está en [`analisis-salida.md`](analisis-salida.md) y la curva entera
 > en [`curva.csv`](curva.csv).
 
@@ -82,7 +82,7 @@ modelo y no en cómo se lee el puntaje.
       `MEDICO-004`).
     - Con A1 v4 queda +1, y con `tarea`, 0.
     - Ver H08 en `docs/hallazgos/` y la tabla 2 del análisis `analisis/2026-11-06-tito-compuerta-sensible/`, que
-      llegan a `laboratorio-main` con el [PR #150](https://github.com/Corchets/bitacora_tesis/pull/150).
+      llegan a `laboratorio-main` con el [PR #150](https://github.com/Corchets/vishing_detector/pull/150).
 - **α de la EMA (exploración):** ni 0,3 ni 0,7 le ganan a 0,5 por 3 o más estafas, ni en la corrida ni en la
   repetición. α no importa.
 - **Manuales en el punto elegido:**

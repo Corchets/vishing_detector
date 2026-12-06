@@ -4,9 +4,9 @@
 - **Tipo:** método
 - **Estado:** vigente
 - **Evidencia:** [`a56-latencia-172`](../../experiments/slm-directo/corridas/2026-11-11_a56-latencia-172/README.md),
-  [#172](https://github.com/Corchets/bitacora_tesis/issues/172)
+  [#172](https://github.com/Corchets/vishing_detector/issues/172)
 - **Afecta a:** [D09](../gestion/MAPA-DECISIONES.md#d09--elegir-asr-y-detector), la evaluación final
-  ([#52](https://github.com/Corchets/bitacora_tesis/issues/52)), el
+  ([#52](https://github.com/Corchets/vishing_detector/issues/52)), el
   [ADR 0002](../ingenieria/adr/0002-detector-gemma4-e2b-solo-con-prompt-c-premisa.md) y cualquier optimización de
   latencia en el A56
 

@@ -3,7 +3,7 @@
 - **Fecha:** 2026-11-18
 - **Estado:** Aceptada
 - **Participantes de la discusión:** Mateo Antenucci, al cerrar la revisión de producto de
-  [#143](https://github.com/Corchets/bitacora_tesis/issues/143). Cambia una fila del
+  [#143](https://github.com/Corchets/vishing_detector/issues/143). Cambia una fila del
   [ADR 0002](0002-detector-gemma4-e2b-solo-con-prompt-c-premisa.md), que registró el equipo.
 - **Ámbito:** arquitectura
 
@@ -41,7 +41,7 @@ tiempo, 24/94 FA).
   entre tandas, esa diferencia no está firme.
 - **En la tesis se informa como lo que es:** una elección posterior a los resultados, sobre los mismos 140 casos. El
   número honesto lo siguen dando la reserva y #144, que no se tocaron.
-- La evaluación final de [#52](https://github.com/Corchets/bitacora_tesis/issues/52) y `servidor.py` corren con este
+- La evaluación final de [#52](https://github.com/Corchets/vishing_detector/issues/52) y `servidor.py` corren con este
   prompt.
 - **La latencia en el teléfono no se midió con este prompt,** que es 284 caracteres más largo. En T4 la consulta tarda
   lo mismo (unos 220 ms).

@@ -1,8 +1,8 @@
 # Selección aprobada de 20 conversaciones para comparar Tito viejo y nuevo
 
-Fecha: 2026-10-29. Registrada en: [#101](https://github.com/Corchets/bitacora_tesis/issues/101); consolidación posterior en [#102](https://github.com/Corchets/bitacora_tesis/issues/102).
+Fecha: 2026-10-29. Registrada en: [#101](https://github.com/Corchets/vishing_detector/issues/101); consolidación posterior en [#102](https://github.com/Corchets/vishing_detector/issues/102).
 
-> **Estado: selección aprobada por el usuario el 2026-10-29.** Confirmación: «si estan bien». IDs registrados en [#101](https://github.com/Corchets/bitacora_tesis/issues/101), fuente del compromiso de prueba. No cierra [D08](../../docs/gestion/MAPA-DECISIONES.md#d08--congelar-protocolo-experimental). Se conserva el nombre de archivo para mantener los enlaces de revisión.
+> **Estado: selección aprobada por el usuario el 2026-10-29.** Confirmación: «si estan bien». IDs registrados en [#101](https://github.com/Corchets/vishing_detector/issues/101), fuente del compromiso de prueba. No cierra [D08](../../docs/gestion/MAPA-DECISIONES.md#d08--congelar-protocolo-experimental). Se conserva el nombre de archivo para mantener los enlaces de revisión.
 
 Se seleccionaron 10 conversaciones de clase autoral `estafa` y 10 de clase autoral `legitima`. La proporción 10/10 fue aprobada junto con la lista. Abrir cada ID para leer su diálogo completo en la fuente original. Son textos sintéticos de desarrollo, no grabaciones de llamadas reales.
 
@@ -37,7 +37,7 @@ Criterio de propuesta: diversidad de situaciones, solicitudes de códigos, permi
 
 ## Antes de ejecutar
 
-Los veinte IDs están conservados en la [selección de #96](SELECCION-TITO-2026-10-28.json). Cuatro tienen observaciones de curación: WhatsApp-006, soporte-004, familiar-002 y organismo previsional-001 (todos `CV2-D-V-*`); sus detalles y ajustes propuestos se consultan en la [curación](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/experiments/slm-directo/CURACION-TITO-2026-10-28.md). La aprobación no cambia los textos ni las referencias.
+Los veinte IDs están conservados en la [selección de #96](SELECCION-TITO-2026-10-28.json). Cuatro tienen observaciones de curación: WhatsApp-006, soporte-004, familiar-002 y organismo previsional-001 (todos `CV2-D-V-*`); sus detalles y ajustes propuestos se consultan en la [curación](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/experiments/slm-directo/CURACION-TITO-2026-10-28.md). La aprobación no cambia los textos ni las referencias.
 
 El manifiesto los identifica como `desarrollo_sin_independencia_acreditada`. Antes de habilitarlos como evaluación independiente, auditar exposición histórica y relaciones con entrenamiento/validación/diagnóstico, mantener juntos los grupos relacionados y separar estos casos de los usados para ajustar o seleccionar al Tito nuevo. La aprobación visual de esta lista no acredita por sí sola independencia ni nuevas anotaciones. No se accedió a la reserva final.
 

@@ -2,7 +2,7 @@
 
 > **Estado: propuesta sin discutir.** Nota técnica para la defensa, escrita el 2026-11-06. Fuentes en
 > [`FUENTES.md`](FUENTES.md); mediciones propias en [`analisis/2026-10-21-cache-prefijo`](../../analisis/2026-10-21-cache-prefijo/README.md)
-> y [#141](https://github.com/Corchets/bitacora_tesis/issues/141).
+> y [#141](https://github.com/Corchets/vishing_detector/issues/141).
 
 ## 1. Los turnos de Gemma 4
 

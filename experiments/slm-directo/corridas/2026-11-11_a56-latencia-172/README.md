@@ -1,6 +1,6 @@
 # a56-latencia-172 — 2026-11-11
 
-Propuestas de [#172](https://github.com/Corchets/bitacora_tesis/issues/172) para bajar la latencia de la configuración
+Propuestas de [#172](https://github.com/Corchets/vishing_detector/issues/172) para bajar la latencia de la configuración
 congelada (`c-premisa-corte-riesgo`) en el Samsung Galaxy A56. Cada cambio se midió por separado contra la misma
 línea de base. Solo seis conversaciones de desarrollo y una pasada por configuración: alcanza para ver diferencias
 grandes, no para estimar variabilidad. No cambia el prompt, el modelo ni el umbral, y no cierra D08 ni D09.

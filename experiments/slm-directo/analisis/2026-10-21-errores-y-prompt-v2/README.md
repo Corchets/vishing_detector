@@ -1,10 +1,10 @@
 # Errores del prompt v1 y primer prompt v2
 
 > **Estado: propuesta sin discutir.** Análisis de desarrollo del ensayo
-> [#50](https://github.com/Corchets/bitacora_tesis/issues/50) sobre los 53 casos escritos,
+> [#50](https://github.com/Corchets/vishing_detector/issues/50) sobre los 53 casos escritos,
 > sin revisión humana. El prompt v2 sale de mirar estos mismos casos: está ajustado a
 > ellos y solo se evalúa de forma justa con casos reservados
-> ([#55](https://github.com/Corchets/bitacora_tesis/issues/55)). No usar el test del
+> ([#55](https://github.com/Corchets/vishing_detector/issues/55)). No usar el test del
 > corpus v2 para afinarlo. No elige modelo (D09) ni política (D08).
 
 ```bash

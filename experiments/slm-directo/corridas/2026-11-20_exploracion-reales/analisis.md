@@ -176,7 +176,7 @@ aviso; la exploración pasó solo la vista principal y siguió hasta el final.
 - **En la tesis va como resultado negativo,** al lado de la evaluación final: siete prompts y dos políticas, y ninguno
   mejora en llamadas reales sin perder estafas. El margen entre pasadas va con las cifras de la evaluación final.
 - **Seguir cambiando el prompt no es el camino.** Lo que queda por probar es de otro tipo y es trabajo futuro: ajustar
-  el modelo ([#176](https://github.com/Corchets/bitacora_tesis/issues/176)), o un aviso en dos niveles en la app, uno
+  el modelo ([#176](https://github.com/Corchets/vishing_detector/issues/176)), o un aviso en dos niveles en la app, uno
   suave con «riesgo ≥ 0,3» y uno fuerte con «riesgo ≥ 0,5».
 - **Falta lo que ningún conjunto tiene: estafas reales argentinas.** Las generadas piden un umbral bajo y las coreanas
   aguantan uno alto. Cuál se parece más a una estafa real de acá no se puede saber con estos datos.

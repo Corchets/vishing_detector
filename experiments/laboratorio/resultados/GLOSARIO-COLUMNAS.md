@@ -79,7 +79,7 @@ La regresión ya no usa las 24 frases inventadas. Usa semillas provisorias que a
 - **Estafa:** turnos del estafador en 8 grabaciones AR distintas de las de evaluación.
 - **Legítima:** turnos AR sin maniobra más turnos de ES-Port.
 
-No es corpus ni piloto. El reemplazo real se investiga en [#41](https://github.com/Corchets/bitacora_tesis/issues/41). Los 0,35 / 0,75 son el ejemplo del PR #40, sin calibrar.
+No es corpus ni piloto. El reemplazo real se investiga en [#41](https://github.com/Corchets/vishing_detector/issues/41). Los 0,35 / 0,75 son el ejemplo del PR #40, sin calibrar.
 
 | Columna extra | Qué es |
 |---|---|

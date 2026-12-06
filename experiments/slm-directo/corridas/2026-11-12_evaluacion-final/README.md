@@ -47,7 +47,7 @@ como `desarrollo`.
 |---|---|---|---|
 | `desarrollo` | Los 244 de `laboratorio-main` | [`alcance-140`](../../casos/listas/alcance-140.txt): 46 estafas (36 con pedido y 15 con cumplimiento) y 94 legítimas (29 cotidianas, 38 con pedido razonable y 27 con mención sin pedido) | Los otros 104, por grupo |
 | `test_reservado` | La rama `reserva/test` (9089b19), traída por ruta en Colab | 100 estafas `CV2-T-V` (80 con pedido, 32 con cumplimiento y 20 sin pedido) y las 56 legítimas `ENT-T` (14 cotidianas, 26 con pedido razonable y 16 con mención sin pedido) | Las 100 legítimas viejas `CV2-T-L`: 26 dentro del alcance y 74 fuera |
-| `externo` (#144) | El set coreano congelado ([PR #181](https://github.com/Corchets/bitacora_tesis/pull/181)). Las 33 están en [`casos/externo/coreano`](../../casos/externo/coreano) desde el 2026-11-18 | Las estafas coreanas de KorCCVi: 33 (27 con pedido y 6 sin pedido) | — |
+| `externo` (#144) | El set coreano congelado ([PR #181](https://github.com/Corchets/vishing_detector/pull/181)). Las 33 están en [`casos/externo/coreano`](../../casos/externo/coreano) desde el 2026-11-18 | Las estafas coreanas de KorCCVi: 33 (27 con pedido y 6 sin pedido) | — |
 | `legitimas_reales` | Las salientes reales de CallCenterEN ([FUENTES-LEGITIMAS-REALES.md §8](../../../../docs/investigacion/FUENTES-LEGITIMAS-REALES.md#8-set-armado-el-2026-11-18)). Los textos no están en el repo: corre solo si se sube la carpeta `sets/` de la custodia (nota del 2026-11-28: desde el 2026-11-20 están en [`casos/externo/legitimas-reales`](../../casos/externo/legitimas-reales)) | 33 legítimas de telecomunicaciones (19 cotidianas, 4 con pedido razonable y 10 con mención sin pedido) | Las 42 de la zona gris de Medicare: no son FA ni estafas |
 
 - **Las huellas del test se comprueban antes de armarlo:**
@@ -106,7 +106,7 @@ motivos de las FA.
 va una tabla por volumen, sin umbral: FA por mes con 1, 3, 5, 10 y 20 llamadas legítimas de desconocidos por semana. Sale
 de la FA de las 56 `ENT-T`, con su intervalo.
 
-**80/15** se informa solo como referencia ([PR #159](https://github.com/Corchets/bitacora_tesis/pull/159)).
+**80/15** se informa solo como referencia ([PR #159](https://github.com/Corchets/vishing_detector/pull/159)).
 
 ## Sin criterios de aprobación
 

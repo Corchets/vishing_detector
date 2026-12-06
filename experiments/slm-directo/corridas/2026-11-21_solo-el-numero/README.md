@@ -1,6 +1,6 @@
 # solo-el-numero — 2026-11-21
 
-Prueba rápida del punto 2 de [#172](https://github.com/Corchets/bitacora_tesis/issues/172) con la configuración final
+Prueba rápida del punto 2 de [#172](https://github.com/Corchets/vishing_detector/issues/172) con la configuración final
 ([ADR 0008](../../../../docs/ingenieria/adr/0008-prompt-del-detector-c-consejos.md)).
 
 ## Qué cuenta como «anda bien» (escrito antes de correr la comparación)

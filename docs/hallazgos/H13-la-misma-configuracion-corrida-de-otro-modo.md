@@ -6,7 +6,7 @@
 - **Evidencia:** [exploración con los conjuntos reales, lectura 5](../../experiments/slm-directo/corridas/2026-11-20_exploracion-reales/analisis.md#5-la-misma-configuración-corrida-otra-vez-mueve-hasta-6-casos)
   y sus [cuentas aparte](../../experiments/slm-directo/corridas/2026-11-20_exploracion-reales/aparte-salida.md).
 - **Afecta a:** cómo se informan las cifras de la evaluación final de
-  [#52](https://github.com/Corchets/bitacora_tesis/issues/52) en el
+  [#52](https://github.com/Corchets/vishing_detector/issues/52) en el
   [capítulo 8](../tesis/CAP-08-RESULTADOS-EXPERIMENTALES.md); la tolerancia del
   [ADR 0005](../ingenieria/adr/0005-reglas-de-evaluacion-escritas-antes-de-correr.md); [H02](H02-ruido-entre-corridas.md) y
   [H11](H11-el-riesgo-cambia-con-el-runtime.md), que complementa.

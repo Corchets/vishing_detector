@@ -1,6 +1,6 @@
 # Resumen de la corrida `2026-10-21_182201_m1-0.8b-v1v2-nb32`
 
-> Material de **desarrollo** del ensayo [#50](https://github.com/Corchets/bitacora_tesis/issues/50):
+> Material de **desarrollo** del ensayo [#50](https://github.com/Corchets/vishing_detector/issues/50):
 > casos escritos, no grabaciones ni test final. Las posiciones son líneas, no segundos.
 > El riesgo del SLM no está calibrado y no es una probabilidad. No elige modelo (D09) ni política (D08).
 

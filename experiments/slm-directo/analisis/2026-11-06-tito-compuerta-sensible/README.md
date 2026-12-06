@@ -1,10 +1,10 @@
 # Tito como compuerta: ¿las falsas alarmas que «evita» son aciertos?
 
-**Fecha:** 2026-11-06. **Hecho por:** Mateo Antenucci, con análisis de Claude Opus 5.5. **Issues:** [#51](https://github.com/Corchets/bitacora_tesis/issues/51) y [#143](https://github.com/Corchets/bitacora_tesis/issues/143).
+**Fecha:** 2026-11-06. **Hecho por:** Mateo Antenucci, con análisis de Claude Opus 5.5. **Issues:** [#51](https://github.com/Corchets/vishing_detector/issues/51) y [#143](https://github.com/Corchets/vishing_detector/issues/143).
 **Hallazgos que salen de acá:** [H08](../../../../docs/hallazgos/H08-tito-evita-falsas-alarmas-por-punto-ciego.md) y [H09](../../../../docs/hallazgos/H09-tito-clasificador-en-vez-de-compuerta.md).
 
 > **Estado: propuesta sin discutir.** Diagnóstico sobre los 150 casos de desarrollo, ya vistos, con referencias sin
-> revisión humana. No toca la reserva y no decide [#51](https://github.com/Corchets/bitacora_tesis/issues/51).
+> revisión humana. No toca la reserva y no decide [#51](https://github.com/Corchets/vishing_detector/issues/51).
 
 ## Pregunta y criterio
 
@@ -100,7 +100,7 @@ En #101, E2B solo avisó antes del pedido en 4 de 10 estafas, contra 1 con Tito.
 
 ### 5. Por qué: Tito se entrenó para otra cosa
 
-El [banco de entrenamiento](https://github.com/Corchets/bitacora_tesis/tree/archivo/tito-banco/experiments/laboratorio/entrenamiento_tito) tiene 5.520 textos sintéticos.
+El [banco de entrenamiento](https://github.com/Corchets/vishing_detector/tree/archivo/tito-banco/experiments/laboratorio/entrenamiento_tito) tiene 5.520 textos sintéticos.
 
 | | Estafas (2.620) | Legítimas (2.900) |
 |---|---:|---:|
