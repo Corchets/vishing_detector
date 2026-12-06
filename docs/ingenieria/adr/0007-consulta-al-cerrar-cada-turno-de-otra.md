@@ -3,7 +3,7 @@
 - **Fecha:** 2026-11-09
 - **Estado:** Aceptada
 - **Participantes de la discusión:** Mateo Antenucci, por el equipo, al cerrar la etapa 3 de
-  [#143](https://github.com/Corchets/bitacora_tesis/issues/143).
+  [#143](https://github.com/Corchets/vishing_detector/issues/143).
 - **Ámbito:** arquitectura
 
 ## Contexto

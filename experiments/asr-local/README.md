@@ -15,7 +15,7 @@ y por segmentos, orientado a la evaluación de detección incremental de vishing
 
 ## 1. Contrato de Salida: Actualizaciones de ASR (`actualizaciones.jsonl`)
 
-Este componente produce el flujo incremental que consume el módulo de reproducción y detección ([#28](https://github.com/Corchets/bitacora_tesis/issues/28) en `experiments/replay/`).
+Este componente produce el flujo incremental que consume el módulo de reproducción y detección ([#28](https://github.com/Corchets/vishing_detector/issues/28) en `experiments/replay/`).
 
 El archivo `actualizaciones.jsonl` contiene:
 1. Una primera línea de metadatos del sistema y motor:
@@ -80,7 +80,7 @@ snapshot_download(
 
 ## 4. Generación de Audio Sintético de Humo
 
-Para verificar la cadena de procesamiento antes de contar con las grabaciones humanas de [#39](https://github.com/Corchets/bitacora_tesis/issues/39):
+Para verificar la cadena de procesamiento antes de contar con las grabaciones humanas de [#39](https://github.com/Corchets/vishing_detector/issues/39):
 
 ```bash
 ./experiments/asr-local/sintetizar_par.sh

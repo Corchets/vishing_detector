@@ -3,7 +3,7 @@
 - **Fecha:** 2026-11-07, reescrita el 2026-11-09 para la configuración de la etapa 3
 - **Estado:** Aceptada
 - **Participantes de la discusión:** Mateo Antenucci, por el equipo, en la segunda vuelta de
-  [#143](https://github.com/Corchets/bitacora_tesis/issues/143).
+  [#143](https://github.com/Corchets/vishing_detector/issues/143).
 - **Ámbito:** arquitectura
 
 > **Nota del 2026-11-21:** en el teléfono el modelo genera solo el número del riesgo
@@ -14,7 +14,7 @@
 El SLM responde cada consulta con un JSON: primero el campo con el que se decide (el riesgo y, en v4, la alerta) y
 después el motivo y la evidencia. Motivo y evidencia solo sirven en el aviso, pero el modelo los escribe siempre: en
 v4, 17 de los 41 tokens por línea eran `"motivo": ""` y `"evidencia": ""`. Cada token suma latencia en cada consulta,
-y en el teléfono eso es lo que más pesa ([#141](https://github.com/Corchets/bitacora_tesis/issues/141)).
+y en el teléfono eso es lo que más pesa ([#141](https://github.com/Corchets/vishing_detector/issues/141)).
 
 ## Decisión
 

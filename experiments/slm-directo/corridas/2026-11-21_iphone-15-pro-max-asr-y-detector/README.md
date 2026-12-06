@@ -1,6 +1,6 @@
 # iphone-15-pro-max-asr-y-detector — 2026-11-21
 
-Tercera medición en teléfono de [#141](https://github.com/Corchets/bitacora_tesis/issues/141): el detector con la
+Tercera medición en teléfono de [#141](https://github.com/Corchets/vishing_detector/issues/141): el detector con la
 configuración final ([ADR 0008](../../../../docs/ingenieria/adr/0008-prompt-del-detector-c-consejos.md)) y el ASR del
 proyecto, `parakeet-filtro` ([ADR 0001](../../../../docs/ingenieria/adr/0001-parakeet-filtro-y-gemma4-e2b-con-tito-viejo.md)),
 corriendo a la vez en el iPhone 15 Pro Max de Mateo, con audio sintético a ritmo de conversación. Sigue a la

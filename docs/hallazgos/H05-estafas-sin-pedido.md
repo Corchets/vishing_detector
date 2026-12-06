@@ -4,9 +4,9 @@
 - **Tipo:** resultado
 - **Estado:** vigente
 - **Evidencia:**
-  - [Descripción de #145](https://github.com/Corchets/bitacora_tesis/issues/145).
+  - [Descripción de #145](https://github.com/Corchets/vishing_detector/issues/145).
   - [Conclusiones de `2026-11-04_sin-indicio-150`](../../experiments/slm-directo/corridas/2026-11-04_sin-indicio-150/conclusiones.md#conclusiones), conclusión 5.
-- **Afecta a:** [#33](https://github.com/Corchets/bitacora_tesis/issues/33), por cómo se cuentan las estafas sin pedido, y los capítulos 8 y 9.
+- **Afecta a:** [#33](https://github.com/Corchets/vishing_detector/issues/33), por cómo se cuentan las estafas sin pedido, y los capítulos 8 y 9.
 
 ## Qué encontramos
 

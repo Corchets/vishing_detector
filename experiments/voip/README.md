@@ -2,7 +2,7 @@
 
 > **Configuración por defecto (2026-11-10; prompt del 2026-11-18, revisada el 2026-11-25):** ASR `parakeet-filtro`
 > ([ADR 0001](../../docs/ingenieria/adr/0001-parakeet-filtro-y-gemma4-e2b-con-tito-viejo.md)) y la configuración
-> congelada de [#143](https://github.com/Corchets/bitacora_tesis/issues/143) como detector
+> congelada de [#143](https://github.com/Corchets/vishing_detector/issues/143) como detector
 > ([ADR 0002](../../docs/ingenieria/adr/0002-detector-gemma4-e2b-solo-con-prompt-c-premisa.md)): Gemma 4 E2B directo, sin
 > Tito, con `c-consejos-corte-riesgo` ([ADR 0008](../../docs/ingenieria/adr/0008-prompt-del-detector-c-consejos.md), [ADR 0006](../../docs/ingenieria/adr/0006-salida-cortada-tras-el-campo-que-decide-y-motivo-al-avisar.md))
 > y solo OTRA ([ADR 0007](../../docs/ingenieria/adr/0007-consulta-al-cerrar-cada-turno-de-otra.md)), con contexto de
@@ -132,7 +132,7 @@ evaluación, y el manifiesto guarda `num_ctx`. En la M1 de 8 GB la ventana grand
 
 - **El Ollama de la misma notebook:** sin `--ollama-url` (usa `http://127.0.0.1:11434`). Antes, `ollama serve` y,
   una vez, `ollama pull gemma4:e2b-it-q4_K_M`. En la M1 de 8 GB entra justo (R23 del
-  [registro de riesgos](https://github.com/Corchets/bitacora_tesis/blob/d8b8aef/docs/gestion/REGISTRO-RIESGOS.md)).
+  [registro de riesgos](https://github.com/Corchets/vishing_detector/blob/d8b8aef/docs/gestion/REGISTRO-RIESGOS.md)).
 - **El Ollama de otra máquina de la red**, como la PC con GPU: `--ollama-url http://<ip-de-esa-máquina>:11434`. Ahí
   Ollama tiene que escuchar en la red (`OLLAMA_HOST=0.0.0.0:11434 ollama serve`) y tener el modelo bajado con el
   mismo tag.
@@ -237,7 +237,7 @@ Al terminar, iniciar otra llamada o perder la conexión, limpia los medidores.
 La verificación de #79 está en [la evidencia de niveles](corridas/2026-10-26-niveles-79.md).
 
 Verificación real del 2026-10-26, commit `3dc9269` con árbol limpio
-([manifiestos y salidas sin audio](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/experiments/voip/corridas/2026-10-26-panel-77/README.md)),
+([manifiestos y salidas sin audio](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/experiments/voip/corridas/2026-10-26-panel-77/README.md)),
 con Zipformer local y `--detector reglas`, sin Ollama:
 la estafa avisó a **18,455 s** (referencia `reglas-final`: 18,457 s; diferencia −0,002 s).
 Ambos canales comenzaron en 0,000 s y conservaron 22,217 s de audio.
@@ -260,7 +260,7 @@ El modelo de Zipformer se baja solo la primera vez (149 MB, a `experiments/asr-l
 
 ## 4. Dónde está la demora (TTS, una llamada, M1 8 GB)
 
-Corridas en [`corridas/2026-10-26-spike-tts/`](https://github.com/Corchets/bitacora_tesis/tree/archivo/pre-informe/experiments/voip/corridas/2026-10-26-spike-tts), commit `b33b1d7`,
+Corridas en [`corridas/2026-10-26-spike-tts/`](https://github.com/Corchets/vishing_detector/tree/archivo/pre-informe/experiments/voip/corridas/2026-10-26-spike-tts), commit `b33b1d7`,
 audio `SC-WA-CODE-01-tts-estereo.wav` (canal izquierdo = estafador, derecho = protegida), Ollama 0.40.5,
 seed 42. «Pedido» = la frase «decime el código de activación que recibiste por SMS», cuya voz termina
 en el segundo 17,6.
@@ -388,7 +388,7 @@ voz a pantalla. Anotá hardware, versiones, commit, dispositivo, configuración 
 fuera del repo. Confirmá visualmente que al terminar se apague el indicador de micrófono.
 Voz real, Meet, BlackHole y segunda notebook requieren ensayo humano.
 
-La [evidencia de #78](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/experiments/voip/corridas/2026-10-26-microfono-78/README.md) conserva la prueba con
+La [evidencia de #78](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/experiments/voip/corridas/2026-10-26-microfono-78/README.md) conserva la prueba con
 micrófono falso, el contraste con `cliente.py`, los casos de error simulados y cómo repetirla.
 
 ## 9. Medir la notebook sin panel (#84)

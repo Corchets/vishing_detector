@@ -1,6 +1,6 @@
 # Prompt v5: maniobras, pedidos indirectos y excepción de datos
 
-**Fecha:** 2026-11-05. **Issue:** [#51](https://github.com/Corchets/bitacora_tesis/issues/51), sigue abierto.
+**Fecha:** 2026-11-05. **Issue:** [#51](https://github.com/Corchets/vishing_detector/issues/51), sigue abierto.
 
 > **Estado: propuesta sin discutir.** Diagnóstico sobre los 150 casos de desarrollo, ya vistos, con referencias y roles sin revisión
 > humana. No es una evaluación final. No toca la reserva, no decide
@@ -115,7 +115,7 @@ tiene v4. Esto no valida la regla, por tres razones:
 | Modelo | `gemma4:e2b-it-q4_K_M`, digest `b37049369adf…` |
 | Parámetros | `num_ctx` 4096, seed 42, temperatura 0, `--seguir-tras-aviso`, sin reglas |
 | Prompts | `v5-maniobras` `4d46ccb9c881e37e`, `v5-indirectos` `0535596c8b517b10`, `v5-sin-excepcion` `8ed94066e673fac4`, `v5` `e6f62043d0d95cd1` |
-| Código | Rama [`prompt-v5-colab`](https://github.com/Corchets/bitacora_tesis/tree/prompt-v5-colab), commit `26e1b17`, script fijado en `f3f9a78` (SHA-256 `0374a355…`), [procedimiento](../../colab/README-PROMPT-V5.md) |
+| Código | Rama [`prompt-v5-colab`](https://github.com/Corchets/vishing_detector/tree/prompt-v5-colab), commit `26e1b17`, script fijado en `f3f9a78` (SHA-256 `0374a355…`), [procedimiento](../../colab/README-PROMPT-V5.md) |
 | Duración | Maniobras 21,9 min; `v5` 18,4; indirectos 17,2; sin excepción 16,8; controles 6,9 |
 
 Las cifras salen de los CSV de esta carpeta, sin correr modelos: `python -I analizar_v5.py`, desde `experiments/slm-directo`. Las de citas y de posición del aviso usan las

@@ -5,7 +5,7 @@ Galaxy A56, sobre tres conversaciones traducidas por Luciano para #144. **Solo m
 No selecciona stack ni cierra D08 ni D09.
 
 > **Conversaciones de test de #144.** EN-07, EN-09 y EN-13 son del test de #144
-> ([`ISSUE-144-INGLES-18-2026-11-07.md`](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/docs/corpus/ISSUE-144-INGLES-18-2026-11-07.md)). Se usaron con
+> ([`ISSUE-144-INGLES-18-2026-11-07.md`](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/docs/corpus/ISSUE-144-INGLES-18-2026-11-07.md)). Se usaron con
 > la configuración ya congelada y bajo una condición: no se miran ni se informan riesgo, avisos, motivos ni evidencia.
 > [`turnos.jsonl`](turnos.jsonl) los guarda crudos para la evaluación final. [`resumir.py`](resumir.py) no los lee.
 > El único dato que se filtra es inevitable: que hubo 3 consultas de motivo, una por conversación, sin línea ni contenido.
@@ -70,7 +70,7 @@ Esto deja dos casos especiales en EN-07:
 
 ## Primer intento: esquema ignorado por `llama-server`
 
-El [primer intento](https://github.com/Corchets/bitacora_tesis/tree/archivo/pre-informe/experiments/slm-directo/corridas/2026-11-10_a56-congelada-latencia/intento-1-esquema-ignorado) dio 0/40 consultas válidas (`sin_riesgo`). La causa:
+El [primer intento](https://github.com/Corchets/vishing_detector/tree/archivo/pre-informe/experiments/slm-directo/corridas/2026-11-10_a56-congelada-latencia/intento-1-esquema-ignorado) dio 0/40 consultas válidas (`sin_riesgo`). La causa:
 
 - `llama-server` recibía el esquema como `response_format`, y con la plantilla de Gemma lo aplica de forma perezosa.
 - Por eso dejaba pasar un bloque ` ```json\n ` (3 tokens) antes del `{`, y la coma del riesgo quedaba fuera de los 14

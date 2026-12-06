@@ -1,7 +1,7 @@
 # #152, opción B: Gemma 4 E2B como ASR en lugar de Parakeet
 
 - **Fecha:** 2026-11-10. Corrió Claude con Mateo Antenucci, en la Mac de Mateo.
-- **Issue:** [#152](https://github.com/Corchets/bitacora_tesis/issues/152), opción B: E2B transcribe cada tramo y
+- **Issue:** [#152](https://github.com/Corchets/vishing_detector/issues/152), opción B: E2B transcribe cada tramo y
   después lee el texto. Se compara con lo que hay hoy (A, [ADR 0001](../../../../docs/ingenieria/adr/0001-parakeet-filtro-y-gemma4-e2b-con-tito-viejo.md)).
 - **Script:** [`comparar_e2b_transcribe.py`](../../comparar_e2b_transcribe.py).
 
@@ -144,5 +144,5 @@ Queda como trabajo futuro.
 
 - TTS con voces mexicanas, sin ruido, y un solo hablante por clip.
 - 6 casos y 155 turnos. Alcanza para comparar los dos reconocedores, no para estimar su WER con voz real.
-- Una Mac M4, no un teléfono ([#141](https://github.com/Corchets/bitacora_tesis/issues/141)).
+- Una Mac M4, no un teléfono ([#141](https://github.com/Corchets/vishing_detector/issues/141)).
 - Un solo prompt de transcripción para E2B, sin ajustar.

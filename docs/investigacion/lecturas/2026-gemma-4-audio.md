@@ -1,7 +1,7 @@
 # Gemma 4 con entrada de audio
 
 - **Qué es:** la familia de modelos abiertos Gemma 4, de Google DeepMind, con licencia Apache 2.0. Los tamaños E2B, E4B y 12B aceptan audio, además de texto e imagen.
-- **Para qué la miramos:** [#152](https://github.com/Corchets/bitacora_tesis/issues/152), la alternativa de que E2B escuche el audio de la llamada y se simplifique o se saque el ASR.
+- **Para qué la miramos:** [#152](https://github.com/Corchets/vishing_detector/issues/152), la alternativa de que E2B escuche el audio de la llamada y se simplifique o se saque el ASR.
 - **Fecha de consulta de todas las fuentes:** 2026-11-06.
 - **Estado:** fuentes candidatas. No se citan en la tesis hasta que #152 decida si la alternativa sigue. Si queda afuera, sirven para el capítulo 11 (trabajo futuro).
 

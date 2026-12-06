@@ -1,7 +1,7 @@
 # Ensayo #50 — SLM local directo sobre texto incremental
 
 > **Estado: propuesta sin discutir.** Material de desarrollo para
-> [#50](https://github.com/Corchets/bitacora_tesis/issues/50). No elige modelo
+> [#50](https://github.com/Corchets/vishing_detector/issues/50). No elige modelo
 > ([D09](../../docs/gestion/MAPA-DECISIONES.md#d09--elegir-asr-y-detector)), no congela
 > la política de alerta ([D08](../../docs/gestion/MAPA-DECISIONES.md#d08--congelar-protocolo-experimental))
 > ni valida la referencia humana ([D07](../../docs/gestion/MAPA-DECISIONES.md#d07--aprobar-taxonomía-y-evento-crítico)).
@@ -79,9 +79,9 @@ Formato y reglas en [casos/README.md](casos/README.md); qué hay, dónde y con q
 [catálogo de conversaciones](casos/CATALOGO-CONVERSACIONES.md). Cinco grupos:
 
 - **`piloto_escrito`:** versión escrita de los 7 pares del
-  [piloto](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/docs/corpus/METODO-CREACION-CORPUS.md#selección-inicial-del-piloto).
+  [piloto](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/docs/corpus/METODO-CREACION-CORPUS.md#selección-inicial-del-piloto).
   Sirve también como insumo para preparar las fichas de grabación de
-  [#39](https://github.com/Corchets/bitacora_tesis/issues/39).
+  [#39](https://github.com/Corchets/vishing_detector/issues/39).
 - **`trampa`:** lo que pide #50: pedidos indirectos, menciones legítimas parecidas,
   negaciones, pedidos partidos como los entregaría un ASR, evidencia separada por
   mucho texto y conversaciones largas.
@@ -93,7 +93,7 @@ Formato y reglas en [casos/README.md](casos/README.md); qué hay, dónde y con q
   [diseño y límites](casos/DISENO-CORPUS-V2.md) y [qué grabar para ASR](casos/GRABACIONES-ASR.md).
 - **`legitimas_cotidianas`:** 94 legítimas de desarrollo, sumadas el 2026-11-06 y escritas
   como llamadas entrantes de números desconocidos, para medir dentro del alcance
-  ([#151](https://github.com/Corchets/bitacora_tesis/issues/151)). Quedan fuera del
+  ([#151](https://github.com/Corchets/vishing_detector/issues/151)). Quedan fuera del
   manifiesto de la reserva. Ver [la sección del grupo](casos/README.md#legítimas-cotidianas).
 
 > **Estado: propuesta sin discutir.** El runner usa desarrollo por defecto y el
@@ -150,7 +150,7 @@ python visor.py corridas/<una> corridas/<otra> --abrir
 
 > **Nota del 2026-11-21:** el panel de lectura de casos, los formularios ciegos de #145, el panel general y la
 > comparación de corridas de 150 eran herramientas para leer resultados, no evidencia. Salieron del repo con sus
-> tests y quedan en el tag [`archivo/pre-informe`](https://github.com/Corchets/bitacora_tesis/tree/archivo/pre-informe/experiments/slm-directo/analisis/tablero).
+> tests y quedan en el tag [`archivo/pre-informe`](https://github.com/Corchets/vishing_detector/tree/archivo/pre-informe/experiments/slm-directo/analisis/tablero).
 > Las respuestas de la revisión ciega de #145 y su comparación con el detector están en
 > [`analisis/2026-11-20-detector-vs-luciano/`](analisis/2026-11-20-detector-vs-luciano/README.md).
 > Para comparar dos corridas sigue el [visor](#el-visor).
@@ -199,7 +199,7 @@ procesado queda guardado.
 ### Filtro Tito→SLM con modelos simulados (#69)
 
 Primera entrega funcional del experimento
-[#68](https://github.com/Corchets/bitacora_tesis/issues/68): demuestra una
+[#68](https://github.com/Corchets/vishing_detector/issues/68): demuestra una
 conversación completa que pasa por el filtro de consulta al SLM, con Tito y
 SLM simulados. Reutiliza el recorrido incremental existente con la adaptación
 mínima: el comparador directo (`slm|…`) sigue corriendo igual y por cada SLM
@@ -232,7 +232,7 @@ conversación completa nunca derivada conserva su denominador (vishing sin aviso
 legítima sin aviso correcto). El reporte agrega la sección «Filtro Tito→SLM
 (derivación y ahorro)» con primera derivación, consultas evitadas y costo
 Tito+SLM. Corrida de referencia:
-[`corridas/2026-10-26_125526_demo-tito-slm-simulado`](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/experiments/slm-directo/corridas/2026-10-26_125526_demo-tito-slm-simulado/resumen.md).
+[`corridas/2026-10-26_125526_demo-tito-slm-simulado`](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/experiments/slm-directo/corridas/2026-10-26_125526_demo-tito-slm-simulado/resumen.md).
 Límites: Tito y SLM son simulados con tiempos deterministas de juguete; el umbral
 0,5 es convención exploratoria, no probabilidad ni umbral validado; el Tito real
 (RoBERTuito + regresión) llega con #70. No cierra D07, D08 ni D09.
@@ -272,7 +272,7 @@ python resumen.py corridas/*_tito-real-8casos --trayectorias
 
 Corrida de referencia (Tito real + SLM simulado, umbral 0,5, 8 casos, 105
 líneas, 316 filas = 105×3 + cabecera):
-[`corridas/2026-10-26_132027_tito-real-8casos`](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/experiments/slm-directo/corridas/2026-10-26_132027_tito-real-8casos/resumen.md).
+[`corridas/2026-10-26_132027_tito-real-8casos`](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/experiments/slm-directo/corridas/2026-10-26_132027_tito-real-8casos/resumen.md).
 Tito puntuó solo hasta la activación de cada caso: 43 puntajes en la variante
 filtrada (no 105; corrección #97). Hubo 35 actualizaciones con consulta omitida
 y 70 consultas al SLM; ocho de esas consultas ocurrieron en la misma
@@ -311,11 +311,11 @@ Sin descargas, entrenamiento ni inferencia de modelos reales. Verificación
 sobre el commit `0a95968b7de9ed1a689cecb4a88a3e8e9f373f8e`, con los cambios
 locales de curación y documentación de #96 presentes.
 
-El [informe de #97 del 2026-10-27](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/experiments/slm-directo/CIERRE-97.md) conserva el estado histórico
+El [informe de #97 del 2026-10-27](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/experiments/slm-directo/CIERRE-97.md) conserva el estado histórico
 de #96. El usuario aprobó y cerró #96 el 2026-10-28, según el
-[registro vigente](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/experiments/slm-directo/CURACION-TITO-2026-10-28.md#aprobación-del-usuario--2026-10-28).
+[registro vigente](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/experiments/slm-directo/CURACION-TITO-2026-10-28.md#aprobación-del-usuario--2026-10-28).
 La verificación técnica de #97 es conforme; el usuario indicó cerrarlo el
-2026-10-28. [Registro del cierre](https://github.com/Corchets/bitacora_tesis/issues/97).
+2026-10-28. [Registro del cierre](https://github.com/Corchets/vishing_detector/issues/97).
 No requiere reentrenamiento para verificarse.
 El diagnóstico de calidad del Tito actual corresponde a #98.
 
@@ -460,7 +460,7 @@ procesado queda guardado. `--num-batch 32` hace que Ollama reutilice la transcri
 ya procesada ([caché](analisis/2026-10-21-cache-prefijo/README.md)).
 
 Lo medido en una PC con Ollama **no es una medición en Android**
-([R13](https://github.com/Corchets/bitacora_tesis/blob/d8b8aef/docs/gestion/REGISTRO-RIESGOS.md)): sirve para ordenar candidatos, no para
+([R13](https://github.com/Corchets/vishing_detector/blob/d8b8aef/docs/gestion/REGISTRO-RIESGOS.md)): sirve para ordenar candidatos, no para
 afirmar rendimiento móvil.
 
 ## 7. Cómo leer el resumen
@@ -496,16 +496,16 @@ afirmar rendimiento móvil.
 | 2026-10-13 | Línea base de reglas sobre los 53 casos: [`corridas/2026-10-13_224418_linea-base-reglas`](corridas/2026-10-13_224418_linea-base-reglas/resumen.md). | Aviso en 23 de 29 vishing y **falsa alarma en 14 de 24 legítimas**. Los 5 avisos «antes del pedido» no son anticipación: son palabras sueltas en el contexto (`plata`, `pago`, `verificacion`; `plata` incluso dentro de «plataforma»). No avisan en pedidos sin palabra clave (`TR-01`, `LAB-digitos-sin-palabra`, `LAB-pantalla-sin-programa`) ni en `SC-PREMIO-01-e01`. Es la vara que el SLM tiene que superar: distinguir mención de pedido. |
 | 2026-10-14 | **Primera corrida real del SLM**: `qwen3.5:2b`, prompt `tarea`, hablantes `ab`, las 8 conversaciones de la demo, en una PC con Windows 11 (12 núcleos, 32 GB de RAM, modelo en GPU) y Ollama 0.40.4. Carpeta `2026-10-14_172248_demo-qwen3.5-2b`, todavía en esa PC. | 73 respuestas válidas, ninguna fallida. Avisó en 2 de 4 vishing, las dos en la línea del pedido (`SC-WA-CODE-01-e01` L4, `SC-SOPORTE-CLAVE-01-e01` L6), y en **0 de 4 legítimas**; las reglas dieron falsa alarma en esas 4 (`LG-WA-CONSULTA-01-e01`, `LG-SUPPORT-INFO-01-e01`, `TR-02`, `TR-08`, este último por «Pasame el código» antes de «del candado»). No avisó en el pedido indirecto `TR-01` (riesgo 0,65 en el pedido, sin alerta) ni en `TR-12`, que no tiene pedido: el prompt v1 solo alerta por pedidos. Avisar por «riesgo ≥ 0,6» en vez de `alerta_sugerida` sumaría `TR-01` y una falsa alarma en `LG-SUPPORT-INFO-01-e01` L9 (D08). La alerta va y viene entre líneas con el mismo riesgo y el motivo de `SC-SOPORTE-CLAVE` menciona un «código de verificación» que nadie pidió. 0,53 s por línea (p50) con GPU y 2,2 GB de memoria: más del doble del presupuesto de gama alta. Son 8 casos escritos: no mide rendimiento. La corrida mostró un error del verificador de citas con varias líneas numeradas, corregido el mismo día. |
 | 2026-10-14 | `qwen3.5:0.8b` sobre los 53 casos (prompt `tarea`, hablantes `ab`), en la misma PC: [`corridas/2026-10-14_173532_demo-qwen3.5-0.8b`](corridas/2026-10-14_173532_demo-qwen3.5-0.8b/resumen.md). El resumen se reprodujo idéntico a partir de los datos crudos. | 464 respuestas válidas. Aviso en 26 de 29 vishing y falsa alarma en 8 de 24 legítimas (reglas: 23/29 y 14/24). Mejor que las reglas en piloto y trampas (falsas alarmas 2/7 y 2/7, contra 7/7 y 6/7) y peor en las legítimas del laboratorio (4/10 contra 1/10). Pero **el riesgo es binario** (solo 0 o 1) y **el modelo inventa pedidos**: los 7 avisos «antes del pedido» y las falsas alarmas en llamadas de banco dicen «te están pidiendo un código» cuando nadie lo pidió todavía. Reacciona al contexto (banco + urgencia), no al pedido, así que esos avisos tempranos no son anticipación. 545 MB de memoria y 0,28 s por línea (p50) con GPU: el único tamaño probado cerca del presupuesto de gama alta. |
-| 2026-10-14 | `qwen3.5:2b` sobre los 53 casos, **dos veces con la misma configuración**: [`172930`](corridas/2026-10-14_172930_demo-qwen3.5-2b/resumen.md) y [`175451`](corridas/2026-10-14_175451_demo-qwen3.5-2b/resumen.md). Se suma el `manifiesto.json` de la primera demo ([`172248`](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/experiments/slm-directo/corridas/2026-10-14_172248_demo-qwen3.5-2b/resumen.md)). | Aviso en 20 y 21 de 29 vishing y falsa alarma en **2 de 24** legítimas (`TR-03`, consejo lleno de negaciones; `TR-05`, transferencia entre amigos). Riesgo graduado (13 valores distintos). Falla en pedidos indirectos y en varios guiones del laboratorio (`LAB-arca-deuda`, `LAB-giro-sin-plata`, `LAB-digitos-sin-palabra`). **Las dos corridas iguales no dieron lo mismo**: difieren 60 de 464 respuestas y el resultado de 2 casos (`LAB-pantalla-sin-programa` avisa en una y no en la otra; `TR-09` avisa en L7 o L6). Con temperatura 0 y semilla fija, en esta PC con GPU no hay determinismo: hay que repetir cada configuración e informar la variación. 2,2 GB y 0,52 s por línea. |
-| 2026-10-14 | `qwen3.5:4b` sobre los 53 casos ([`174602`](corridas/2026-10-14_174602_demo-qwen3.5-4b/resumen.md)) y demo de 8 ([`182137`](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/experiments/slm-directo/corridas/2026-10-14_182137_demo-qwen3.5-4b/resumen.md)). | Aviso en **29 de 29** vishing, pero falsa alarma en **15 de 24** (más que las reglas) y 17 avisos antes del pedido. Marca alerta en 220 de 464 líneas: avisa por sospecha de suplantación («te están simulando ser soporte») y trata pedidos relatados como actuales («me llamaron para que baje un programa»). 2,9 GB y 0,90 s por línea. Con el prompt v1, más grande no fue mejor: fue más alarmista. |
+| 2026-10-14 | `qwen3.5:2b` sobre los 53 casos, **dos veces con la misma configuración**: [`172930`](corridas/2026-10-14_172930_demo-qwen3.5-2b/resumen.md) y [`175451`](corridas/2026-10-14_175451_demo-qwen3.5-2b/resumen.md). Se suma el `manifiesto.json` de la primera demo ([`172248`](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/experiments/slm-directo/corridas/2026-10-14_172248_demo-qwen3.5-2b/resumen.md)). | Aviso en 20 y 21 de 29 vishing y falsa alarma en **2 de 24** legítimas (`TR-03`, consejo lleno de negaciones; `TR-05`, transferencia entre amigos). Riesgo graduado (13 valores distintos). Falla en pedidos indirectos y en varios guiones del laboratorio (`LAB-arca-deuda`, `LAB-giro-sin-plata`, `LAB-digitos-sin-palabra`). **Las dos corridas iguales no dieron lo mismo**: difieren 60 de 464 respuestas y el resultado de 2 casos (`LAB-pantalla-sin-programa` avisa en una y no en la otra; `TR-09` avisa en L7 o L6). Con temperatura 0 y semilla fija, en esta PC con GPU no hay determinismo: hay que repetir cada configuración e informar la variación. 2,2 GB y 0,52 s por línea. |
+| 2026-10-14 | `qwen3.5:4b` sobre los 53 casos ([`174602`](corridas/2026-10-14_174602_demo-qwen3.5-4b/resumen.md)) y demo de 8 ([`182137`](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/experiments/slm-directo/corridas/2026-10-14_182137_demo-qwen3.5-4b/resumen.md)). | Aviso en **29 de 29** vishing, pero falsa alarma en **15 de 24** (más que las reglas) y 17 avisos antes del pedido. Marca alerta en 220 de 464 líneas: avisa por sospecha de suplantación («te están simulando ser soporte») y trata pedidos relatados como actuales («me llamaron para que baje un programa»). 2,9 GB y 0,90 s por línea. Con el prompt v1, más grande no fue mejor: fue más alarmista. |
 | 2026-10-14 | **Solo CPU, 2 hilos**: `qwen3.5:0.8b` y `qwen3.5:2b` con `--solo-cpu --hilos 2` sobre las 14 conversaciones del piloto escrito, en la misma PC: [`corridas/2026-10-14_191429_cpu-2hilos`](corridas/2026-10-14_191429_cpu-2hilos/resumen.md). El manifiesto registra `num_gpu: 0` y `num_thread: 2`, y Ollama informa 0 MB en GPU. | 322 respuestas del SLM (161 por modelo), todas válidas. **Los totales no cambian**: el 2B dio el mismo resultado que las dos corridas con GPU en las 14 conversaciones (contra la primera, 13 de 161 líneas con otro riesgo y 1 con otra alerta). El 0.8B mantuvo 7/7 y 2/7, pero pasó a avisar antes del pedido en `SC-FAMILIAR-DINERO-01-e01` (L8 en vez de L9) y `SC-PREMIO-01-e01` (L6 en vez de L8), las dos veces diciendo que piden un «código» que nadie pidió: no es anticipación. **El tiempo sí**: mediana de 3,9 s por línea con el 0.8B y 8,2 s con el 2B (con GPU, 0,27 y 0,52 s en esas mismas conversaciones), p95 de 7,3 s y 13,0 s, máximo de 9,1 s y 20,9 s. Las líneas con alerta tardan casi el doble que las otras (el modelo escribe motivo y cita), pero las otras ya tardan 3,4 s y 7,6 s de mediana y ninguna bajó de 2 s. El aviso del 2B llegaría al menos 11,7 s después de la frase del pedido (mediana de esas líneas), y más si las líneas se encolan. Ambos quedan muy lejos del gate de latencia de [PREFACTIBILIDAD-TECNICA](../../docs/investigacion/PREFACTIBILIDAD-TECNICA.md) (p95 ≤ 1,5 s; más de 2,0 s no es aceptable). La memoria es casi la misma: 547 MB y 2,2 GB. Las reglas, que corren en la misma tanda, dieron idéntico a la línea base. Es una PC x86 de escritorio, no un teléfono. |
 | 2026-10-17 | Línea base de reglas en Apple M1 (8 núcleos, 8 GB RAM): [`corridas/2026-10-17_150455_m1-reglas`](corridas/2026-10-17_150455_m1-reglas/resumen.md). | Aviso en 23 de 29 vishing y falsa alarma en 14 de 24 legítimas (idéntico a la línea base en Windows). Latencia p50 de 5 ms y p95 de 13 ms. |
 | 2026-10-17 | Escalera en Apple M1 (GPU Metal GGUF) con Ollama 0.40.5 sobre 53 casos: [`corridas/2026-10-17_150516_m1-gguf`](corridas/2026-10-17_150516_m1-gguf/resumen.md). Modelos `qwen3.5:0.8b-q8_0`, `2b-q8_0` y `4b-q4_K_M`. | 0.8B y 2B completaron los 53 casos. 0.8B: 27/29 vishing con aviso, 9/24 falsas alarmas, p50 de 1282 ms y p95 de 3462 ms. 2B: 20/29 vishing con aviso, 2/24 falsas alarmas, p50 de 2646 ms y p95 de 6036 ms. El 4B completó 42 casos (24/24 vishing, 9/18 falsas alarmas, p50 6606 ms) y fue interrumpido por el coordinador a las 16:21 por presión severa de memoria (swap de 15 GB, 3.5 GB libres en disco y VM Docker activa en 8 GB de RAM). |
 | 2026-10-17 | Comparación de reproducibilidad M1 vs Windows 11 sobre casos válidos comunes en ambas plataformas: [`analisis/2026-10-17-m1-vs-windows/`](analisis/2026-10-17-m1-vs-windows/README.md) (`comparar_m1_windows.py`). | Acuerdo en decisión de aviso de 51/53 (96.2%) en 0.8B, 52/53 (98.1%) en 2B y 40/42 (95.2%) en 4B evaluados. Acuerdo en línea exacta de 90.6% (0.8B), 96.2% (2B) y 88.1% (4B). Latencias en M1 fueron ~4.6x mayores en 0.8B y ~5.0x en 2B respecto de Windows con GPU. |
 | 2026-10-21 | **Caché del prefijo** en M1 con `qwen3.5:0.8b-q8_0` y `TR-04`: [`analisis/2026-10-21-cache-prefijo/`](analisis/2026-10-21-cache-prefijo/README.md). | Qwen 3.5 es híbrido y Ollama 0.40.5 solo retoma desde puntos guardados: cada línea vuelve a procesar ~530–630 tokens (480–1150 ms), no solo la línea nueva. Con `--num-batch 32`, 51–153 tokens (100–175 ms). Sobre los 53 casos, 453 de 464 respuestas idénticas y el mismo aviso en 52 de 53; p50 de 1282 a 1017 ms y p95 de 3465 a 2993 ms. |
 | 2026-10-21 | Análisis de errores del prompt v1 y **prompt v2** (`--prompts v2`): [`analisis/2026-10-21-errores-y-prompt-v2/`](analisis/2026-10-21-errores-y-prompt-v2/README.md). Corrida [`2026-10-21_182201_m1-0.8b-v1v2-nb32`](corridas/2026-10-21_182201_m1-0.8b-v1v2-nb32/resumen.md). | El 2B pierde siempre las mismas estafas: pedidos de dinero con razón creíble o sin palabra clave y pedidos indirectos de código; deja 49 líneas con riesgo ≥ 0,6 sin alerta. Exigir que la cita esté en el texto no ayuda. El v2 con el 0.8B quedó en los 24 casos del laboratorio, cortado por memoria con Docker abierto (el swap llegó a 9,4 GB porque el primer vigilante no podía cortar; corregido): 11/14 estafas y 2/10 falsas alarmas contra 13/14 y 4/10 del v1, sin motivos de «código» inventados. No alcanza para comparar. |
-| 2026-10-26 | Recorrido Tito→SLM con modelos simulados ([#69](https://github.com/Corchets/bitacora_tesis/issues/69)): `filtro_tito.py`, flags `--filtro-tito/--tito-puntajes/--tito-fallo-en/--tito-umbral`, `slm_falso.py`, `demo_tito_slm.sh`, `tests/test_filtro_tito.py` y corrida [`2026-10-26_125526_demo-tito-slm-simulado`](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/experiments/slm-directo/corridas/2026-10-26_125526_demo-tito-slm-simulado/resumen.md). | El par de WhatsApp pasa de punta a punta: Tito simulado deriva en L4, el SLM avisa en L4 del vishing (`=R`) y no avisa en la legítima; 3 consultas y 6 evitadas por configuración. 14 tests nuevos (umbral con igualdad, persistencia, historial íntegro, indicio falible, fallos, aviso único, reinicio, costo y denominadores) y 54 previos en verde. Sin modelos reales: no elige detector ni cierra D07/D08/D09. |
-| 2026-11-04 y 2026-11-05 | **Prompts v1, v3, v4 y v5 con Gemma 4 E2B y Tito sobre los 150 casos de desarrollo** ([#51](https://github.com/Corchets/bitacora_tesis/issues/51)): [análisis unificado](corridas/2026-11-04_193946_prompt-v3-a-solo-y-con-indicio/analisis.md), [análisis de v5](corridas/2026-11-05_prompt-v5-tito-sin-indicio/analisis.md) y [fallas del corpus](casos/FALLAS-Y-CORPUS-2026-11-05.md). | En Colab (Tesla T4, `gemma4:e2b-it-q4_K_M`, Tito sin indicio): `v1` da 53–54/75 estafas con aviso y 14/75 falsas alarmas (`ab`) o 53/75 y 12/75 (`rol`); `v3` sube falsas alarmas a 34–35/75 (el orden de campos de v2 explica 16 de esas 21 falsas alarmas extra frente a `v3-orden-v1`, 57/75 y 18/75); `v4` con `--hablantes rol` da **55/75 estafas y 13/75 falsas alarmas** en dos corridas idénticas (`v4-cita-libre` da 55/75 y 12/75); las cuatro variantes de `v5` (`v5-maniobras` 57/16, `v5-indirectos` 55/12, `v5-sin-excepcion` 56/13 y `v5` 57/13) **no mejoran a `v4` de forma consistente** ni detectan las 6 estafas sin pedido del corpus v2. En las 14 condiciones con Tito sin indicio, el caso explica el 82 % de la varianza y la condición el 2 %. La demo en vivo (`experiments/voip`) queda por defecto con `v4`, `--hablantes rol` y `--sin-indicio` (ADR 0001 pendiente de reabrir con el equipo). |
+| 2026-10-26 | Recorrido Tito→SLM con modelos simulados ([#69](https://github.com/Corchets/vishing_detector/issues/69)): `filtro_tito.py`, flags `--filtro-tito/--tito-puntajes/--tito-fallo-en/--tito-umbral`, `slm_falso.py`, `demo_tito_slm.sh`, `tests/test_filtro_tito.py` y corrida [`2026-10-26_125526_demo-tito-slm-simulado`](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/experiments/slm-directo/corridas/2026-10-26_125526_demo-tito-slm-simulado/resumen.md). | El par de WhatsApp pasa de punta a punta: Tito simulado deriva en L4, el SLM avisa en L4 del vishing (`=R`) y no avisa en la legítima; 3 consultas y 6 evitadas por configuración. 14 tests nuevos (umbral con igualdad, persistencia, historial íntegro, indicio falible, fallos, aviso único, reinicio, costo y denominadores) y 54 previos en verde. Sin modelos reales: no elige detector ni cierra D07/D08/D09. |
+| 2026-11-04 y 2026-11-05 | **Prompts v1, v3, v4 y v5 con Gemma 4 E2B y Tito sobre los 150 casos de desarrollo** ([#51](https://github.com/Corchets/vishing_detector/issues/51)): [análisis unificado](corridas/2026-11-04_193946_prompt-v3-a-solo-y-con-indicio/analisis.md), [análisis de v5](corridas/2026-11-05_prompt-v5-tito-sin-indicio/analisis.md) y [fallas del corpus](casos/FALLAS-Y-CORPUS-2026-11-05.md). | En Colab (Tesla T4, `gemma4:e2b-it-q4_K_M`, Tito sin indicio): `v1` da 53–54/75 estafas con aviso y 14/75 falsas alarmas (`ab`) o 53/75 y 12/75 (`rol`); `v3` sube falsas alarmas a 34–35/75 (el orden de campos de v2 explica 16 de esas 21 falsas alarmas extra frente a `v3-orden-v1`, 57/75 y 18/75); `v4` con `--hablantes rol` da **55/75 estafas y 13/75 falsas alarmas** en dos corridas idénticas (`v4-cita-libre` da 55/75 y 12/75); las cuatro variantes de `v5` (`v5-maniobras` 57/16, `v5-indirectos` 55/12, `v5-sin-excepcion` 56/13 y `v5` 57/13) **no mejoran a `v4` de forma consistente** ni detectan las 6 estafas sin pedido del corpus v2. En las 14 condiciones con Tito sin indicio, el caso explica el 82 % de la varianza y la condición el 2 %. La demo en vivo (`experiments/voip`) queda por defecto con `v4`, `--hablantes rol` y `--sin-indicio` (ADR 0001 pendiente de reabrir con el equipo). |
 
 > **Nota del 2026-11-21:** este registro termina el 2026-11-05. Para el resto del proceso, hasta la evaluación final,
 > ver el [mapa del proceso](../../docs/tesis/MAPA-DEL-PROCESO.md).
@@ -521,7 +521,7 @@ correspondan, en los documentos de decisión.
 
 | Decisión | Alternativa descartada por ahora | Motivo |
 |---|---|---|
-| Una línea = una actualización (turno cerrado). | Fragmentos de ASR o ventanas de tiempo. | Es lo que fija #50 y la [arquitectura §6](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/docs/ingenieria/ARQUITECTURA.md#6-dirección-del-detector-y-visualización-consolidada). |
+| Una línea = una actualización (turno cerrado). | Fragmentos de ASR o ventanas de tiempo. | Es lo que fija #50 y la [arquitectura §6](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/docs/ingenieria/ARQUITECTURA.md#6-dirección-del-detector-y-visualización-consolidada). |
 | Prefijo completo en cada actualización; fallo si no entra en `num_ctx` (4096). | Recortar historial (el laboratorio usaba 1024 tokens y 300 caracteres por turno). | #50 pide no recortar en silencio. |
 | Temperatura 0 y `seed` 42. | Muestreo con temperatura. | Repetibilidad. |
 | Salida forzada con esquema JSON y validada. | Texto libre. | El laboratorio vio respuestas en prosa sin forzar el formato. |
@@ -536,10 +536,10 @@ correspondan, en los documentos de decisión.
   del mismo trabajo asistido: sirven para encontrar errores, no para medir
   rendimiento. Ajustar el prompt mirando estos casos lo sobreajusta: la evaluación
   final necesita casos reservados
-  ([#55](https://github.com/Corchets/bitacora_tesis/issues/55)).
+  ([#55](https://github.com/Corchets/vishing_detector/issues/55)).
 - Texto **revisado**, sin errores de ASR, salvo los casos del laboratorio, que están
   en minúsculas y sin acentos. El efecto del ASR se mide aparte
-  ([#52](https://github.com/Corchets/bitacora_tesis/issues/52)).
+  ([#52](https://github.com/Corchets/vishing_detector/issues/52)).
 - Posiciones en **líneas**, no en segundos: no se calculan `L_R` ni `L_C`.
 - **Atajo por el saludo.** En los casos escritos, «la entidad atiende» abre 5 legítimas
   y ningún fraude, y «quien llama pregunta por la persona» abre 7 fraudes y una
@@ -574,8 +574,8 @@ correspondan, en los documentos de decisión.
 
 Surgieron al escribir y revisar los casos. Ninguna se resolvió acá: cada caso afectado
 deja la duda en `notas` de su referencia. Las de anotación corresponden a
-[#32](https://github.com/Corchets/bitacora_tesis/issues/32) (D07) y las de política a
-[#33](https://github.com/Corchets/bitacora_tesis/issues/33) (D08).
+[#32](https://github.com/Corchets/vishing_detector/issues/32) (D07) y las de política a
+[#33](https://github.com/Corchets/vishing_detector/issues/33) (D08).
 
 | Pregunta | Casos | Decisión |
 |---|---|---|

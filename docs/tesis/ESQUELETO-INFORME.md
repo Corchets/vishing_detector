@@ -321,8 +321,8 @@ cómo se mediría y qué riesgos tiene.
    de la configuración y no dar por buena una mejora que no se repite. Esas lecciones ya están desarrolladas en la
    sección 10.4 del informe: el 11.1 las remite en una línea, sin repetirlas.
 2. **Mejoras del detector:** ajuste fino con LoRA para que la probabilidad del token sirva como puntaje
-   ([#176](https://github.com/Corchets/bitacora_tesis/issues/176)); rediseñar el filtro previo para detectar lo
-   sensible en vez de estafas ([#149](https://github.com/Corchets/bitacora_tesis/issues/149)); bajar la demora
+   ([#176](https://github.com/Corchets/vishing_detector/issues/176)); rediseñar el filtro previo para detectar lo
+   sensible en vez de estafas ([#149](https://github.com/Corchets/vishing_detector/issues/149)); bajar la demora
    (generar solo el número también con Ollama, medir el A56 con el prompt final); llamadas largas: hoy, pasados los
    4.096 tokens de contexto la consulta falla y no avisa; recortar en lugar de cortar y medir los 16.384 de la demo;
    un aviso en dos niveles (suave con riesgo 0,3, fuerte con 0,5; ver
@@ -342,9 +342,9 @@ cómo se mediría y qué riesgos tiene.
    anotadores, llamadas reales en español.
 7. **Hoja de ruta:** una tabla por horizonte (corto, mediano, largo) con qué hace falta para cada paso y de qué depende.
 
-**Fuente:** los issues `trabajo-futuro` ([#149](https://github.com/Corchets/bitacora_tesis/issues/149) y [#176](https://github.com/Corchets/bitacora_tesis/issues/176)); la [mejora futura de análisis acústico](../investigacion/MEJORA-FUTURA-ANALISIS-ACUSTICO.md); la [ficha de Google](../investigacion/lecturas/2026-google-scam-detection.md) (sondeo activo); el capítulo 13 del borrador anterior (`INFORME-FINAL.md`, fuera de
+**Fuente:** los issues `trabajo-futuro` ([#149](https://github.com/Corchets/vishing_detector/issues/149) y [#176](https://github.com/Corchets/vishing_detector/issues/176)); la [mejora futura de análisis acústico](../investigacion/MEJORA-FUTURA-ANALISIS-ACUSTICO.md); la [ficha de Google](../investigacion/lecturas/2026-google-scam-detection.md) (sondeo activo); el capítulo 13 del borrador anterior (`INFORME-FINAL.md`, fuera de
 Git), que ya explica cómo implementar cada mejora; el comentario de trabajo futuro en
-[#53](https://github.com/Corchets/bitacora_tesis/issues/53). Antes de citar una fuente externa, verificarla.
+[#53](https://github.com/Corchets/vishing_detector/issues/53). Antes de citar una fuente externa, verificarla.
 
 ### Referencias y anexos
 

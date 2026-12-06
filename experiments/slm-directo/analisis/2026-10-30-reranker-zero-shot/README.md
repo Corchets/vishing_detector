@@ -1,7 +1,7 @@
 # Reranker zero-shot: ¿solo, filtro o verificador, y con qué política?
 
 > **Estado: propuesta sin discutir.** Ensayo de desarrollo de Evaristo (rama `reranker-prueba`),
-> relacionado con [#51](https://github.com/Corchets/bitacora_tesis/issues/51) y el riesgo R07.
+> relacionado con [#51](https://github.com/Corchets/vishing_detector/issues/51) y el riesgo R07.
 > No elige detector ([D09](../../../../docs/gestion/MAPA-DECISIONES.md#d09--elegir-asr-y-detector)),
 > no cierra la política de alerta ([D08](../../../../docs/gestion/MAPA-DECISIONES.md#d08--congelar-protocolo-experimental))
 > y no toca Tito ni la matriz #101. Hipótesis y regla de decisión escritas **antes** de correr.

@@ -1,6 +1,6 @@
 # Prompts v3, v4 y v5 con Gemma 4 E2B y Tito
 
-**Fecha:** 2026-11-04; tanda de roles y prompt v5 agregados el 2026-11-05. **Issue:** [#51](https://github.com/Corchets/bitacora_tesis/issues/51), sigue abierto.
+**Fecha:** 2026-11-04; tanda de roles y prompt v5 agregados el 2026-11-05. **Issue:** [#51](https://github.com/Corchets/vishing_detector/issues/51), sigue abierto.
 
 > **Estado: propuesta sin discutir.** Diagnóstico sobre los 150 casos de desarrollo, ya vistos, con referencias y
 > roles sin revisión humana. No es una evaluación final. No toca la reserva, no decide
@@ -189,7 +189,7 @@ FAMILIAR-005 y FAMILIAR-006.
 
 Las estafas que no detecta ninguna condición son 8: ORGANISMO_PREVISIONAL-005 y 006, PREMIO-005, SOPORTE-007 y 008, WHATSAPP-007 y
 `TR-12`, sin pedido de referencia, y PREMIO-001, donde Tito nunca activa. Como la meta se mide sobre
-[todas las estafas](https://github.com/Corchets/bitacora_tesis/blob/d8b8aef/docs/gestion/seguimientos/2026-10-28.md), llegar a 60 con un detector que avisa por pedidos exige casi
+[todas las estafas](https://github.com/Corchets/vishing_detector/blob/d8b8aef/docs/gestion/seguimientos/2026-10-28.md), llegar a 60 con un detector que avisa por pedidos exige casi
 todas las 64 que lo tienen.
 
 ### Lo que no conviene hacer
@@ -296,7 +296,7 @@ continúa alertando. Aunque se mida la corrección, no corrige.
 
 **Condición 2:** la propuesta anterior suponía que el sistema podía recibir quién inició la llamada. Pero
 [D03](../../../../docs/gestion/MAPA-DECISIONES.md#d03--congelar-alcance-y-contribución), el
-[Plan de Trabajo](../../../../docs/propuesta/PLAN-DE-TRABAJO.md) y la [arquitectura](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/docs/ingenieria/ARQUITECTURA.md) dejan la dirección
+[Plan de Trabajo](../../../../docs/propuesta/PLAN-DE-TRABAJO.md) y la [arquitectura](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/docs/ingenieria/ARQUITECTURA.md) dejan la dirección
 entrante o saliente fuera de las entradas del detector. Pasársela al SLM requiere reabrir esa decisión; anotarla en el corpus solo para separar
 resultados, no.
 
@@ -454,7 +454,7 @@ El detalle línea por línea está en los CSV y en la
 | Roles | [`casos/roles-protegida.json`](../../casos/roles-protegida.json), huella `8c5fcb8135d24de5` |
 | Tito | RoBERTuito con regresión logística, umbral 0,5. El SHA-256 del artefacto es `fb601eaa…` en Colab y `2fcf65d7…` en Windows: difieren solo por los saltos de línea |
 | Datos | Los 150 de desarrollo (más 18 controles aparte en v5). Las ramas usadas no contienen la reserva |
-| Código | v3: rama [`prompt-v3-colab`](https://github.com/Corchets/bitacora_tesis/tree/prompt-v3-colab), commit `a42e1b5`. v4: rama [`prompt-v4-colab`](https://github.com/Corchets/bitacora_tesis/tree/prompt-v4-colab), commit `55fe977`, [procedimiento](../../colab/README-PROMPT-V4.md). Tanda de roles: rama [`tanda-roles-colab`](https://github.com/Corchets/bitacora_tesis/tree/tanda-roles-colab), commit `7db9cc3`, script fijado en `fac73fd` (SHA-256 `331b34be…`), [procedimiento](../../colab/README-TANDA-ROLES.md). v5: rama [`prompt-v5-colab`](https://github.com/Corchets/bitacora_tesis/tree/prompt-v5-colab), commit `26e1b17`, script fijado en `f3f9a78` (SHA-256 `0374a355…`), [procedimiento](../../colab/README-PROMPT-V5.md). Las cuatro ya están en `laboratorio-luciano` |
+| Código | v3: rama [`prompt-v3-colab`](https://github.com/Corchets/vishing_detector/tree/prompt-v3-colab), commit `a42e1b5`. v4: rama [`prompt-v4-colab`](https://github.com/Corchets/vishing_detector/tree/prompt-v4-colab), commit `55fe977`, [procedimiento](../../colab/README-PROMPT-V4.md). Tanda de roles: rama [`tanda-roles-colab`](https://github.com/Corchets/vishing_detector/tree/tanda-roles-colab), commit `7db9cc3`, script fijado en `fac73fd` (SHA-256 `331b34be…`), [procedimiento](../../colab/README-TANDA-ROLES.md). v5: rama [`prompt-v5-colab`](https://github.com/Corchets/vishing_detector/tree/prompt-v5-colab), commit `26e1b17`, script fijado en `f3f9a78` (SHA-256 `0374a355…`), [procedimiento](../../colab/README-PROMPT-V5.md). Las cuatro ya están en `laboratorio-luciano` |
 | Duración | v4 14,5 min; v3 con roles 10,5; v3 con el orden de v1 10,9; v1 control 11,0. v3 anterior: SLM solo y Tito con indicio 31,8; Tito sin indicio 11,3. Tanda de roles: v1 con roles 14,7; v4 con cita libre 11,8; v3 con el orden de v1 y roles 10,9; v4 sin cortar 17,5. v5: maniobras 21,9; `v5` 18,4; indirectos 17,2; sin excepción 16,8; controles 6,9 |
 | Salidas | Esta carpeta, [`2026-11-04_201116_prompt-v3-b-tito-sin-indicio`](../2026-11-04_201116_prompt-v3-b-tito-sin-indicio/), [`2026-11-04_prompt-v4-tito-sin-indicio`](../2026-11-04_prompt-v4-tito-sin-indicio/), [`2026-11-04_tanda-roles-tito-sin-indicio`](../2026-11-04_tanda-roles-tito-sin-indicio/), [`2026-11-05_prompt-v5-tito-sin-indicio`](../2026-11-05_prompt-v5-tito-sin-indicio/) y [`2026-11-04_sin-indicio-150`](../2026-11-04_sin-indicio-150/) |
 

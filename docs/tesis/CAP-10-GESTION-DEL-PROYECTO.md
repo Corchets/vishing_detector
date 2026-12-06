@@ -4,7 +4,7 @@
 
 ## 10.1. Modelo de proceso y planificación
 
-El trabajo se organizó por hitos de resultado, sin fijar de antemano una arquitectura. GitHub Issues es el único backlog, cada tarea parte de un issue con definición de terminado, y cada semana queda registrada en una [bitácora](https://github.com/Corchets/bitacora_tesis/blob/d8b8aef/docs/gestion/bitacora/README.md) con el artefacto generado. Las decisiones viven en un [mapa](../gestion/MAPA-DECISIONES.md), y las duraderas, en un ADR.
+El trabajo se organizó por hitos de resultado, sin fijar de antemano una arquitectura. GitHub Issues es el único backlog, cada tarea parte de un issue con definición de terminado, y cada semana queda registrada en una [bitácora](https://github.com/Corchets/vishing_detector/blob/d8b8aef/docs/gestion/bitacora/README.md) con el artefacto generado. Las decisiones viven en un [mapa](../gestion/MAPA-DECISIONES.md), y las duraderas, en un ADR.
 
 | Hito | Resultado | Situación al 2026-11-03 |
 |---|---|---|
@@ -38,7 +38,7 @@ Fechas del tutor: **todo al 90 % el 2026-11-15**, todo terminado el 2026-11-30, 
 
 ## 10.3. Riesgos y mitigaciones
 
-La matriz completa está en el [registro de riesgos](https://github.com/Corchets/bitacora_tesis/blob/d8b8aef/docs/gestion/REGISTRO-RIESGOS.md). Los más relevantes hoy:
+La matriz completa está en el [registro de riesgos](https://github.com/Corchets/vishing_detector/blob/d8b8aef/docs/gestion/REGISTRO-RIESGOS.md). Los más relevantes hoy:
 
 | ID | Riesgo | Estado |
 |---|---|---|
@@ -53,7 +53,7 @@ La matriz completa está en el [registro de riesgos](https://github.com/Corchets
 
 ## 10.4. Herramientas
 
-Se usaron Git y GitHub para código e issues, y copias de trabajo separadas por tarea. La [ayuda memoria visual](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/ayuda-memoria/README.md) y un tablero personal resumen el estado.
+Se usaron Git y GitHub para código e issues, y copias de trabajo separadas por tarea. La [ayuda memoria visual](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/ayuda-memoria/README.md) y un tablero personal resumen el estado.
 
 **Uso de asistentes de IA.** Según registra la bitácora, participaron Claude, Codex y Gemini en implementación, revisión técnica y redacción. Corpus v2 es de redacción asistida. Una revisión por IA no sustituye a la revisión humana. **[Acordar cómo se declara en el informe final.]**
 

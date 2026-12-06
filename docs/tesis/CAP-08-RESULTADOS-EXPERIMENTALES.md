@@ -1,4 +1,4 @@
-> **Estado: borrador del 2026-11-20.** La evaluación final sobre el test reservado ([#52](https://github.com/Corchets/bitacora_tesis/issues/52)) corrió el 2026-11-19: sus cifras están en §8.3.4 y son las que estiman el rendimiento del detector. Todo lo demás es de **desarrollo**, sin revisión humana, y solo orientó decisiones.
+> **Estado: borrador del 2026-11-20.** La evaluación final sobre el test reservado ([#52](https://github.com/Corchets/vishing_detector/issues/52)) corrió el 2026-11-19: sus cifras están en §8.3.4 y son las que estiman el rendimiento del detector. Todo lo demás es de **desarrollo**, sin revisión humana, y solo orientó decisiones.
 
 # Capítulo 8: Resultados experimentales
 
@@ -13,7 +13,7 @@
 | Corpus v2, reserva | 100 | 100 | 200 | Test. Las 100 estafas dan la cifra principal de detección; las 100 legítimas se leen aparte, porque 74 quedan fuera del alcance |
 | Legítimas entrantes, desarrollo | | 94 | 94 | Desarrollo, junto con las 46 estafas de corpus v2 (los 140 del alcance) |
 | Legítimas entrantes, test | | 56 | 56 | Test. Dan la cifra principal de falsas alarmas |
-| Estafas reales coreanas ([#144](https://github.com/Corchets/bitacora_tesis/issues/144)) | 33 | | 33 | Externo, traducidas. Control de sensibilidad |
+| Estafas reales coreanas ([#144](https://github.com/Corchets/vishing_detector/issues/144)) | 33 | | 33 | Externo, traducidas. Control de sensibilidad |
 | Legítimas reales de call center (CallCenterEN) | | 33 | 33 | Externo, traducidas. Falsas alarmas en llamadas reales. Hay 42 más de ventas de Medicare, que se informan aparte como zona gris |
 | Diálogos con voz real | 3 guiones | 1 guion | 4 | 9 llamadas guionadas, 2 voces |
 
@@ -44,7 +44,7 @@ El WER se mide contra el guion y hubo palabras cambiadas al hablar: puede estar 
 
 ### 8.2.2. Con audio sintético
 
-Zipformer dio un WER de 4,35–5,00 % y Whisper, de 17,39 % sobre TTS ([comparación](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/docs/evaluacion/COMPARACION-CANDIDATOS-DESARROLLO.md#asr-sobre-audio-tts)). Con voz real, Zipformer resultó malo y se retiró: **el resultado con TTS no predijo el comportamiento con voz real**.
+Zipformer dio un WER de 4,35–5,00 % y Whisper, de 17,39 % sobre TTS ([comparación](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/docs/evaluacion/COMPARACION-CANDIDATOS-DESARROLLO.md#asr-sobre-audio-tts)). Con voz real, Zipformer resultó malo y se retiró: **el resultado con TTS no predijo el comportamiento con voz real**.
 
 ## 8.3. Comparación de detectores
 
@@ -74,10 +74,10 @@ Ver [H08](../hallazgos/H08-tito-evita-falsas-alarmas-por-punto-ciego.md).
 
 | Candidato | Resultado | Fuente |
 |---|---|---|
-| Reglas | 23/29 · 14/24 sobre los 53 antecedentes | [Comparación](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/docs/evaluacion/COMPARACION-CANDIDATOS-DESARROLLO.md#tabla-maestra-de-detectores) |
+| Reglas | 23/29 · 14/24 sobre los 53 antecedentes | [Comparación](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/docs/evaluacion/COMPARACION-CANDIDATOS-DESARROLLO.md#tabla-maestra-de-detectores) |
 | Qwen3.5 con prompt `tarea`, 97 de corpus v2 | 9B 40/46 · 10/51; 4B 39/46 · 8/51; 2B 22/46 · 6/51; 0.8B 40/46 · 46/51 | Corridas de [9B](../../experiments/slm-directo/corridas/2026-10-23_115920_linux-9b-v1v2-cv2-nb32/), [4B](../../experiments/slm-directo/corridas/2026-10-23_144554_linux-4b-v1v2-cv2-nb32/), [2B](../../experiments/slm-directo/corridas/2026-10-21_201039_m1-2b-v1v2-nb32/) y [0.8B](../../experiments/slm-directo/corridas/2026-10-23_153722_linux-0.8b-v1v2-nb32/) |
 | Qwen3.5 con prompt `v2`, mismos casos | 9B 31/46 · 7/51; 4B 14/46 · 0/51 | Ídem. Se escribió mirando los 53 y no generalizó |
-| bge-reranker-v2-m3 | 4/10 · 1/10 | [#123](https://github.com/Corchets/bitacora_tesis/issues/123) |
+| bge-reranker-v2-m3 | 4/10 · 1/10 | [#123](https://github.com/Corchets/vishing_detector/issues/123) |
 | Riesgo primero, `gemma3n:e2b` | 10/10 · 3–6/10, o 2/10 · 0/10 | [análisis del 2026-10-30](../../experiments/slm-directo/analisis/2026-10-30-reranker-zero-shot/README.md) |
 
 La repetición de Qwen 2B en GPU, con igual configuración y seed 42, cambió la decisión en 2 de 53 casos: la inferencia no es exactamente repetible, y eso afecta a toda comparación por una sola corrida.
@@ -259,5 +259,5 @@ Los tiempos de esta tabla son los del servidor, sin la red. La memoria que cuent
 3. E2, revisando motivos contra evidencia: no se hizo.
 4. Sensibilidad de la precisión a la prevalencia: están las falsas alarmas por volumen de llamadas (§8.5); la precisión según la prevalencia no se calculó.
 5. Tablas y figuras regeneradas desde salidas crudas: las de §8.3.4 y §8.3.5 salen de los `analizar.py` de cada corrida. Las anteriores, no.
-6. El detector en el teléfono con la configuración final ([#141](https://github.com/Corchets/bitacora_tesis/issues/141)): §8.6 la tiene en un iPhone 15 Pro Max, también con el ASR a la vez. En el A56 sigue la medición con el prompt anterior, y falta el recorrido completo en Android.
-7. Comparación exploratoria complementaria con Gemini Batch ([#174](https://github.com/Corchets/bitacora_tesis/issues/174)), ejecutada el 2026-11-23 sobre el conjunto sintético de desarrollo de §8.6. En los pares completos, Gemini avisó más estafas antes del pedido y generó menos falsas alarmas que Gemma con el mismo umbral. Las diferencias de configuración y la cobertura están documentadas en [H14](../hallazgos/H14-gemini-avisa-antes-con-menos-falsas-alarmas-en-desarrollo.md) y en el [análisis pareado](../../experiments/slm-directo/corridas/2026-11-23_gemini-batch/analisis.md).
+6. El detector en el teléfono con la configuración final ([#141](https://github.com/Corchets/vishing_detector/issues/141)): §8.6 la tiene en un iPhone 15 Pro Max, también con el ASR a la vez. En el A56 sigue la medición con el prompt anterior, y falta el recorrido completo en Android.
+7. Comparación exploratoria complementaria con Gemini Batch ([#174](https://github.com/Corchets/vishing_detector/issues/174)), ejecutada el 2026-11-23 sobre el conjunto sintético de desarrollo de §8.6. En los pares completos, Gemini avisó más estafas antes del pedido y generó menos falsas alarmas que Gemma con el mismo umbral. Las diferencias de configuración y la cobertura están documentadas en [H14](../hallazgos/H14-gemini-avisa-antes-con-menos-falsas-alarmas-en-desarrollo.md) y en el [análisis pareado](../../experiments/slm-directo/corridas/2026-11-23_gemini-batch/analisis.md).

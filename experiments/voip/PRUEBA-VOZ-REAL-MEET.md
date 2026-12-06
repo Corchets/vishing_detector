@@ -17,10 +17,10 @@
 >   --prompt c-consejos-corte-riesgo --hablantes rol --num-ctx 16384 --salida <carpeta fuera de Git>`. Replay consulta en cada frase final, de los
 >   dos lados, y no por turno de OTRA: comprueba que el recorrido anda, no repite el momento del aviso.
 
-Para Luciano y otra persona. Cubre [#84](https://github.com/Corchets/bitacora_tesis/issues/84),
-[#85](https://github.com/Corchets/bitacora_tesis/issues/85),
-[#86](https://github.com/Corchets/bitacora_tesis/issues/86) y
-[#94](https://github.com/Corchets/bitacora_tesis/issues/94). El paso a paso de cada llamada está en la
+Para Luciano y otra persona. Cubre [#84](https://github.com/Corchets/vishing_detector/issues/84),
+[#85](https://github.com/Corchets/vishing_detector/issues/85),
+[#86](https://github.com/Corchets/vishing_detector/issues/86) y
+[#94](https://github.com/Corchets/vishing_detector/issues/94). El paso a paso de cada llamada está en la
 [hoja de diálogos](../asr-local/voz-real/HOJA-DIALOGOS.md); el de Meet, en la [guía](GUIA-MEET-WHATSAPP.md).
 
 > Lo que salga son unas pocas llamadas guionadas en una notebook: sirve para ver si el recorrido anda
@@ -67,8 +67,8 @@ python cliente.py --servidor ws://localhost:8771 --rol otra --wav <llamada>/este
 ## Antes de citar a la otra persona
 
 - [ ] **Consentimiento ([D06](../../docs/gestion/MAPA-DECISIONES.md#d06--definir-corpus-y-piloto)):** persona adulta, consentimiento firmado **antes** de grabar, con domicilio y contacto reales completados fuera de Git.
-- [ ] **Si no es del equipo, Luciano lo confirma antes:** el tutor aprobó el 2026-10-28 el esquema para [adultos del equipo](https://github.com/Corchets/bitacora_tesis/blob/d8b8aef/docs/gestion/seguimientos/2026-10-28.md); D06 menciona familiares, pero esa aprobación no.
-- [ ] **Anotado en [#94](https://github.com/Corchets/bitacora_tesis/issues/94):** solo que hay consentimiento y la fecha, sin nombre ni datos de contacto.
+- [ ] **Si no es del equipo, Luciano lo confirma antes:** el tutor aprobó el 2026-10-28 el esquema para [adultos del equipo](https://github.com/Corchets/vishing_detector/blob/d8b8aef/docs/gestion/seguimientos/2026-10-28.md); D06 menciona familiares, pero esa aprobación no.
+- [ ] **Anotado en [#94](https://github.com/Corchets/vishing_detector/issues/94):** solo que hay consentimiento y la fecha, sin nombre ni datos de contacto.
 - [ ] **Queda claro con la otra persona:** el audio queda local bajo resguardo de Mateo, fuera de Git, y no se publica su voz.
 
 ## Antes de la primera llamada
@@ -120,7 +120,7 @@ En D3, un aviso es una **falsa alarma**: anotala tal cual. En D1, D2 y D4, la fa
 - [ ] `llamadas/` no se sube. A `corridas/` van solo `manifiesto.json`, `actualizaciones.jsonl` y `detector.jsonl`, sin el WAV. Comprobá con `git status` que no entre audio.
 - [ ] Por #85, repetí una llamada con `python replay.py --actualizaciones <llamada>/actualizaciones.jsonl --detector tito-slm --modelo gemma4:e2b-it-q4_K_M`.
 - [ ] Sacá una captura de Presentación con la marca de Tito y una frase «Sin consulta», sin datos personales en pantalla.
-- [ ] Problemas nuevos, a riesgos o a un issue (#86). Después, completá y publicá el [comentario de cierre de #85](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/experiments/voip/corridas/2026-11-02-pendientes-tito-gemma.md#borrador-comentario-de-cierre-de-85).
+- [ ] Problemas nuevos, a riesgos o a un issue (#86). Después, completá y publicá el [comentario de cierre de #85](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/experiments/voip/corridas/2026-11-02-pendientes-tito-gemma.md#borrador-comentario-de-cierre-de-85).
 
 ## Al terminar la corrida
 

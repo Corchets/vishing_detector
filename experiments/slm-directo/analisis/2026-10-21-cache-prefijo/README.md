@@ -1,7 +1,7 @@
 # ¿Ollama reutiliza la transcripción ya procesada? Qwen 3.5 en Apple M1
 
 > **Estado: propuesta sin discutir.** Medición de desarrollo del ensayo
-> [#50](https://github.com/Corchets/bitacora_tesis/issues/50) en una MacBook Pro M1
+> [#50](https://github.com/Corchets/vishing_detector/issues/50) en una MacBook Pro M1
 > (8 GB) con Ollama 0.40.5 y `qwen3.5:0.8b-q8_0`. No elige modelo (D09).
 
 ## Pregunta

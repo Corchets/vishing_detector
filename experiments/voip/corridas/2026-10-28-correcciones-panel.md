@@ -1,7 +1,7 @@
 # Correcciones del panel — 2026-10-28
 
-Referencias: [#87](https://github.com/Corchets/bitacora_tesis/issues/87) y
-[#94](https://github.com/Corchets/bitacora_tesis/issues/94). No cierran el ensayo con voz real,
+Referencias: [#87](https://github.com/Corchets/vishing_detector/issues/87) y
+[#94](https://github.com/Corchets/vishing_detector/issues/94). No cierran el ensayo con voz real,
 D08 ni D09. Base de código: `b289fc8`, con los cambios del commit que incorpora este registro.
 
 ## Fallos reproducidos y cambios

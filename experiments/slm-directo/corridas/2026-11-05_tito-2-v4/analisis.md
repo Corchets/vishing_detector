@@ -1,6 +1,6 @@
 # v4 con roles: Tito viejo 2.0 y SLM solo
 
-**Fecha:** 2026-11-05. **Issue:** [#140](https://github.com/Corchets/bitacora_tesis/issues/140), sigue abierto.
+**Fecha:** 2026-11-05. **Issue:** [#140](https://github.com/Corchets/vishing_detector/issues/140), sigue abierto.
 
 > **Estado: propuesta sin discutir.** Diagnóstico sobre los 150 casos de desarrollo, ya vistos, con referencias y roles sin revisión
 > humana. No es una evaluación final. No toca la reserva, no decide
@@ -25,7 +25,7 @@ Las dos corridas dieron lo que se había escrito antes de correr, en el [README 
 > consultas, a cambio de una estafa. Ver [H08](../../../../docs/hallazgos/H08-tito-evita-falsas-alarmas-por-punto-ciego.md).
 
 Lo que queda como candidata es **v4 con roles, Tito viejo sin indicio y primer aviso (55/13)**. Tito viejo 2.0 da lo mismo con una pieza
-más, así que no hay motivo para preferirlo. Adoptarla va en un ADR 0002, como pide [#51](https://github.com/Corchets/bitacora_tesis/issues/51); la [propuesta para el equipo](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/docs/evaluacion/PROPUESTA-CONFIGURACION-DETECTOR.md) reúne todas las comparaciones.
+más, así que no hay motivo para preferirlo. Adoptarla va en un ADR 0002, como pide [#51](https://github.com/Corchets/vishing_detector/issues/51); la [propuesta para el equipo](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/docs/evaluacion/PROPUESTA-CONFIGURACION-DETECTOR.md) reúne todas las comparaciones.
 
 ## Resultados
 
@@ -72,7 +72,7 @@ El SLM solo avisa en 10 casos antes de que Tito active, o donde no activa:
 | Parámetros | `num_ctx` 4096, seed 42, temperatura 0, hablantes `rol`, primer aviso, sin reglas |
 | Prompt | `v4` `92df75a22c2746fb`; roles `8c5fcb8135d24de5` |
 | Tito | Real, artefacto `fb601eaa…`, umbral 0,5; en la corrida a, con los pesos de [`tito_viejo_2.py`](../../tito_viejo_2.py) y sin indicio |
-| Código | Rama [`tito-2-v4-colab`](https://github.com/Corchets/bitacora_tesis/tree/tito-2-v4-colab), commit `2136a9f`, script fijado en `028eef9` (SHA-256 `c3bf0d5f…`), [procedimiento](../../colab/README-TITO-2-V4.md) |
+| Código | Rama [`tito-2-v4-colab`](https://github.com/Corchets/vishing_detector/tree/tito-2-v4-colab), commit `2136a9f`, script fijado en `028eef9` (SHA-256 `c3bf0d5f…`), [procedimiento](../../colab/README-TITO-2-V4.md) |
 | Duración | a: 16,1 min; b: 17,5 min |
 
 Las cifras salen de los CSV, sin correr modelos: `python -I analizar.py`, desde esta carpeta.

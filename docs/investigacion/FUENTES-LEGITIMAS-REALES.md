@@ -47,7 +47,7 @@ inferido; **NV**, no verificado.
 Ninguna fuente real y abierta trae entregas, correo, turnos médicos, bancos que llaman de verdad ni cobranzas, en
 ningún idioma. Por eso la cifra dice «FA en llamadas comerciales reales», no «FA en legítimas reales» a secas. El
 detalle de cada fuente quedó en el tag
-[`archivo/pre-informe`](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/docs/investigacion/FUENTES-LEGITIMAS-REALES.md#3-fuentes).
+[`archivo/pre-informe`](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/docs/investigacion/FUENTES-LEGITIMAS-REALES.md#3-fuentes).
 
 ### 3.2. CallCenterEN (AIxBlock): la recomendada
 

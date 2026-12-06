@@ -6,7 +6,7 @@
 - **Evidencia:**
   - [Etapa 2 de #143](../../experiments/slm-directo/corridas/2026-11-07_alcance-etapa-2/analisis.md#resumen): C contra `v4-corte`.
   - [Prueba de sensibilidad](../../experiments/slm-directo/corridas/2026-11-10_sensibilidad-c/analisis.md): `c-premisa`, la configuración congelada.
-- **Afecta a:** PI2 (margen temporal) en el [capítulo 9](../tesis/CAP-09-DISCUSION.md#91-respuesta-a-las-preguntas-de-investigación) y la elección de prompt en [#51](https://github.com/Corchets/bitacora_tesis/issues/51). Supera a [H03](H03-el-slm-avisa-en-el-pedido.md) y [H06](H06-v4-avisa-mas-tarde-y-cita-mejor.md).
+- **Afecta a:** PI2 (margen temporal) en el [capítulo 9](../tesis/CAP-09-DISCUSION.md#91-respuesta-a-las-preguntas-de-investigación) y la elección de prompt en [#51](https://github.com/Corchets/vishing_detector/issues/51). Supera a [H03](H03-el-slm-avisa-en-el-pedido.md) y [H06](H06-v4-avisa-mas-tarde-y-cita-mejor.md).
 
 ## Qué encontramos
 

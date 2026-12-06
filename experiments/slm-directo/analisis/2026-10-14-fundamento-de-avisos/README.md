@@ -1,7 +1,7 @@
 # ¿En qué se apoya cada aviso? Escalera 0.8B, 2B y 4B
 
 > **Estado: propuesta sin discutir.** Análisis de desarrollo del ensayo
-> [#50](https://github.com/Corchets/bitacora_tesis/issues/50) sobre casos escritos.
+> [#50](https://github.com/Corchets/vishing_detector/issues/50) sobre casos escritos.
 > Clasificación automática, sin revisión humana todavía. No elige modelo (D09) ni
 > política (D08).
 

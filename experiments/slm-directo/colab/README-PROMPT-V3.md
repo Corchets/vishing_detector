@@ -28,7 +28,7 @@ registra otro SHA-256 solo por los saltos de línea CRLF del archivo.
 ## Pasos
 
 1. Abrir [`COLAB-PROMPT-V3.ipynb`](COLAB-PROMPT-V3.ipynb) en Colab desde GitHub:
-   `https://colab.research.google.com/github/Corchets/bitacora_tesis/blob/prompt-v3-colab/experiments/slm-directo/colab/COLAB-PROMPT-V3.ipynb`.
+   `https://colab.research.google.com/github/Corchets/vishing_detector/blob/prompt-v3-colab/experiments/slm-directo/colab/COLAB-PROMPT-V3.ipynb`.
 2. Verificar GPU T4, ejecutar la celda y dejar la pestaña abierta.
 3. Cada corrida terminada se descarga como `parcial-prompt-v3-<a|b>.zip`; el ZIP final,
    `resultados-prompt-v3.zip`, incluye todo y `comparacion.md`.

@@ -1,7 +1,7 @@
 # Plan: mejorar el ASR con voz real (acento tucumano, jerga)
 
-> **Estado: acordado con Luciano el 2026-10-26 (sesión de preguntas).** Issue [#94](https://github.com/Corchets/bitacora_tesis/issues/94), sub-issue de
-> [#87](https://github.com/Corchets/bitacora_tesis/issues/87). No cierra
+> **Estado: acordado con Luciano el 2026-10-26 (sesión de preguntas).** Issue [#94](https://github.com/Corchets/vishing_detector/issues/94), sub-issue de
+> [#87](https://github.com/Corchets/vishing_detector/issues/87). No cierra
 > [D09](../../docs/gestion/MAPA-DECISIONES.md#d09--elegir-asr-y-detector): son una o dos voces, sin piloto.
 > No es requisito para la demo del 2026-10-28.
 
@@ -35,7 +35,7 @@ era «guacho» o «guaso»: hipótesis sin referencia.
 ## 3. Set de referencia
 
 - Grabado desde el panel con «Guardar» y «Lo que dije en realidad»
-  ([#91](https://github.com/Corchets/bitacora_tesis/issues/91), hay que cerrarlo antes).
+  ([#91](https://github.com/Corchets/vishing_detector/issues/91), hay que cerrarlo antes).
 - Guion de 30 frases: 10 con términos críticos, 5 con números y montos, 5 con bancos y apps,
   5 espontáneas con jerga y 5 negativas parecidas («estoy cómodo», «me duele el codo», «pagó la luz»,
   «el número de la casa», «el link del cumple»). Está en [`voz-real/guion.json`](voz-real/guion.json) y la
@@ -266,14 +266,14 @@ principio, el costo sube a medida que la frase se alarga, hasta el corte de 10 s
 Mac no demuestra que el conjunto ASR + detector entre en la memoria disponible para una app
 del teléfono. No sabemos cuánto tarda cada borrador, cuánta batería consume ni cuánto calienta
 en ese dispositivo. Con la
-[gama acordada el 2026-10-28](https://github.com/Corchets/bitacora_tesis/blob/laboratorio-luciano/docs/gestion/seguimientos/2026-10-28.md#3-minuta-y-resoluciones-del-profesor)
+[gama acordada el 2026-10-28](https://github.com/Corchets/vishing_detector/blob/laboratorio-luciano/docs/gestion/seguimientos/2026-10-28.md#3-minuta-y-resoluciones-del-profesor)
 (la más alta a la fecha, optimizar después), esto queda como límite declarado, no como
 bloqueo.
 
 ## 10. Auditoría de VAD, preaudio y comparación de modelos (2026-10-29)
 
-Consulta de Luciano, vinculada a [#94](https://github.com/Corchets/bitacora_tesis/issues/94)
-y a la comparación de [#51](https://github.com/Corchets/bitacora_tesis/issues/51).
+Consulta de Luciano, vinculada a [#94](https://github.com/Corchets/vishing_detector/issues/94)
+y a la comparación de [#51](https://github.com/Corchets/vishing_detector/issues/51).
 Inspección de [`motores.py`](motores.py) sobre el código base `2a61d8d`; no es una nueva
 corrida de reconocimiento ni una medición de batería.
 
@@ -300,7 +300,7 @@ transcriptor durante el silencio inicial. No verifica reconocimiento ni ahorro d
 ### 10.2 Comparación con la recomendación recibida
 
 Las observaciones propias conservan las condiciones de §9 y de las
-[corridas TTS](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/docs/evaluacion/COMPARACION-CANDIDATOS-DESARROLLO.md#asr-sobre-audio-tts).
+[corridas TTS](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/docs/evaluacion/COMPARACION-CANDIDATOS-DESARROLLO.md#asr-sobre-audio-tts).
 No son comparaciones pareadas de calidad con referencia humana.
 
 | Opción | Relación con nuestro trabajo | Evidencia y límite |
@@ -384,7 +384,7 @@ del guion por bloque (columna `bloque`): Luciano no informó desvíos.
 
 | Grabaciones | Toma | Panel | Qué |
 |---|---|---|---|
-| G01–G05 | 1 | 0,9 / 0,003 | bloques 1 a 5, tele apagada. G06 (bloque 6) se borró del Historial antes de medir ([R24](https://github.com/Corchets/bitacora_tesis/blob/d8b8aef/docs/gestion/REGISTRO-RIESGOS.md)) |
+| G01–G05 | 1 | 0,9 / 0,003 | bloques 1 a 5, tele apagada. G06 (bloque 6) se borró del Historial antes de medir ([R24](https://github.com/Corchets/vishing_detector/blob/d8b8aef/docs/gestion/REGISTRO-RIESGOS.md)) |
 | G07 | 1 | 0,9 / 0,003 | bloque 1 con voz baja (salió casi al mismo volumen) |
 | G08 | 1 | 0,9 / 0,003 | bloque 2 con una serie de fondo |
 | G09 | 1 | 0,9 / 0,003 | bloque 3 con una pausa de ~1 s dentro de cada frase |
@@ -487,8 +487,8 @@ Se repiten con cualquier corte y umbral; son del modelo con esta voz.
 
 Corridas: [`parakeet-silero-vs-rms`](corridas/2026-10-29_voz-real_parakeet-silero-vs-rms/resumen.md) (WER, CER y etiquetas,
 regla del §2) y [`vad-extras`](corridas/2026-10-29_voz-real_vad-extras/resumen.md) (lo que el WER no muestra y simulación
-del umbral). Informe en PDF con gráficos: [`INFORME-SILERO-VS-RMS.pdf`](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/experiments/asr-local/corridas/2026-10-29_voz-real_vad-extras/INFORME-SILERO-VS-RMS.pdf),
-generado con [`informe_silero_vs_rms.py`](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/experiments/asr-local/informe_silero_vs_rms.py).
+del umbral). Informe en PDF con gráficos: [`INFORME-SILERO-VS-RMS.pdf`](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/experiments/asr-local/corridas/2026-10-29_voz-real_vad-extras/INFORME-SILERO-VS-RMS.pdf),
+generado con [`informe_silero_vs_rms.py`](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/experiments/asr-local/informe_silero_vs_rms.py).
 
 ### 12.1 Condiciones
 

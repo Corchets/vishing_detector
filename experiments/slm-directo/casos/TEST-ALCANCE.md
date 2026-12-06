@@ -1,6 +1,6 @@
 # Test para el alcance (#45)
 
-Fecha: 2026-11-07. Lo pidió Mateo Antenucci en [#45](https://github.com/Corchets/bitacora_tesis/issues/45) el
+Fecha: 2026-11-07. Lo pidió Mateo Antenucci en [#45](https://github.com/Corchets/vishing_detector/issues/45) el
 2026-11-06 y lo preparó un agente. Lo revisa Luciano Grosso en el PR hacia `laboratorio-luciano`.
 
 > **Estado: propuesta sin discutir.** Cómo se rehace la reserva lo decide el equipo antes del 2026-11-11 (#45). Nada de
@@ -33,7 +33,7 @@ reserva con scripts y no leyó sus transcripciones.
 
 ## 1. Quién inicia cada llamada de la reserva
 
-La regla es la de [`alcance-desarrollo.json`](https://github.com/Corchets/bitacora_tesis/blob/exp/143-puntaje-token/experiments/slm-directo/casos/alcance-desarrollo.json),
+La regla es la de [`alcance-desarrollo.json`](https://github.com/Corchets/vishing_detector/blob/exp/143-puntaje-token/experiments/slm-directo/casos/alcance-desarrollo.json),
 copiada en el `_meta` de `alcance-reserva.json`. La reserva no tiene `roles-protegida.json`, así que el mismo agente
 marcó primero quién es PROTEGIDA, con una regla escrita antes de anotar: si una parte habla en nombre de una empresa u
 organismo, PROTEGIDA es la otra; si las dos son particulares, PROTEGIDA es a quien le piden o le proponen algo.
@@ -104,7 +104,7 @@ La sesión que preparó todo controló el lote con scripts y no lo leyó.
   reserva, que se midió después.
 
 **Parecido.** Se comparó cada llamada con las 94 legítimas de desarrollo del
-[PR #155](https://github.com/Corchets/bitacora_tesis/pull/155): las 91 de Evaristo y 3 de selección de personal.
+[PR #155](https://github.com/Corchets/vishing_detector/pull/155): las 91 de Evaristo y 3 de selección de personal.
 Se usaron dos medidas: el coseno TF-IDF de palabras y la parte de los bigramas de una llamada de desarrollo que
 reaparece en la nueva, que detecta una reescritura alargada aunque el coseno baje. Los umbrales son los mínimos de las
 15 `LEG2` que, según sus notas, reescriben una `LEG`: coseno 0,347 y cobertura 0,246.
@@ -139,7 +139,7 @@ Están fuera del repositorio. Las tiene Evaristo, y sus SHA-256 están en el `ca
 ## 4. Corrección con un agente
 
 Plan de Mateo del 2026-11-06, que reemplaza la revisión humana completa: las personas no leen el test entero. Lo
-corrige un agente distinto del detector, con la guía de [#145](https://github.com/Corchets/bitacora_tesis/issues/145),
+corrige un agente distinto del detector, con la guía de [#145](https://github.com/Corchets/vishing_detector/issues/145),
 y el equipo lee una muestra para ver que no haya nada raro.
 
 **Cuándo.** Después de que exista la guía de #145, que se calibra el 2026-11-09, y antes del visto bueno del equipo.

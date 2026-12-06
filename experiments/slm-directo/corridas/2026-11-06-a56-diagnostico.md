@@ -1,6 +1,6 @@
 # Ensayo exploratorio de texto en Samsung Galaxy A56 — 2026-11-06
 
-Relacionado: [#141](https://github.com/Corchets/bitacora_tesis/issues/141). Una pasada de 20 conversaciones de desarrollo; no selecciona definitivamente el stack ni cierra D08. No se utilizó audio. Las referencias de estos casos no están revisadas por humanos.
+Relacionado: [#141](https://github.com/Corchets/vishing_detector/issues/141). Una pasada de 20 conversaciones de desarrollo; no selecciona definitivamente el stack ni cierra D08. No se utilizó audio. Las referencias de estos casos no están revisadas por humanos.
 
 ## Configuración y datos
 

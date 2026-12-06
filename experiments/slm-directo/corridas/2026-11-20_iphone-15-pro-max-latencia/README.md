@@ -1,6 +1,6 @@
 # iphone-15-pro-max-latencia — 2026-11-20
 
-Segunda medición en teléfono de [#141](https://github.com/Corchets/bitacora_tesis/issues/141): la configuración final
+Segunda medición en teléfono de [#141](https://github.com/Corchets/vishing_detector/issues/141): la configuración final
 del detector ([ADR 0008](../../../../docs/ingenieria/adr/0008-prompt-del-detector-c-consejos.md)) en el iPhone 15 Pro
 Max de Mateo, comparable con las del Samsung Galaxy A56
 ([2026-11-10](../2026-11-10_a56-congelada-latencia/README.md) y [2026-11-11](../2026-11-11_a56-latencia-172/README.md)).

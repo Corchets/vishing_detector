@@ -6,8 +6,8 @@ Comprobar que el diálogo central de Presentación muestra los parciales del ASR
 como texto provisorio, los corrige sin duplicar intervenciones, confirma los
 finales con rol y cronología correctos, y deja revisar frases anteriores sin
 perder los teléfonos ni la llamada. Segunda entrega de
-[#110](https://github.com/Corchets/bitacora_tesis/issues/110), verificada contra
-[#112](https://github.com/Corchets/bitacora_tesis/issues/112).
+[#110](https://github.com/Corchets/vishing_detector/issues/110), verificada contra
+[#112](https://github.com/Corchets/vishing_detector/issues/112).
 
 Código: `74cb4b7` más la corrección de revisión descripta abajo. Se verificó el
 HTML real de [`panel.html`](../panel.html) con Chrome headless y CDP. Igual que
@@ -51,9 +51,9 @@ movimiento reducido.
 
 Capturas con datos sintéticos de la escena final, con «Volver al vivo» visible:
 
-- [Notebook, 1366 × 768](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/experiments/voip/corridas/2026-10-30-presentacion-112-notebook-1366x768.png).
-- [Proyección, 1920 × 1080](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/experiments/voip/corridas/2026-10-30-presentacion-112-proyeccion-1920x1080.png).
-- [Movimiento reducido, 1920 × 1080](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/experiments/voip/corridas/2026-10-30-presentacion-112-reducido-1920x1080.png).
+- [Notebook, 1366 × 768](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/experiments/voip/corridas/2026-10-30-presentacion-112-notebook-1366x768.png).
+- [Proyección, 1920 × 1080](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/experiments/voip/corridas/2026-10-30-presentacion-112-proyeccion-1920x1080.png).
+- [Movimiento reducido, 1920 × 1080](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/experiments/voip/corridas/2026-10-30-presentacion-112-reducido-1920x1080.png).
 
 ## Límites
 

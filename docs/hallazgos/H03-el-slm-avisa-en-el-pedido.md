@@ -4,7 +4,7 @@
 - **Tipo:** resultado
 - **Estado:** superado por [H10](H10-c-avisa-antes-del-pedido.md).
 - **Evidencia:**
-  - [Descripción de #143](https://github.com/Corchets/bitacora_tesis/issues/143), sección «Variantes».
+  - [Descripción de #143](https://github.com/Corchets/vishing_detector/issues/143), sección «Variantes».
   - Líneas base de [`corridas/2026-11-05_puntaje-token-150/analisis-salida.md`](../../experiments/slm-directo/corridas/2026-11-05_puntaje-token-150/analisis-salida.md).
 - **Afecta a:** PI2 (margen temporal) en el [capítulo 9](../tesis/CAP-09-DISCUSION.md#91-respuesta-a-las-preguntas-de-investigación).
 
@@ -25,4 +25,4 @@ Las marcas de `T_R` son provisionales, sin revisión humana. Las posiciones est�
 
 El margen preventivo está limitado por cómo definimos el aviso, no solo por la latencia. Hay que contarlo así al responder PI2.
 
-> **Nota (2026-11-10):** la segunda vuelta de [#143](https://github.com/Corchets/bitacora_tesis/issues/143) confirmó la causa. Con C, que pregunta por la intención, el aviso llega antes del pedido en 17 de 36 estafas contra 10 con v4, con una mediana de 4 líneas en los avisos a tiempo. Vale para v1 a v5; para la configuración congelada, ver [H10](H10-c-avisa-antes-del-pedido.md).
+> **Nota (2026-11-10):** la segunda vuelta de [#143](https://github.com/Corchets/vishing_detector/issues/143) confirmó la causa. Con C, que pregunta por la intención, el aviso llega antes del pedido en 17 de 36 estafas contra 10 con v4, con una mediana de 4 líneas en los avisos a tiempo. Vale para v1 a v5; para la configuración congelada, ver [H10](H10-c-avisa-antes-del-pedido.md).

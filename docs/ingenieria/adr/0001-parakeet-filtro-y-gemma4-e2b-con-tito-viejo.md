@@ -6,10 +6,10 @@
 - **Ámbito:** arquitectura
 
 > **Nota del 2026-11-07:** este ADR también fijaba el detector, con Tito viejo como compuerta de Gemma 4 E2B
-> ([versión anterior](https://github.com/Corchets/bitacora_tesis/blob/624e71d/docs/ingenieria/adr/0001-parakeet-filtro-y-gemma4-e2b-con-tito-viejo.md)).
+> ([versión anterior](https://github.com/Corchets/vishing_detector/blob/624e71d/docs/ingenieria/adr/0001-parakeet-filtro-y-gemma4-e2b-con-tito-viejo.md)).
 > Ahora fija solo el ASR. Tito se está descartando
 > ([H08](../../hallazgos/H08-tito-evita-falsas-alarmas-por-punto-ciego.md)), y el detector lo fija el ADR 0002
-> ([#143](https://github.com/Corchets/bitacora_tesis/issues/143)).
+> ([#143](https://github.com/Corchets/vishing_detector/issues/143)).
 >
 > **Nota del 2026-11-11:** el detector quedó fijado en el [ADR 0002](0002-detector-gemma4-e2b-solo-con-prompt-c-premisa.md): Gemma 4 E2B solo, sin Tito.
 
@@ -31,7 +31,7 @@ filtro de voz (`parakeet-filtro`, opción B).
 | Parakeet con Silero solo (opción A) | La frase final sale 0,75 s antes y conserva más términos críticos (76,4 % contra 70,9 %) | Parte las frases (205 segmentos contra 127) y mete inglés o portugués en 25 de 129 frases, contra 4 | Empata en etiquetas y empeora el texto (WER 32,8 % contra 25,6 %) |
 | Zipformer Kroko | Streaming real, con parciales rápidos | Errores con voz real | Se retiró el 2026-10-29 |
 | Whisper base | Conocido y fácil de correr | No es streaming: transcribe recién al cerrar la frase | La demo necesita ir escribiendo mientras se habla |
-| Gemma 4 E2B transcribe ([#152](https://github.com/Corchets/bitacora_tesis/issues/152), B; agregada el 2026-11-10) | Un modelo menos | Con TTS, WER 8,5 % contra 4,9 %, pierde cifras dictadas y tarda 2,7 s por turno en CPU contra 0,18 s. No ahorra memoria con claridad | Peor y más lenta sobre el mismo audio ([corrida](../../../experiments/asr-local/corridas/2026-11-10_152-opcion-b-e2b-transcribe/resumen.md)) |
+| Gemma 4 E2B transcribe ([#152](https://github.com/Corchets/vishing_detector/issues/152), B; agregada el 2026-11-10) | Un modelo menos | Con TTS, WER 8,5 % contra 4,9 %, pierde cifras dictadas y tarda 2,7 s por turno en CPU contra 0,18 s. No ahorra memoria con claridad | Peor y más lenta sobre el mismo audio ([corrida](../../../experiments/asr-local/corridas/2026-11-10_152-opcion-b-e2b-transcribe/resumen.md)) |
 | Gemma 4 E2B escucha directo (#152, C; agregada el 2026-11-10) | Sin transcripción intermedia | 30 s de audio por entrada, a 25 tokens por segundo: la llamada no entra en el contexto. Sin texto no hay motivo ni registro | No se midió: exige rehacer la evaluación en audio. Trabajo futuro |
 
 ## Consecuencias

@@ -3,7 +3,7 @@
 - **Fecha** 2026-11-23.
 - **Tipo** resultado.
 - **Estado** vigente.
-- **Evidencia** [corrida y protocolo](../../experiments/slm-directo/corridas/2026-11-23_gemini-batch/README.md), [resultados pareados](../../experiments/slm-directo/corridas/2026-11-23_gemini-batch/analisis.md) y [#174](https://github.com/Corchets/bitacora_tesis/issues/174).
+- **Evidencia** [corrida y protocolo](../../experiments/slm-directo/corridas/2026-11-23_gemini-batch/README.md), [resultados pareados](../../experiments/slm-directo/corridas/2026-11-23_gemini-batch/analisis.md) y [#174](https://github.com/Corchets/vishing_detector/issues/174).
 - **Afecta a** [capítulo 8](../tesis/CAP-08-RESULTADOS-EXPERIMENTALES.md#87-pendientes-del-capítulo).
 
 ## Qué encontramos

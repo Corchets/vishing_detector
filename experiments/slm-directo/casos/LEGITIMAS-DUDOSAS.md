@@ -4,7 +4,7 @@ Fecha: 2026-11-09. Aplicación a ciegas del [criterio](CRITERIO-LEGITIMAS-DUDOSA
 
 > **Estado: propuesta sin discutir.** Dos agentes aplicaron el criterio sin ver `case_id`, referencia ni resultados.
 > **No se borra nada:** las dudosas se informan aparte. El juicio de credibilidad es humano
-> ([#145](https://github.com/Corchets/bitacora_tesis/issues/145)); esto solo dice qué llamadas chocan con lo que las
+> ([#145](https://github.com/Corchets/vishing_detector/issues/145)); esto solo dice qué llamadas chocan con lo que las
 > fuentes dicen que una entidad real no hace por teléfono.
 
 ## Resultado

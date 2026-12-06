@@ -57,7 +57,7 @@
 
 **Lo que estos números no pueden decir:** son 6 estafas, generadas, y en las 6 el pretexto es plata o un trámite que la
 persona no pidió. Si las estafas reales piden el DNI con un pretexto cotidiano, acá no hay cómo verlo. Lo dirán #144 y
-[#154](https://github.com/Corchets/bitacora_tesis/issues/154).
+[#154](https://github.com/Corchets/vishing_detector/issues/154).
 
 ## 4. Lo que sigue sin aviso
 

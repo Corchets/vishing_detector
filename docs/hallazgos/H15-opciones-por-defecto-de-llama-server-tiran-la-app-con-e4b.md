@@ -7,7 +7,7 @@
   antes de medir), [análisis](../../experiments/slm-directo/corridas/2026-11-30_gemma4-e4b-iphone/analisis.md),
   [`resumen.json`](../../experiments/slm-directo/corridas/2026-11-30_gemma4-e4b-iphone/resumen.json) y
   [`memoria-mac.json`](../../experiments/slm-directo/corridas/2026-11-30_gemma4-e4b-iphone/memoria-mac.json);
-  PR [#225](https://github.com/Corchets/bitacora_tesis/pull/225)
+  PR [#225](https://github.com/Corchets/vishing_detector/pull/225)
 - **Afecta a:** [ADR 0010](../ingenieria/adr/0010-el-detector-usa-gemma4-e4b.md),
   [ADR 0011](../ingenieria/adr/0011-en-el-telefono-llama-server-sin-cache-de-prompts-y-8-checkpoints.md),
   [D09](../gestion/MAPA-DECISIONES.md#d09--elegir-asr-y-detector) y las secciones 5.4, 7.7, 8.8 y 9.5 del

@@ -1,6 +1,6 @@
 # Relevamiento de fuentes para el corpus externo
 
-Pasos 1 y 2 de [#144](https://github.com/Corchets/bitacora_tesis/issues/144): qué conversaciones
+Pasos 1 y 2 de [#144](https://github.com/Corchets/vishing_detector/issues/144): qué conversaciones
 externas sirven para probar si el sistema generaliza fuera de nuestro generador. Relevado el
 **2026-11-06**. No arma el set (paso 3), no marca referencias (paso 4) y no corre detectores.
 
@@ -386,7 +386,7 @@ mismo que hizo PIX Scam BR con sus líneas de base (§3.3). Con 50 a 80 conversa
 detecta solo atajos gruesos, y conviene declararla como límite.
 
 **Quién ve qué.** Quien desarrolló el detector no ve las conversaciones ni la referencia antes
-de la corrida ([protocolo, ceguera previa](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/docs/evaluacion/PROTOCOLO-EXPERIMENTAL.md)). La custodia
+de la corrida ([protocolo, ceguera previa](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/docs/evaluacion/PROTOCOLO-EXPERIMENTAL.md)). La custodia
 adapta, marca, prueba la fuga, congela y corre.
 
 ## 6. Reproducibilidad
@@ -411,7 +411,7 @@ de cadenas sobre el texto, no una anotación; sirven para describir la fuente, n
 
 ### 7.1. Antecedente aprovechado y entrega solicitada
 
-Se revisaron el issue [#144](https://github.com/Corchets/bitacora_tesis/issues/144), sus
+Se revisaron el issue [#144](https://github.com/Corchets/vishing_detector/issues/144), sus
 comentarios y las ramas remotas antes de preparar nuevos archivos. El cuerpo actualizado del
 issue atribuye a Evaristo el trabajo de `corpus/144-corpus-externo`, hasta
 `80fbc909088446deb8cd28c4ba379e29c540692b`. Ese relevamiento y sus correcciones del filtro ya
@@ -451,7 +451,7 @@ no permite inventar la cronología interna del habla simultánea. Las claves se 
 también cuando el otro hablante repite sus caracteres.
 
 El equipo ya decidió el alcance de llamadas entrantes de números no agendados, según
-[#151](https://github.com/Corchets/bitacora_tesis/issues/151); ese issue registra su
+[#151](https://github.com/Corchets/vishing_detector/issues/151); ese issue registra su
 documentación pendiente. Las lecturas salientes se conservan como contraste y se informan
 aparte: no se transforman en entrantes para hacerlas encajar. El trato familiar tampoco
 demuestra por sí solo que el número esté agendado. No se modifica aquí D03 ni se resuelven
@@ -475,8 +475,8 @@ El issue #144 sigue abierto: estas lecturas no constituyen el set congelado, no 
 referencia humana adjudicada ni resultados. Siguen pendientes los derechos de uso coreanos,
 la composición y custodia del set, su separación respecto de toda exploración, la revisión
 humana y el congelado previo a cualquier detector. La corrida final sigue dependiendo de
-[#143](https://github.com/Corchets/bitacora_tesis/issues/143) y
-[#51](https://github.com/Corchets/bitacora_tesis/issues/51).
+[#143](https://github.com/Corchets/vishing_detector/issues/143) y
+[#51](https://github.com/Corchets/vishing_detector/issues/51).
 
 ### 7.4. Revisión de las 20 llamadas de inglés (YouTube) y armado del set local (2026-11-07)
 
@@ -507,7 +507,7 @@ Por §5.3 (derechos de YouTube) y §5.4 (custodia de la referencia del test), ni
 
 > **Actualización del 2026-11-07:** después de este armado, Luciano pidió publicar sus
 > anotaciones de #144 y #145 en `laboratorio-main` para compararlas. Las
-> [fichas originales y la vista común](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/docs/corpus/REVISIONES-HUMANAS-LUCIANO.md) quedan versionadas
+> [fichas originales y la vista común](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/docs/corpus/REVISIONES-HUMANAS-LUCIANO.md) quedan versionadas
 > por esa autorización. Esta excepción publica las anotaciones individuales; los diálogos,
 > las traducciones y el resto del set privado siguen fuera de Git. No adjudica referencias
 > ni garantiza una revisión ciega para quien consulte las respuestas publicadas.
@@ -515,10 +515,10 @@ Por §5.3 (derechos de YouTube) y §5.4 (custodia de la referencia del test), ni
 > **Actualización del 2026-11-10:** Luciano decidió publicar también las traducciones de
 > inglés y de portugués, para que el equipo las tenga sin pedírselas. Se versionan tal cual
 > estaban en `data/private/issue-144/`:
-> [inglés, filas 3 y 4](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/docs/corpus/ISSUE-144-INGLES-2026-11-06.md) con su [procedencia](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/docs/corpus/ISSUE-144-INGLES-2026-11-06-PROCEDENCIA.json),
-> [inglés, las otras 18](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/docs/corpus/ISSUE-144-INGLES-18-2026-11-07.md),
-> [portugués, 2 grupos](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/docs/corpus/ISSUE-144-PORTUGUES-2026-11-06.md) con su [procedencia](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/docs/corpus/ISSUE-144-PORTUGUES-2026-11-06-PROCEDENCIA.json)
-> y [portugués, 10 grupos](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/docs/corpus/ISSUE-144-PORTUGUES-10-2026-11-07.md). Sus encabezados todavía dicen «fuera de Git»: se
+> [inglés, filas 3 y 4](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/docs/corpus/ISSUE-144-INGLES-2026-11-06.md) con su [procedencia](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/docs/corpus/ISSUE-144-INGLES-2026-11-06-PROCEDENCIA.json),
+> [inglés, las otras 18](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/docs/corpus/ISSUE-144-INGLES-18-2026-11-07.md),
+> [portugués, 2 grupos](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/docs/corpus/ISSUE-144-PORTUGUES-2026-11-06.md) con su [procedencia](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/docs/corpus/ISSUE-144-PORTUGUES-2026-11-06-PROCEDENCIA.json)
+> y [portugués, 10 grupos](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/docs/corpus/ISSUE-144-PORTUGUES-10-2026-11-07.md). Sus encabezados todavía dicen «fuera de Git»: se
 > conservan como estaban. Portugués es CC BY 4.0, con atribución a AI Safety Brazil.
 > En inglés esto revierte lo de §5.3: los derechos de los videos siguen sin verificar.
 > La clave de portugués, el set local con su referencia y el coreano siguen fuera de Git.
@@ -617,8 +617,8 @@ y ES-Port no entran: la conversación de PIX no define la clase (§3.3) y ES-Por
 salientes.
 
 > **Actualización del 2026-11-11:** Luciano decidió publicar las dos lecturas de ES-Port que
-> tienen ficha, para probarlas aparte como legítimas: [119349 y 120967](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/docs/corpus/ISSUE-144-ESPORT-2026-11-06.md),
-> con su [procedencia](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/docs/corpus/ISSUE-144-ESPORT-2026-11-06-PROCEDENCIA.json). Se versionan tal cual
+> tienen ficha, para probarlas aparte como legítimas: [119349 y 120967](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/docs/corpus/ISSUE-144-ESPORT-2026-11-06.md),
+> con su [procedencia](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/docs/corpus/ISSUE-144-ESPORT-2026-11-06-PROCEDENCIA.json). Se versionan tal cual
 > estaban en `data/private/issue-144/`, con las claves dictadas ya reemplazadas por marcadores;
 > el encabezado todavía dice «fuera de Git». La licencia es CC BY-SA 3.0 ES, con atribución a
 > García-Sardiña, Serras y del Pozo (2018). La ficha de 120967 la completó Claude con los

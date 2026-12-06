@@ -4,8 +4,8 @@
 
 Comprobar que una llamada iniciada desde la consola abre una escena con dos
 teléfonos y permite volver al panel conservando la llamada. Esta es la primera
-entrega de [#110](https://github.com/Corchets/bitacora_tesis/issues/110), verificada
-contra [#111](https://github.com/Corchets/bitacora_tesis/issues/111).
+entrega de [#110](https://github.com/Corchets/vishing_detector/issues/110), verificada
+contra [#111](https://github.com/Corchets/vishing_detector/issues/111).
 
 Código de la escena: `275707b`. Se verificó el HTML real de
 [`panel.html`](../panel.html) y sus módulos mediante Chrome headless y CDP. El
@@ -49,8 +49,8 @@ con roles, navegación y fin.
 
 Capturas con datos sintéticos de la escena final:
 
-- [Notebook, 1366 × 768](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/experiments/voip/corridas/2026-10-30-presentacion-111-notebook-1366x768.png).
-- [Proyección, 1920 × 1080](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/experiments/voip/corridas/2026-10-30-presentacion-111-proyeccion-1920x1080.png).
+- [Notebook, 1366 × 768](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/experiments/voip/corridas/2026-10-30-presentacion-111-notebook-1366x768.png).
+- [Proyección, 1920 × 1080](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/experiments/voip/corridas/2026-10-30-presentacion-111-proyeccion-1920x1080.png).
 
 ## Límites
 

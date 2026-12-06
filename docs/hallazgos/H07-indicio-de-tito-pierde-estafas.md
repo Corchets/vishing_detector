@@ -6,7 +6,7 @@
 - **Evidencia:** [conclusiones de `2026-11-04_sin-indicio-150`](../../experiments/slm-directo/corridas/2026-11-04_sin-indicio-150/conclusiones.md#conclusiones), conclusión 3.
 - **Afecta a:**
   - el [ADR 0001](../ingenieria/adr/0001-parakeet-filtro-y-gemma4-e2b-con-tito-viejo.md), que registra la configuración con indicio;
-  - [#51](https://github.com/Corchets/bitacora_tesis/issues/51);
+  - [#51](https://github.com/Corchets/vishing_detector/issues/51);
   - [CAP-05 §5.5.1](../tesis/CAP-05-DISENO-Y-ARQUITECTURA.md#551-detector).
 
 ## Qué encontramos

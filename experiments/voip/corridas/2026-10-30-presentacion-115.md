@@ -2,7 +2,7 @@
 
 ## Pregunta y alcance
 
-Verificación integrada de las historias 1–31 y los 10 criterios de aceptación de [#110](https://github.com/Corchets/bitacora_tesis/issues/110) en formato de notebook (1366 × 768) y proyección horizontal (1920 × 1080), asegurando continuidad de la llamada, legibilidad tipográfica, teléfonos visibles sin scroll de ventana y controles alcanzables. Quinta y última entrega del frente de Presentación contra [#115](https://github.com/Corchets/bitacora_tesis/issues/115).
+Verificación integrada de las historias 1–31 y los 10 criterios de aceptación de [#110](https://github.com/Corchets/vishing_detector/issues/110) en formato de notebook (1366 × 768) y proyección horizontal (1920 × 1080), asegurando continuidad de la llamada, legibilidad tipográfica, teléfonos visibles sin scroll de ventana y controles alcanzables. Quinta y última entrega del frente de Presentación contra [#115](https://github.com/Corchets/vishing_detector/issues/115).
 
 Código evaluado: base `4574df6` más ajuste responsivo en `conversacion.mjs` (`@media (max-height: 820px)`) para compactar marco, avatar y paddings de los iPhone ante avisos activos en pantallas notebook.
 
@@ -34,10 +34,10 @@ curl --fail --silent http://127.0.0.1:51122/ | cmp - experiments/voip/panel.html
 - **Pruebas de regresión**: 6/6 pruebas Node y 73/73 pruebas Python unittest pasando sin fallos.
 
 Capturas generadas:
-- [Notebook con aviso y detalles desplegados, 1366 × 768](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/experiments/voip/corridas/2026-10-30-presentacion-115-notebook-1366x768.png).
-- [Proyección horizontal con aviso y detalles desplegados, 1920 × 1080](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/experiments/voip/corridas/2026-10-30-presentacion-115-proyeccion-1920x1080.png).
-- [Escena final conservada en notebook, 1366 × 768](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/experiments/voip/corridas/2026-10-30-presentacion-115-notebook-fin-1366x768.png).
-- [Escena final conservada en proyección, 1920 × 1080](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/experiments/voip/corridas/2026-10-30-presentacion-115-fin-conservado-1920x1080.png).
+- [Notebook con aviso y detalles desplegados, 1366 × 768](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/experiments/voip/corridas/2026-10-30-presentacion-115-notebook-1366x768.png).
+- [Proyección horizontal con aviso y detalles desplegados, 1920 × 1080](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/experiments/voip/corridas/2026-10-30-presentacion-115-proyeccion-1920x1080.png).
+- [Escena final conservada en notebook, 1366 × 768](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/experiments/voip/corridas/2026-10-30-presentacion-115-notebook-fin-1366x768.png).
+- [Escena final conservada en proyección, 1920 × 1080](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/experiments/voip/corridas/2026-10-30-presentacion-115-fin-conservado-1920x1080.png).
 
 ## Límites
 

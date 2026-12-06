@@ -19,7 +19,7 @@ y antes en 5. Pero los avisos tempranos son por quién llama («los bancos rara 
 - **Las 26 fichas no son una muestra al azar.** La muestra de #145 juntó a propósito estafas que los detectores
   viejos perdían, estafas que avisaban y legítimas nuevas. Sirven para ver casos, no para estimar porcentajes.
 - **Seis fichas no son ciegas** (14, 23, 31, 39, 41 y 42): antes de anotarlas, Luciano supo que eran estafas sin
-  pedido ([REVISIONES-HUMANAS-LUCIANO.md](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/docs/corpus/REVISIONES-HUMANAS-LUCIANO.md#captura-del-2026-11-10)).
+  pedido ([REVISIONES-HUMANAS-LUCIANO.md](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/docs/corpus/REVISIONES-HUMANAS-LUCIANO.md#captura-del-2026-11-10)).
 
 ## Resultado
 

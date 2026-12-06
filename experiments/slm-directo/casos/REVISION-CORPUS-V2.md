@@ -135,8 +135,8 @@ se midió WER con las alteraciones escritas.
 ## Comentario de trazabilidad local
 
 Trabajo solicitado en la conversación de 2026-10-21; relacionado con los antecedentes
-[#50](https://github.com/Corchets/bitacora_tesis/issues/50) y
-[#55](https://github.com/Corchets/bitacora_tesis/issues/55), sin issue nuevo asignado.
+[#50](https://github.com/Corchets/vishing_detector/issues/50) y
+[#55](https://github.com/Corchets/vishing_detector/issues/55), sin issue nuevo asignado.
 No corresponde emitir `Closes #55`: las particiones independientes y D08 siguen
 pendientes. El artefacto técnico está disponible para revisión; la próxima acción es
 revisar referencias y parentesco, y preparar las tomas de desarrollo según D06.

@@ -561,7 +561,7 @@ def armar_resumen(carpeta: Path, con_trayectorias: bool = False) -> str:
     lineas = [
         f"# Resumen de la corrida `{carpeta.name}`",
         "",
-        "> Material de **desarrollo** del ensayo [#50](https://github.com/Corchets/bitacora_tesis/issues/50):",
+        "> Material de **desarrollo** del ensayo [#50](https://github.com/Corchets/vishing_detector/issues/50):",
         "> casos escritos, no grabaciones ni test final. Las posiciones son líneas, no segundos.",
         "> El riesgo del SLM no está calibrado y no es una probabilidad. No elige modelo (D09) ni política (D08).",
         "",

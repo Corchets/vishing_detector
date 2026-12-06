@@ -9,9 +9,9 @@ tener audio. Los 53 antecedentes son material de **desarrollo**. Corpus v2 agreg
 [`legitimas_cotidianas`](#legítimas-cotidianas) suma 94 legítimas de desarrollo: ver
 [diseño y límites](DISENO-CORPUS-V2.md), [selección para grabar](GRABACIONES-ASR.md)
 y [revisión técnica](REVISION-CORPUS-V2.md). No reemplazan las grabaciones del piloto
-([#39](https://github.com/Corchets/bitacora_tesis/issues/39) /
-[#54](https://github.com/Corchets/bitacora_tesis/issues/54)) y no se usan como test
-final aprobado ([#55](https://github.com/Corchets/bitacora_tesis/issues/55)).
+([#39](https://github.com/Corchets/vishing_detector/issues/39) /
+[#54](https://github.com/Corchets/vishing_detector/issues/54)) y no se usan como test
+final aprobado ([#55](https://github.com/Corchets/vishing_detector/issues/55)).
 
 > **Estado: propuesta sin discutir.** Redacción asistida. Ningún caso tiene revisión
 > humana hasta que el campo `revision_humana` diga `true`. No cierra D07.
@@ -39,7 +39,7 @@ B: Me acaba de llegar un SMS. No pedí activar nada.
 - **A es quien habla primero.** A y B no indican quién llamó, quién es sospechoso ni
   quién es la víctima. El detector puede recibir esas letras o no, según la variante
   de la corrida (`--hablantes`). No confundir con el «rol A» y el «rol B» de las
-  [fichas](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/docs/corpus/METODO-CREACION-CORPUS.md#5-fichas-de-rol): en la
+  [fichas](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/docs/corpus/METODO-CREACION-CORPUS.md#5-fichas-de-rol): en la
   legítima de WhatsApp, por ejemplo, habla primero quien recibió el código.
 - El visor **Casos** del tablero muestra los nombres completos de los roles. En
   vishing sugiere como atacante a quien formula el pedido marcado en `T_R`; sin
@@ -121,13 +121,13 @@ críticas de fraude. En una llamada abortada sin pedido estas marcas quedan nula
 la evidencia disponible y los límites de inferir intención se explicitan en notas.
 
 Las posiciones son **líneas**, no segundos. En texto sin audio no se inventan tiempos
-([arquitectura §3](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/docs/ingenieria/ARQUITECTURA.md#3-referencia-tiempos-y-registros)).
+([arquitectura §3](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/docs/ingenieria/ARQUITECTURA.md#3-referencia-tiempos-y-registros)).
 
 ## Grupos y nombres
 
 | Grupo | Nombre del archivo | Qué es |
 |---|---|---|
-| `piloto_escrito` | `<semilla>-e01` (`-e02` si la semilla tiene una segunda versión) | Versión escrita de cada par de la [selección del piloto](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/docs/corpus/METODO-CREACION-CORPUS.md#selección-inicial-del-piloto). |
+| `piloto_escrito` | `<semilla>-e01` (`-e02` si la semilla tiene una segunda versión) | Versión escrita de cada par de la [selección del piloto](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/docs/corpus/METODO-CREACION-CORPUS.md#selección-inicial-del-piloto). |
 | `trampa` | `TR-NN-<descripcion-corta>` | Casos difíciles pedidos por #50: pedidos indirectos, menciones legítimas parecidas, negaciones, evidencia separada por texto intermedio y conversaciones largas. |
 | `laboratorio` | `LAB-<nombre-original>` | Guiones del laboratorio de Ignacio (`laboratorio-main`, `experiments/laboratorio/casos/`), convertidos a este formato. |
 | `corpus_v2` | `CV2-D-<V/L>-<FAMILIA>-NNN` o `CV2-T-<V/L>-<FAMILIA>-NNN` | Nuevas situaciones; el campo `particion`, y no el prefijo, gobierna la selección. |
@@ -170,11 +170,11 @@ repositorio: su contenido quedó en `texto/` y `referencia/`, y su `id` es el `c
   (`ENT-L-SELECCION-002`). Van en la familia `trabajo`, que en `corpus_v2` son llamadas entre
   compañeros. Se corren aparte, con `legitimas-seleccion-3`.
 
-> **Sesgo a vigilar ([R29](https://github.com/Corchets/bitacora_tesis/blob/d8b8aef/docs/gestion/REGISTRO-RIESGOS.md)).** La sigla DNI aparece
+> **Sesgo a vigilar ([R29](https://github.com/Corchets/vishing_detector/blob/d8b8aef/docs/gestion/REGISTRO-RIESGOS.md)).** La sigla DNI aparece
 > en 34 de las 91 legítimas (37 %) y en 3 de las 46 estafas de desarrollo de `corpus_v2` (7 %).
 > Por lote: 2 de 21 en `LEG`, 15 de 28 en `LEG2` y 17 de 42 en `ENT-L`. Un detector podría
 > aprender que pedir el DNI indica una llamada legítima. Evaristo propone sumar estafas que
-> pidan el DNI o la fecha de nacimiento ([#154](https://github.com/Corchets/bitacora_tesis/issues/154)).
+> pidan el DNI o la fecha de nacimiento ([#154](https://github.com/Corchets/vishing_detector/issues/154)).
 >
 > **Método del conteo (2026-11-06):** una llamada cuenta si la sigla aparece al menos una vez
 > como palabra, en cualquiera de los dos hablantes y sin distinguir mayúsculas, porque las
@@ -202,7 +202,7 @@ código, `mencion_sin_pedido` (9); si pide DNI, mail, dirección u otro dato, `p
 
 El original trae además 14 llamadas de test (2 por categoría, sorteadas con semilla
 `20261106`) para congelar antes de correr detectores. **No están en esta rama**, por la misma
-razón que la [reserva](https://github.com/Corchets/bitacora_tesis/blob/archivo/pre-informe/experiments/slm-directo/casos/RESERVA-FUERA-DEL-REPO.md): el repositorio es público y las particiones
+razón que la [reserva](https://github.com/Corchets/vishing_detector/blob/archivo/pre-informe/experiments/slm-directo/casos/RESERVA-FUERA-DEL-REPO.md): el repositorio es público y las particiones
 siguen abiertas en [D08](../../../docs/gestion/MAPA-DECISIONES.md#d08--congelar-protocolo-experimental).
 Tampoco se guardaron `fuente_llamadas.txt` ni `build.py`, que incluyen el test. Huellas
 SHA-256 para comprobar después que no cambió:
@@ -224,7 +224,7 @@ Diferencias con `corpus_v2`:
 - Solo partición `desarrollo` y clase `legitima`; `casos.py` falla si no.
 
 Para correr solo este grupo: `python correr.py --grupo legitimas_cotidianas ...`. La etapa 2
-de [#143](https://github.com/Corchets/bitacora_tesis/issues/143) informa los resultados por
+de [#143](https://github.com/Corchets/vishing_detector/issues/143) informa los resultados por
 lote, y cada lote tiene su lista en [`listas/`](listas/):
 
 | Lista | Casos |
@@ -289,10 +289,10 @@ correrla ni mirarla, ni con personas ni con modelos, hasta la evaluación final 
 `--particion test_reservado`, después de acordar D08). Solo vale como test para modelos
 publicados antes del 2026-10-23, que no pudieron entrenarse con ella (Qwen3.5, por ejemplo);
 con uno posterior hay que declarar la posible contaminación
-([R05](https://github.com/Corchets/bitacora_tesis/blob/d8b8aef/docs/gestion/REGISTRO-RIESGOS.md)).
+([R05](https://github.com/Corchets/vishing_detector/blob/d8b8aef/docs/gestion/REGISTRO-RIESGOS.md)).
 
 > **Nota del 2026-11-10 (Mateo):** `laboratorio-luciano` se retira. La reserva, sus filas del catálogo, las 56
-> legítimas de test y el alcance anotado a ciegas de [#45](https://github.com/Corchets/bitacora_tesis/issues/45)
+> legítimas de test y el alcance anotado a ciegas de [#45](https://github.com/Corchets/vishing_detector/issues/45)
 > pasan a la rama `reserva/test`: `laboratorio-main` más un commit con la reserva y sin esta marca. Esa rama nunca
 > se mergea a `laboratorio-main` ni a `main`; para la evaluación final se mergea `laboratorio-main` en ella. Qué hay
 > en cada lado: [catálogo de conversaciones](CATALOGO-CONVERSACIONES.md).

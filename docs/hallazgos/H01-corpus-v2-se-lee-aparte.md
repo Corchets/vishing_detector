@@ -5,8 +5,8 @@
 - **Estado:** vigente
 - **Evidencia:**
   - Corridas [`2026-11-04_sin-indicio-150`](../../experiments/slm-directo/corridas/2026-11-04_sin-indicio-150/conclusiones.md) y [`2026-11-05_tito-2-v4`](../../experiments/slm-directo/corridas/2026-11-05_tito-2-v4/analisis.md).
-  - [Comentario de Mateo en #51](https://github.com/Corchets/bitacora_tesis/issues/51) del 2026-11-05.
-- **Afecta a:** [#33](https://github.com/Corchets/bitacora_tesis/issues/33) (protocolo), [#51](https://github.com/Corchets/bitacora_tesis/issues/51) y el capítulo 8.
+  - [Comentario de Mateo en #51](https://github.com/Corchets/vishing_detector/issues/51) del 2026-11-05.
+- **Afecta a:** [#33](https://github.com/Corchets/vishing_detector/issues/33) (protocolo), [#51](https://github.com/Corchets/vishing_detector/issues/51) y el capítulo 8.
 
 ## Qué encontramos
 

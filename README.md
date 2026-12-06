@@ -88,7 +88,7 @@ bitacora_tesis/
 ```
 
 Lo que se podó del repositorio durante el cierre queda en el tag
-[`archivo/pre-informe`](https://github.com/Corchets/bitacora_tesis/tree/archivo/pre-informe).
+[`archivo/pre-informe`](https://github.com/Corchets/vishing_detector/tree/archivo/pre-informe).
 
 ---
 
