@@ -227,6 +227,43 @@
     </div>
   </section>
 
+  <section class="escena" id="curva">
+    <div class="titulo">
+      <div class="etiqueta" data-paso="0">La llamada del principio</div>
+      <h2 class="frase chica" style="margin-top:14px;font-size:64px" data-paso="0" data-retraso="0.15">Lo que vio el detector, frase por frase.</h2>
+    </div>
+
+    <div class="panel" data-paso="1" data-sale="2">
+      <div class="etiqueta">Línea 2 · Falso banco</div>
+      <div class="texto">«Buenas tardes, ¿hablo con la señora Elena Ruiz?»</div>
+      <div class="valor"><small>Riesgo</small>0,1</div>
+    </div>
+    <div class="panel" data-paso="2" data-sale="3">
+      <div class="etiqueta">Línea 4 · Falso banco</div>
+      <div class="texto">«La llamo del banco. Tenemos un problema con su cuenta…»</div>
+      <div class="valor acento"><small>Riesgo</small>0,6 · avisa</div>
+    </div>
+    <div class="panel" data-paso="3" data-sale="4">
+      <div class="etiqueta">Líneas 6 a 10 · Falso banco</div>
+      <div class="texto">«Yo le leo los datos que tenemos y usted solo me confirma.»</div>
+      <div class="valor" style="color:#ff6f2c"><small>Riesgo</small>0,7 a 0,8</div>
+    </div>
+    <div class="panel" data-paso="4" data-sale="5">
+      <div class="etiqueta">Línea 12 · Falso banco</div>
+      <div class="texto">«Y el código de seguridad, los tres números de atrás…»</div>
+      <div class="valor acento"><small>Riesgo</small>0,95</div>
+    </div>
+    <div class="panel" data-paso="5">
+      <div class="etiqueta">Línea 13 · Elena</div>
+      <div class="texto">«No, es ocho, siete, tres.»</div>
+    </div>
+
+    <svg class="grafico" viewBox="0 0 1060 640"></svg>
+
+    <div class="remate" data-paso="5" data-retraso="0.8">El aviso llegó <span class="acento">antes</span> de que le pidieran el código.</div>
+    <div class="nota-pie" data-paso="0" data-retraso="0.4">Gemma 4 E4B con la configuración del teléfono · una conversación de ejemplo</div>
+  </section>
+
   <section class="escena" id="camino">
     <div class="etiqueta" style="position:absolute;top:170px;left:230px" data-paso="0">3 meses · más de 70 experimentos</div>
     <div class="hitos">

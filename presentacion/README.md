@@ -73,5 +73,5 @@ Cada una se abre sola en Chrome y reusa los mismos archivos.
 | Archivo | Qué cambia | Cómo se maneja |
 |---|---|---|
 | `alt-scroll.html` | La inmersión manejada por scroll, como las páginas de producto: se puede ir para adelante y para atrás a cualquier velocidad y frena en cada paso | Trackpad, ruedita o flechas |
-| `alt-curva.html` | Otra forma de mostrar el «Lee»: el riesgo que dio el detector en cada frase del falso banco, con el aviso, el pedido del código y cuándo lo dicta | Flechas |
+| `alt-curva.html` | La curva de riesgo sola: el riesgo que dio el detector en cada frase del falso banco, con el aviso, el pedido del código y cuándo lo dicta. Ya está en la principal, en el bloque 5 | Flechas |
 | `alt-un-telefono.html` | La llamada vista solo del lado de Elena: quien llama no se ve y la conversación se acumula al costado | Flechas; `1` apertura, `7` cierre |

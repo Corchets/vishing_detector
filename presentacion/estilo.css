@@ -1233,3 +1233,16 @@ body.sin-cursor { cursor: none; }
 .llamada.uno .linea-chat .quien { margin-bottom: 12px; font-size: 22px; }
 .llamada.uno .linea-chat .texto { font-size: 46px; }
 .llamada.uno .linea-chat.de-elena .quien { color: #c7c7cc; }
+
+/* ---------- Curva de riesgo, frase por frase (bloque 5) ---------- */
+
+#curva .titulo { position: absolute; left: 110px; top: 90px; }
+#curva .panel { position: absolute; left: 110px; top: 300px; width: 560px; }
+#curva .panel .texto { margin-top: 16px; font-size: 46px; font-weight: 650; line-height: 1.16; letter-spacing: -0.025em; }
+#curva .panel .valor { margin-top: 44px; font-size: 120px; font-weight: 750; letter-spacing: -0.05em; line-height: 1; }
+#curva .panel .valor small { display: block; margin-bottom: 8px; font-size: 24px; font-weight: 600; letter-spacing: 0.14em; color: var(--gris); }
+#curva svg.grafico { position: absolute; left: 760px; top: 230px; width: 1060px; height: 640px; overflow: visible; }
+#curva .grafico text { font-family: Inter, sans-serif; fill: #86868b; font-size: 20px; font-weight: 600; }
+#curva .grafico .marca text { font-size: 26px; font-weight: 700; }
+#curva .remate { position: absolute; left: 0; right: 0; bottom: 56px; text-align: center; font-size: 52px; font-weight: 700; letter-spacing: -0.03em; }
+#curva .nota-pie { position: absolute; right: 100px; bottom: 14px; font-size: 20px; color: #48484a; }

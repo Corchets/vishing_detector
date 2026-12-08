@@ -4,18 +4,6 @@
 <meta charset="utf-8">
 <title>Alternativa: el riesgo línea por línea</title>
 <link rel="stylesheet" href="estilo.css">
-<style>
-  #curva .titulo { position: absolute; left: 110px; top: 90px; }
-  #curva .panel { position: absolute; left: 110px; top: 300px; width: 560px; }
-  #curva .panel .texto { margin-top: 16px; font-size: 46px; font-weight: 650; line-height: 1.16; letter-spacing: -0.025em; }
-  #curva .panel .valor { margin-top: 44px; font-size: 120px; font-weight: 750; letter-spacing: -0.05em; line-height: 1; }
-  #curva .panel .valor small { display: block; margin-bottom: 8px; font-size: 24px; font-weight: 600; letter-spacing: 0.14em; color: var(--gris); }
-  #curva svg.grafico { position: absolute; left: 760px; top: 230px; width: 1060px; height: 640px; overflow: visible; }
-  #curva .grafico text { font-family: Inter, sans-serif; fill: #86868b; font-size: 20px; font-weight: 600; }
-  #curva .grafico .marca text { font-size: 26px; font-weight: 700; }
-  #curva .remate { position: absolute; left: 0; right: 0; bottom: 56px; text-align: center; font-size: 52px; font-weight: 700; letter-spacing: -0.03em; }
-  #curva .nota-pie { position: absolute; right: 100px; bottom: 14px; font-size: 20px; color: #48484a; }
-</style>
 </head>
 <body>
 <!-- Alternativa al «Lee» de la inmersión: en vez de la red, el riesgo que dio el detector en cada intervención
@@ -68,92 +56,6 @@
 <script src="sonido.js"></script>
 <script src="construir.js"></script>
 <script src="escenas.js"></script>
-<script>
-ESCENAS.curva = (() => {
-  const ns = 'http://www.w3.org/2000/svg';
-  const X = (n) => 70 + (n - 1) * (930 / 13);
-  const Y = (v) => 560 - v * 500;
-  const PUNTOS = [[2, 0.1], [4, 0.6], [6, 0.7], [8, 0.8], [10, 0.8], [12, 0.95], [14, 0.95]];
-  const s = {};
-  const nuevo = (tag, attrs, padre) => {
-    const e = document.createElementNS(ns, tag);
-    Object.entries(attrs).forEach(([k, v]) => e.setAttribute(k, v));
-    (padre || s.svg).appendChild(e);
-    return e;
-  };
-  const marca = (n, texto, color, y = 650, ancla = 'middle') => {
-    const g = nuevo('g', { class: 'marca', opacity: 0 });
-    nuevo('line', { x1: X(n), x2: X(n), y1: Y(1), y2: y - 30, stroke: color, 'stroke-width': 2, 'stroke-dasharray': '6 8' }, g);
-    const t = nuevo('text', { x: X(n), y, 'text-anchor': ancla }, g);
-    t.style.fill = color;
-    t.textContent = texto;
-    return g;
-  };
-  return {
-    preparar(el) {
-      s.svg = el.querySelector('svg.grafico');
-      s.ejes = nuevo('g', {});
-      nuevo('line', { x1: 40, x2: 1030, y1: 560, y2: 560, stroke: 'rgba(255,255,255,.25)', 'stroke-width': 2 }, s.ejes);
-      for (let n = 1; n <= 14; n++) {
-        const t = nuevo('text', { x: X(n), y: 600, 'text-anchor': 'middle' }, s.ejes);
-        t.textContent = n;
-      }
-      s.umbral = nuevo('g', {});
-      nuevo('line', { x1: 40, x2: 1030, y1: Y(0.3), y2: Y(0.3), stroke: 'rgba(255,255,255,.55)', 'stroke-width': 2, 'stroke-dasharray': '10 10' }, s.umbral);
-      const tu = nuevo('text', { x: 1040, y: Y(0.3) + 7 }, s.umbral);
-      tu.textContent = 'umbral 0,3';
-      s.segmentos = [];
-      for (let i = 0; i < PUNTOS.length - 1; i++) {
-        const [n1, v1] = PUNTOS[i];
-        const [n2, v2] = PUNTOS[i + 1];
-        const l = nuevo('line', { x1: X(n1), y1: Y(v1), x2: X(n2), y2: Y(v2), stroke: colorRiesgo(Math.max(v1, v2)), 'stroke-width': 5, 'stroke-linecap': 'butt' });
-        const largo = Math.hypot(X(n2) - X(n1), Y(v2) - Y(v1));
-        l.style.strokeDasharray = largo;
-        l.style.strokeDashoffset = largo;
-        s.segmentos.push(l);
-      }
-      s.puntos = PUNTOS.map(([n, v]) => {
-        const g = nuevo('g', { opacity: 0 });
-        nuevo('circle', { cx: X(n), cy: Y(v), r: 12, fill: colorRiesgo(v) }, g);
-        const t = nuevo('text', { x: X(n), y: Y(v) - 26, 'text-anchor': 'middle' }, g);
-        t.style.fill = '#f5f5f7';
-        t.style.fontSize = '24px';
-        t.textContent = v === 0.95 ? '0,95' : coma(v);
-        return g;
-      });
-      s.mAviso = marca(4, 'Aviso', '#ff453a');
-      s.mPedido = marca(12, 'Pide el código', '#f5f5f7', 650, 'end');
-      s.mEntrega = marca(13, 'Lo dicta', '#86868b', 650, 'start');
-      gsap.set([s.ejes, s.umbral], { opacity: 0 });
-    },
-    paso(tl, p, inicio) {
-      const punto = (i, en) => {
-        if (i > 0) tl.to(s.segmentos[i - 1], { strokeDashoffset: 0, duration: 0.7, ease: 'power2.inOut' }, en);
-        tl.fromTo(s.puntos[i], { opacity: 0, scale: 0.3, transformOrigin: 'center' },
-          { opacity: 1, scale: 1, duration: 0.5, ease: 'back.out(2)' }, `${en}+=${i > 0 ? 0.6 : 0}`);
-      };
-      if (p === 0) {
-        tl.to(s.ejes, { opacity: 1, duration: 0.8 }, `${inicio}+=0.3`);
-        tl.to(s.umbral, { opacity: 1, duration: 0.8 }, `${inicio}+=0.6`);
-      }
-      if (p === 1) punto(0, `${inicio}+=0.3`);
-      if (p === 2) {
-        punto(1, `${inicio}+=0.3`);
-        tl.to(s.mAviso, { opacity: 1, duration: 0.6 }, `${inicio}+=1.1`);
-      }
-      if (p === 3) { punto(2, `${inicio}+=0.3`); punto(3, `${inicio}+=1.2`); punto(4, `${inicio}+=2.1`); }
-      if (p === 4) {
-        punto(5, `${inicio}+=0.3`);
-        tl.to(s.mPedido, { opacity: 1, duration: 0.6 }, `${inicio}+=1.1`);
-      }
-      if (p === 5) {
-        tl.to(s.mEntrega, { opacity: 1, duration: 0.6 }, `${inicio}+=0.3`);
-        punto(6, `${inicio}+=0.5`);
-      }
-    },
-  };
-})();
-</script>
 <script src="motor.js"></script>
 </body>
 </html>
