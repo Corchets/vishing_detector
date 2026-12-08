@@ -536,11 +536,21 @@ ESCENAS.inmersion = (() => {
 
 // ---------- Escenas con gráficos ----------
 
+const duracionVisual = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0.2 : 1;
+
+ESCENAS.chat = {
+  paso(tl, p, inicio, el) {
+    tl.fromTo(el.querySelectorAll('.transcripcion-visual i'),
+      { opacity: 0, scaleX: 0.25, transformOrigin: 'left' },
+      { opacity: 1, scaleX: 1, duration: 0.55 * duracionVisual, stagger: 0.12 * duracionVisual, ease: 'power3.out' }, `${inicio}+=0.3`);
+  },
+};
+
 ESCENAS.prompt = {
   paso(tl, p, inicio, el) {
     if (p === 0) {
       tl.fromTo(el.querySelectorAll('.resaltar'), { backgroundSize: '0% 0.32em' },
-        { backgroundSize: '100% 0.32em', duration: 0.8, ease: 'power2.inOut', stagger: 0.5 }, `${inicio}+=1.2`);
+        { backgroundSize: '100% 0.32em', duration: 0.48 * duracionVisual, ease: 'power2.out', stagger: 0.26 * duracionVisual }, `${inicio}+=0.62`);
     }
   },
 };
@@ -548,41 +558,36 @@ ESCENAS.prompt = {
 ESCENAS.corpus = {
   pasos: 2,
   preparar(el) {
-    const m = el.querySelector('.mosaico');
-    s_corpus.fichas = [];
-    for (let f = 0; f < 12; f++) for (let c = 0; c < 24; c++) {
-      const i = document.createElement('i');
-      i.style.left = `${c * 58}px`;
-      i.style.top = `${f * 44}px`;
-      i.dataset.reserva = c >= 12 ? '1' : '';
-      m.appendChild(i);
-      s_corpus.fichas.push(i);
+    for (const grupo of el.querySelectorAll('.fichas-corpus')) {
+      for (let i = 0; i < 144; i++) grupo.appendChild(document.createElement('i'));
     }
-    gsap.set(el.querySelector('.candado'), { opacity: 0 });
-    const desarrollo = document.createElement('div');
-    desarrollo.className = 'candado desarrollo';
-    desarrollo.style.cssText = 'left:210px;top:840px;width:696px';
-    desarrollo.innerHTML = '<div style="font-size:40px;font-weight:700">Para desarrollar y ajustar</div>';
-    el.appendChild(desarrollo);
-    const candado = el.querySelector('.candado:not(.desarrollo)');
-    candado.style.left = `${210 + 12 * 58 + 120}px`;
-    candado.style.width = '676px';
-    candado.innerHTML = '<svg viewBox="0 0 24 24" width="44" height="44" style="fill:#f5f5f7;margin-bottom:10px"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 0 1 6 0v3z"/></svg><div style="font-size:40px;font-weight:700">Guardadas hasta el final</div>';
   },
   paso(tl, p, inicio, el) {
-    const reserva = s_corpus.fichas.filter((i) => i.dataset.reserva);
     if (p === 0) {
-      tl.fromTo(s_corpus.fichas, { opacity: 0, scale: 0 },
-        { opacity: 1, scale: 1, duration: 0.5, ease: 'back.out(2)', stagger: { amount: 1.6, from: 'random' } }, `${inicio}+=0.3`);
+      tl.fromTo(el.querySelectorAll('.fichas-corpus'), { clipPath: 'inset(0 0 100% 0)', opacity: 0 },
+        { clipPath: 'inset(0 0 0% 0)', opacity: 1, duration: 0.98 * duracionVisual, ease: 'power3.out' }, `${inicio}+=0.22`);
     }
     if (p === 1) {
-      tl.to(reserva, { x: 120, duration: 1.2, ease: 'expo.inOut' }, inicio);
-      tl.to(reserva, { backgroundColor: 'rgba(255,255,255,.07)', boxShadow: 'inset 0 0 0 1.5px rgba(255,255,255,.35)', duration: 0.8 }, `${inicio}+=0.8`);
-      tl.fromTo(el.querySelectorAll('.candado'), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.8, ease: 'expo.out', stagger: 0.2 }, `${inicio}+=1.1`);
+      const [desarrollo, reserva] = el.querySelectorAll('.grupo-corpus');
+      tl.to(desarrollo, { x: -36, duration: 0.72 * duracionVisual, ease: 'power3.inOut' }, inicio);
+      tl.to(reserva, { x: 36, duration: 0.72 * duracionVisual, ease: 'power3.inOut' }, inicio);
+      tl.to(reserva.querySelector('.fichas-corpus'), { opacity: 0.68, duration: 0.44 * duracionVisual }, `${inicio}+=0.23`);
     }
   },
 };
-const s_corpus = {};
+
+ESCENAS.cuando = {
+  paso(tl, p, inicio, el) {
+    const avance = el.querySelector('.avance-tiempo');
+    if (p === 1) {
+      tl.to(avance, { scaleX: 1 / 3, duration: 0.52 * duracionVisual, ease: 'power2.inOut' }, inicio);
+    }
+    if (p === 2) {
+      tl.to(avance, { scaleX: 1, duration: 0.75 * duracionVisual, ease: 'power2.inOut' }, inicio);
+      tl.to(el.querySelector('.margen-tiempo'), { scaleX: 1, duration: 0.52 * duracionVisual, ease: 'power2.inOut' }, `${inicio}+=0.28`);
+    }
+  },
+};
 
 ESCENAS.nueve = {
   preparar(el) {
@@ -592,8 +597,11 @@ ESCENAS.nueve = {
   paso(tl, p, inicio, el) {
     if (p === 0) {
       const puntos = [...el.querySelectorAll('.puntos i')];
-      tl.fromTo(puntos, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.4, stagger: { amount: 0.8, grid: [10, 10], from: 'start' } }, inicio);
-      tl.to(puntos.slice(0, 88), { backgroundColor: '#f5f5f7', duration: 0.25, stagger: { amount: 1.6, grid: [10, 10], from: 'start' } }, `${inicio}+=0.9`);
+      tl.fromTo(el.querySelector('.puntos'), { opacity: 0 }, { opacity: 1, duration: 0.45 * duracionVisual }, inicio);
+      tl.to(puntos.slice(0, 88), {
+        backgroundColor: '#f5f5f7', duration: 0.15 * duracionVisual,
+        stagger: { amount: 0.72 * duracionVisual, grid: [10, 10], axis: 'y' },
+      }, `${inicio}+=0.32`);
     }
   },
 };
@@ -602,7 +610,9 @@ ESCENAS.falsas = {
   paso(tl, p, inicio, el) {
     const barras = el.querySelectorAll('.barra .llenado');
     if (barras[p]) {
-      tl.fromTo(barras[p], { width: '0%' }, { width: barras[p].dataset.ancho, duration: 1.6, ease: 'expo.inOut' }, `${inicio}+=0.4`);
+      const escala = parseFloat(barras[p].dataset.ancho) / 100;
+      tl.fromTo(barras[p], { scaleX: 0 },
+        { scaleX: escala, duration: 0.94 * duracionVisual, ease: 'power3.out' }, `${inicio}+=0.22`);
     }
   },
 };
@@ -629,10 +639,10 @@ ESCENAS.curva = (() => {
     (padre || s.svg).appendChild(e);
     return e;
   };
-  const marca = (n, texto, color, y = 650, ancla = 'middle') => {
+  const marca = (n, texto, color, yInicio, ancla = 'middle', dx = 0) => {
     const g = nuevo('g', { class: 'marca', opacity: 0 });
-    nuevo('line', { x1: X(n), x2: X(n), y1: Y(1), y2: y - 30, stroke: color, 'stroke-width': 2, 'stroke-dasharray': '6 8' }, g);
-    const t = nuevo('text', { x: X(n), y, 'text-anchor': ancla }, g);
+    nuevo('line', { x1: X(n), x2: X(n), y1: yInicio, y2: 560, stroke: color, 'stroke-width': 1.5, 'stroke-dasharray': '4 8' }, g);
+    const t = nuevo('text', { x: X(n) + dx, y: 644, 'text-anchor': ancla }, g);
     t.style.fill = color;
     t.textContent = texto;
     return g;
@@ -641,20 +651,25 @@ ESCENAS.curva = (() => {
     preparar(el) {
       s.svg = el.querySelector('svg.grafico');
       s.ejes = nuevo('g', {});
-      nuevo('line', { x1: 40, x2: 1030, y1: 560, y2: 560, stroke: 'rgba(255,255,255,.25)', 'stroke-width': 2 }, s.ejes);
+      for (const y of [60, 160, 260, 360, 460, 560]) {
+        nuevo('line', { x1: 40, x2: 1030, y1: y, y2: y, stroke: y === 560 ? '#55555b' : '#222225' }, s.ejes);
+      }
       for (let n = 1; n <= 14; n++) {
         const t = nuevo('text', { x: X(n), y: 600, 'text-anchor': 'middle' }, s.ejes);
         t.textContent = n;
       }
       s.umbral = nuevo('g', {});
       nuevo('line', { x1: 40, x2: 1030, y1: Y(0.3), y2: Y(0.3), stroke: 'rgba(255,255,255,.55)', 'stroke-width': 2, 'stroke-dasharray': '10 10' }, s.umbral);
-      const tu = nuevo('text', { x: 1040, y: Y(0.3) + 7 }, s.umbral);
+      const tu = nuevo('text', { x: 42, y: Y(0.3) - 16 }, s.umbral);
       tu.textContent = 'umbral 0,3';
+      s.mAviso = marca(4, 'Aviso', '#ff453a', Y(0.6));
+      s.mPedido = marca(12, 'Pide el código', '#f5f5f7', Y(0.95), 'end', -10);
+      s.mEntrega = marca(13, 'Lo dicta', '#a1a1a6', Y(0.95), 'start', 10);
       s.segmentos = [];
       for (let i = 0; i < PUNTOS.length - 1; i++) {
         const [n1, v1] = PUNTOS[i];
         const [n2, v2] = PUNTOS[i + 1];
-        const l = nuevo('line', { x1: X(n1), y1: Y(v1), x2: X(n2), y2: Y(v2), stroke: colorRiesgo(Math.max(v1, v2)), 'stroke-width': 5, 'stroke-linecap': 'butt' });
+        const l = nuevo('line', { x1: X(n1), y1: Y(v1), x2: X(n2), y2: Y(v2), stroke: colorRiesgo(v2), 'stroke-width': 4, 'stroke-linecap': 'butt' });
         const largo = Math.hypot(X(n2) - X(n1), Y(v2) - Y(v1));
         l.style.strokeDasharray = largo;
         l.style.strokeDashoffset = largo;
@@ -662,23 +677,24 @@ ESCENAS.curva = (() => {
       }
       s.puntos = PUNTOS.map(([n, v]) => {
         const g = nuevo('g', { opacity: 0 });
-        nuevo('circle', { cx: X(n), cy: Y(v), r: 12, fill: colorRiesgo(v) }, g);
-        const t = nuevo('text', { x: X(n), y: Y(v) - 26, 'text-anchor': 'middle' }, g);
+        const anillo = nuevo('circle', { cx: X(n), cy: Y(v), r: 17, fill: '#000', stroke: colorRiesgo(v), 'stroke-width': 1.5 }, g);
+        nuevo('circle', { cx: X(n), cy: Y(v), r: 7, fill: colorRiesgo(v) }, g);
+        const t = nuevo('text', { x: X(n) - (n === 2 ? 19 : 0), y: Y(v) - 26, 'text-anchor': 'middle' }, g);
         t.style.fill = '#f5f5f7';
         t.style.fontSize = '24px';
         t.textContent = v === 0.95 ? '0,95' : coma(v);
-        return g;
+        return { g, anillo };
       });
-      s.mAviso = marca(4, 'Aviso', '#ff453a');
-      s.mPedido = marca(12, 'Pide el código', '#f5f5f7', 650, 'end');
-      s.mEntrega = marca(13, 'Lo dicta', '#86868b', 650, 'start');
       gsap.set([s.ejes, s.umbral], { opacity: 0 });
     },
     paso(tl, p, inicio) {
       const punto = (i, en) => {
-        if (i > 0) tl.to(s.segmentos[i - 1], { strokeDashoffset: 0, duration: 0.7, ease: 'power2.inOut' }, en);
-        tl.fromTo(s.puntos[i], { opacity: 0, scale: 0.3, transformOrigin: 'center' },
-          { opacity: 1, scale: 1, duration: 0.5, ease: 'back.out(2)' }, `${en}+=${i > 0 ? 0.6 : 0}`);
+        if (i > 0) {
+          tl.to(s.segmentos[i - 1], { strokeDashoffset: 0, duration: 0.48 * duracionVisual, ease: 'power2.inOut' }, en);
+          tl.to(s.puntos[i - 1].anillo, { opacity: 0, duration: 0.24 * duracionVisual }, en);
+        }
+        tl.to(s.puntos[i].g, { opacity: 1, duration: 0.28 * duracionVisual, ease: 'power2.out' },
+          `${en}+=${i > 0 ? 0.34 * duracionVisual : 0}`);
       };
       if (p === 0) {
         tl.to(s.ejes, { opacity: 1, duration: 0.8 }, `${inicio}+=0.3`);
@@ -689,7 +705,11 @@ ESCENAS.curva = (() => {
         punto(1, `${inicio}+=0.3`);
         tl.to(s.mAviso, { opacity: 1, duration: 0.6 }, `${inicio}+=1.1`);
       }
-      if (p === 3) { punto(2, `${inicio}+=0.3`); punto(3, `${inicio}+=1.2`); punto(4, `${inicio}+=2.1`); }
+      if (p === 3) {
+        punto(2, `${inicio}+=0.32`);
+        punto(3, `${inicio}+=0.86`);
+        punto(4, `${inicio}+=1.40`);
+      }
       if (p === 4) {
         punto(5, `${inicio}+=0.3`);
         tl.to(s.mPedido, { opacity: 1, duration: 0.6 }, `${inicio}+=1.1`);
