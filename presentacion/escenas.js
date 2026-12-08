@@ -630,7 +630,7 @@ ESCENAS.segundo = {
 ESCENAS.curva = (() => {
   const ns = 'http://www.w3.org/2000/svg';
   const X = (n) => 70 + (n - 1) * (930 / 13);
-  const Y = (v) => 560 - v * 500;
+  const Y = (v) => 560 - v * 450;
   const PUNTOS = [[2, 0.1], [4, 0.6], [6, 0.7], [8, 0.8], [10, 0.8], [12, 0.95], [14, 0.95]];
   const s = {};
   const nuevo = (tag, attrs, padre) => {
@@ -642,7 +642,7 @@ ESCENAS.curva = (() => {
   const marca = (n, texto, color, yInicio, ancla = 'middle', dx = 0) => {
     const g = nuevo('g', { class: 'marca', opacity: 0 });
     nuevo('line', { x1: X(n), x2: X(n), y1: yInicio, y2: 560, stroke: color, 'stroke-width': 1.5, 'stroke-dasharray': '4 8' }, g);
-    const t = nuevo('text', { x: X(n) + dx, y: 644, 'text-anchor': ancla }, g);
+    const t = nuevo('text', { x: X(n) + dx, y: 665, 'text-anchor': ancla }, g);
     t.style.fill = color;
     t.textContent = texto;
     return g;
@@ -651,20 +651,20 @@ ESCENAS.curva = (() => {
     preparar(el) {
       s.svg = el.querySelector('svg.grafico');
       s.ejes = nuevo('g', {});
-      for (const y of [60, 160, 260, 360, 460, 560]) {
+      for (const y of [110, 200, 290, 380, 470, 560]) {
         nuevo('line', { x1: 40, x2: 1030, y1: y, y2: y, stroke: y === 560 ? '#55555b' : '#222225' }, s.ejes);
       }
       for (let n = 1; n <= 14; n++) {
-        const t = nuevo('text', { x: X(n), y: 600, 'text-anchor': 'middle' }, s.ejes);
+        const t = nuevo('text', { x: X(n), y: 608, 'text-anchor': 'middle' }, s.ejes);
         t.textContent = n;
       }
       s.umbral = nuevo('g', {});
       nuevo('line', { x1: 40, x2: 1030, y1: Y(0.3), y2: Y(0.3), stroke: 'rgba(255,255,255,.55)', 'stroke-width': 2, 'stroke-dasharray': '10 10' }, s.umbral);
-      const tu = nuevo('text', { x: 42, y: Y(0.3) - 16 }, s.umbral);
+      const tu = nuevo('text', { x: 590, y: Y(0.3) - 16 }, s.umbral);
       tu.textContent = 'umbral 0,3';
       s.mAviso = marca(4, 'Aviso', '#ff453a', Y(0.6));
       s.mPedido = marca(12, 'Pide el código', '#f5f5f7', Y(0.95), 'end', -10);
-      s.mEntrega = marca(13, 'Lo dicta', '#a1a1a6', Y(0.95), 'start', 10);
+      s.mEntrega = marca(13, 'Lo dicta', '#a1a1a6', Y(0.95), 'start', -16);
       s.segmentos = [];
       for (let i = 0; i < PUNTOS.length - 1; i++) {
         const [n1, v1] = PUNTOS[i];
@@ -681,7 +681,6 @@ ESCENAS.curva = (() => {
         nuevo('circle', { cx: X(n), cy: Y(v), r: 7, fill: colorRiesgo(v) }, g);
         const t = nuevo('text', { x: X(n) - (n === 2 ? 19 : 0), y: Y(v) - 26, 'text-anchor': 'middle' }, g);
         t.style.fill = '#f5f5f7';
-        t.style.fontSize = '24px';
         t.textContent = v === 0.95 ? '0,95' : coma(v);
         return { g, anillo };
       });
