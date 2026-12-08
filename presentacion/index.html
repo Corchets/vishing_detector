@@ -102,15 +102,31 @@
           </div>
           <div class="capa capa-placa">
             <div class="placa">
-              <svg viewBox="0 0 400 834" preserveAspectRatio="none">
-                <g stroke="rgba(214,170,90,.28)" stroke-width="1.5" fill="none">
-                  <path d="M60 60 H340 M60 90 H120 V200 M340 90 V300 H300 M80 300 H160 V250 M260 120 V180 H330 M100 330 H330 M70 120 V320"/>
-                  <path d="M120 40 V110 M220 40 V100 M300 40 V110 M140 320 V345 M240 320 V345"/>
+              <svg viewBox="0 0 400 834" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <pattern id="vias-placa" width="12" height="12" patternUnits="userSpaceOnUse">
+                    <circle cx="3" cy="3" r="1" fill="#75757a"/>
+                  </pattern>
+                  <linearGradient id="contactos-placa" x2=".8" y2="1">
+                    <stop stop-color="#77777d"/><stop offset=".46" stop-color="#29292c"/><stop offset="1" stop-color="#555559"/>
+                  </linearGradient>
+                </defs>
+                <rect x="16" y="16" width="368" height="802" rx="43" fill="none" stroke="#4c4c51" stroke-width="3"/>
+                <rect x="29" y="32" width="342" height="352" rx="25" fill="url(#vias-placa)" opacity=".45"/>
+                <g stroke="#85858a" stroke-width="1.2" fill="none" opacity=".7">
+                  <path d="M60 80H128L166 118V208 M60 88H124L160 124V208 M60 96H120L154 130V208
+                    M336 81H276L228 129V208 M336 89H280L235 134V208 M336 97H285L242 140V208
+                    M39 174H94L139 219 M39 182H91L132 223 M39 190H87L125 226
+                    M364 176H312L270 218 M364 184H317L274 226 M364 192H321L280 233
+                    M40 310H101L150 262 M40 318H105L156 269 M40 326H108L162 276
+                    M365 311H318L267 260 M365 319H314L261 266 M365 327H310L255 272
+                    M120 370H147L183 334V276 M130 378H151L191 338V276 M258 370H236L205 339V276"/>
                 </g>
-                <g fill="rgba(255,255,255,.12)">
-                  <rect x="40" y="140" width="40" height="26" rx="3"/><rect x="40" y="190" width="40" height="26" rx="3"/>
-                  <rect x="300" y="140" width="56" height="40" rx="4"/><rect x="300" y="200" width="56" height="60" rx="4"/>
-                  <rect x="110" y="70" width="70" height="24" rx="3"/><rect x="230" y="70" width="50" height="24" rx="3"/>
+                <g fill="url(#contactos-placa)" stroke="#8a8a8d" stroke-width="1">
+                  <rect x="43" y="51" width="92" height="54" rx="8"/><rect x="272" y="53" width="86" height="54" rx="8"/>
+                  <rect x="36" y="216" width="56" height="73" rx="6"/><rect x="308" y="210" width="58" height="72" rx="6"/>
+                  <rect x="38" y="333" width="72" height="34" rx="4"/><rect x="281" y="334" width="82" height="34" rx="4"/>
+                  <rect x="82" y="749" width="236" height="48" rx="6"/>
                 </g>
               </svg>
               <div class="chip">A17 Pro</div>
@@ -129,16 +145,10 @@
     </div>
 
     <div class="vista-chip">
-      <div class="etiqueta chip-rotulo" style="position:absolute;top:150px;left:0;right:0;text-align:center"></div>
+      <div class="chip-rotulo">A17 Pro</div>
       <div class="die"></div>
-      <div class="llamador ll-cpu" style="left:110px;top:300px">
-        <div class="titulo">Escucha</div>
-        <div class="detalle">El reconocedor de voz pasa la llamada a texto, en la CPU.</div>
-      </div>
-      <div class="llamador ll-gpu" style="left:1400px;top:560px">
-        <div class="titulo">Lee</div>
-        <div class="detalle">El modelo de lenguaje lee la conversación, en la GPU.</div>
-      </div>
+      <div class="llamador ll-cpu"></div>
+      <div class="llamador ll-gpu"></div>
     </div>
 
     <div class="vista-modelo">
@@ -147,13 +157,12 @@
         <div class="linea-tr l3"><div class="quien">Elena</div><div class="texto">Sí, ¿quién habla?</div></div>
         <div class="linea-tr l4"><div class="quien">Falso banco</div><div class="texto">La llamo del banco. Tenemos un problema con su cuenta y necesito confirmar unos datos con usted.</div></div>
       </div>
-      <div class="red"><svg></svg></div>
-      <div class="fichas"></div>
+      <div class="red" aria-hidden="true"><svg></svg></div>
       <div class="riesgo">
         <div class="etiqueta">Riesgo de estafa</div>
-        <div class="numero">0,0</div>
-        <div class="medidor"><div class="relleno"></div><div class="umbral"><span>umbral 0,3</span></div></div>
-        <div class="notas"><div class="nota n1">Saber su nombre todavía no dice nada.</div><div class="nota n2" style="color:#ff453a">Supera el umbral: avisa.</div></div>
+        <div class="numero"></div>
+        <div class="medidor"><div class="relleno"></div><div class="umbral"><span></span></div></div>
+        <div class="notas"><div class="nota n1">Saber su nombre todavía no dice nada.</div><div class="nota n2">Supera el umbral: avisa.</div></div>
       </div>
     </div>
 

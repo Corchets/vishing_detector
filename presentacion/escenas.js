@@ -213,6 +213,9 @@ ESCENAS.cierre = escenaLlamada({ conAviso: true });
 
 ESCENAS.inmersion = (() => {
   const s = {};
+  const riesgoAnterior = 0.1;
+  const riesgoNuevo = 0.6;
+  const umbral = 0.3;
   return {
     pasos: 9,
     preparar(el) {
@@ -220,6 +223,10 @@ ESCENAS.inmersion = (() => {
       s.progreso = [...el.querySelectorAll('.progreso span')];
       s.flechas = [...el.querySelectorAll('.progreso i')];
       s.camara = el.querySelector('.camara');
+      s.estudio = document.createElement('div');
+      s.estudio.className = 'luz-estudio';
+      s.estudio.setAttribute('aria-hidden', 'true');
+      el.prepend(s.estudio);
       s.ondas = el.querySelector('.ondas');
       s.esc3d = el.querySelector('.escena-3d');
       s.iphone3d = el.querySelector('.iphone3d');
@@ -233,6 +240,7 @@ ESCENAS.inmersion = (() => {
       s.die = el.querySelector('.die');
       s.vistaModelo = el.querySelector('.vista-modelo');
       s.avisoGrande = el.querySelector('.aviso-grande');
+      s.movimientoReducido = matchMedia('(prefers-reduced-motion: reduce)').matches;
       s.pies = {
         asr: el.querySelector('.p-asr'), dentro: el.querySelector('.p-dentro'),
         chip: el.querySelector('.p-chip'), slm: el.querySelector('.p-slm'),
@@ -255,11 +263,11 @@ ESCENAS.inmersion = (() => {
 
       // El procesador, esquemático: A17 Pro, CPU de 6 núcleos, GPU de 6 y Neural Engine de 16.
       const O = 26;
-      const bloque = (x, y, w, h, rotulo, clase) => {
+      const bloque = (x, y, w, h, rotulo, cuenta = '') => {
         const d = document.createElement('div');
-        d.className = `bloque ${clase || ''}`;
+        d.className = 'bloque';
         Object.assign(d.style, { left: `${O + x}px`, top: `${O + y}px`, width: `${w}px`, height: `${h}px` });
-        d.innerHTML = `<span>${rotulo}</span>`;
+        d.innerHTML = `<span>${rotulo}<small>${cuenta}</small></span>`;
         s.die.appendChild(d);
         return d;
       };
@@ -270,12 +278,12 @@ ESCENAS.inmersion = (() => {
         padre.appendChild(n);
         return n;
       };
-      s.cpu = bloque(0, 0, 380, 250, 'CPU', 'b-cpu');
+      s.cpu = bloque(0, 0, 380, 250, 'CPU', '6 núcleos');
       [[16, 44, 110, 186], [136, 44, 110, 186]].forEach((r) => nucleo(s.cpu, ...r));
       [[262, 44], [318, 44], [262, 140], [318, 140]].forEach(([x, y]) => nucleo(s.cpu, x, y, 48, 90));
-      const ne = bloque(396, 0, 272, 250, 'Neural Engine');
+      const ne = bloque(396, 0, 272, 250, 'Neural Engine', '16 núcleos');
       for (let f = 0; f < 4; f++) for (let c = 0; c < 4; c++) nucleo(ne, 14 + c * 62, 44 + f * 50, 52, 42);
-      s.gpu = bloque(0, 266, 450, 270, 'GPU', 'b-gpu');
+      s.gpu = bloque(0, 266, 450, 270, 'GPU', '6 núcleos');
       for (let f = 0; f < 2; f++) for (let c = 0; c < 3; c++) nucleo(s.gpu, 16 + c * 142, 46 + f * 112, 130, 100);
       bloque(466, 266, 202, 270, 'Imagen');
       const cache = bloque(0, 552, 668, 116, 'Caché del sistema');
@@ -285,47 +293,71 @@ ESCENAS.inmersion = (() => {
       s.llCpu = el.querySelector('.ll-cpu');
       s.llGpu = el.querySelector('.ll-gpu');
 
-      // La red: 6 capas de 7 nodos.
+      // La alternativa con scroll también arma esta escena con el mismo código.
+      [s.chipRotulo, s.llCpu, s.llGpu].forEach((nodo) => nodo.removeAttribute('style'));
+      s.llCpu.innerHTML = '<div class="titulo">CPU</div><div class="detalle">Parakeet, de NVIDIA, convierte la llamada en texto.</div><div class="especificacion">2 núcleos de rendimiento · 4 de eficiencia</div>';
+      s.llGpu.innerHTML = '<div class="titulo">GPU</div><div class="detalle">Gemma 4 E4B, de Google, lee la conversación con Metal.</div><div class="especificacion">6 núcleos</div>';
+
+      // Las láminas representan el procesamiento de forma esquemática.
       const red = el.querySelector('.red svg');
-      const ns = 'http://www.w3.org/2000/svg';
-      const X = (i) => 20 + i * 80;
-      const Y = (j) => 30 + j * 70;
-      s.capasLineas = [];
-      s.capasNodos = [];
-      for (let i = 0; i < 5; i++) {
-        const g = document.createElementNS(ns, 'g');
-        g.setAttribute('stroke', 'rgba(255,255,255,.08)');
-        g.setAttribute('stroke-width', '1.2');
-        for (let a = 0; a < 7; a++) for (let b = 0; b < 7; b++) {
-          const l = document.createElementNS(ns, 'line');
-          l.setAttribute('x1', X(i)); l.setAttribute('y1', Y(a));
-          l.setAttribute('x2', X(i + 1)); l.setAttribute('y2', Y(b));
-          g.appendChild(l);
-        }
-        red.appendChild(g);
-        s.capasLineas.push(g);
-      }
-      for (let i = 0; i < 6; i++) {
-        const capa = [];
-        for (let j = 0; j < 7; j++) {
-          const c = document.createElementNS(ns, 'circle');
-          c.setAttribute('cx', X(i)); c.setAttribute('cy', Y(j)); c.setAttribute('r', 9);
-          c.setAttribute('fill', 'rgba(255,255,255,.28)');
-          red.appendChild(c);
-          capa.push(c);
-        }
-        s.capasNodos.push(capa);
-      }
-      s.l2 = el.querySelector('.modelo-conversacion .l2');
-      s.l3 = el.querySelector('.modelo-conversacion .l3');
-      s.l4 = el.querySelector('.modelo-conversacion .l4');
-      s.fichas = el.querySelector('.fichas');
-      s.numero = el.querySelector('.riesgo .numero');
+      red.setAttribute('viewBox', '0 0 560 610');
+      red.innerHTML = `
+        <defs>
+          <linearGradient id="silicio-modelo" x2="100%" y2="100%">
+            <stop stop-color="#535359"/><stop offset=".38" stop-color="#252528"/>
+            <stop offset=".73" stop-color="#151517"/><stop offset="1" stop-color="#39393c"/>
+          </linearGradient>
+          <linearGradient id="canto-modelo" x2="100%" y2="100%">
+            <stop stop-color="#d3d3d8"/><stop offset=".43" stop-color="#77777d"/><stop offset="1" stop-color="#515156"/>
+          </linearGradient>
+          <pattern id="malla-modelo" width="12" height="12" patternUnits="userSpaceOnUse">
+            <path d="M0 3H5V8H12" fill="none" stroke="#bcbcc0" stroke-opacity=".23"/>
+            <circle cx="5" cy="8" r="1" fill="#ceced3" fill-opacity=".36"/>
+          </pattern>
+          <path id="perfil-modelo" d="M16 0H195L212 17V306L197 322H16L0 306V16Z"/>
+          <g id="plano-modelo">
+            <use href="#perfil-modelo" x="5" y="5" fill="#111113" stroke="#525256" stroke-width="2"/>
+            <use href="#perfil-modelo" fill="url(#silicio-modelo)" stroke="url(#canto-modelo)" stroke-width="2"/>
+            <path d="M14 34V19L22 11H187L201 25V299L191 311H22L11 301V79" fill="none" stroke="#a4a4a8" stroke-opacity=".42"/>
+            <rect x="27" y="39" width="158" height="230" rx="3" fill="url(#malla-modelo)" stroke="#bcbcc1" stroke-opacity=".19"/>
+            <path d="M13 91H40L59 110H94L126 142H177L199 120
+              M13 116H40L56 132H89L118 161H176L199 138
+              M13 209H40L68 181H127L151 205H199
+              M13 229H44L71 202H121L151 232H199
+              M22 288H69L83 274H136L152 290H193" fill="none" stroke="#c9c9cc" stroke-opacity=".45"/>
+          </g>
+        </defs>
+        <path class="senal-modelo entrada" d="M0 272H37L76 304"/>
+        <path class="senal-modelo salida" d="M495 339H514L540 314H560"/>
+        ${Array.from({ length: 5 }, (_, capa) => {
+          const i = 4 - capa;
+          return `<g transform="translate(${76 + i * 52} ${168 + i * 20}) matrix(1 -.25 0 1 0 0)">
+            <use href="#plano-modelo"/>
+            <use class="pulso-silicio" href="#perfil-modelo" fill="#b2b2b9" stroke="#fff" stroke-width="2" opacity="0"/>
+          </g>`;
+        }).join('')}
+      `;
+      s.senalEntrada = red.querySelector('.entrada');
+      s.senalSalida = red.querySelector('.salida');
+      s.laminas = [...red.querySelectorAll('.pulso-silicio')].reverse();
+      const conversacion = el.querySelector('.modelo-conversacion');
+      conversacion.insertAdjacentHTML('afterbegin', `
+        <div class="etiqueta contexto">Conversación hasta el momento</div>
+        <div class="linea-tr"><div class="quien">${LINEAS[0].quien}</div><div class="texto">${LINEAS[0].texto}</div></div>
+      `);
+      s.lineasModelo = [...conversacion.querySelectorAll('.linea-tr')];
+      s.conversacion = conversacion;
+      s.salida = el.querySelector('.riesgo');
+      const numero = el.querySelector('.riesgo .numero');
+      numero.innerHTML = `<span>${coma(riesgoAnterior)}</span><span>${coma(riesgoNuevo)}</span>`;
+      [s.bajo, s.alto] = numero.children;
       s.relleno = el.querySelector('.medidor .relleno');
       s.umbral = el.querySelector('.medidor .umbral');
+      s.umbral.style.left = `${umbral * 100}%`;
+      s.umbral.firstElementChild.textContent = `umbral ${coma(umbral)}`;
+      s.ambar = getComputedStyle(el).getPropertyValue('--ambar').trim();
       s.nota1 = el.querySelector('.riesgo .n1');
       s.nota2 = el.querySelector('.riesgo .n2');
-      s.riesgo = { v: 0 };
 
       // Aviso grande.
       s.avisoGrande.querySelector('.titulo-aviso').innerHTML = `${htmlAlerta()}POSIBLE ESTAFA`;
@@ -337,72 +369,51 @@ ESCENAS.inmersion = (() => {
       gsap.set(el.querySelector('.progreso'), { opacity: 0 });
       gsap.set([s.ondas, ...s.lineasTr, s.avisoGrande, ...Object.values(s.pies)], { opacity: 0 });
       gsap.set([s.vistaChip, s.vistaModelo], { autoAlpha: 0 });
-      gsap.set([s.llCpu, s.llGpu, s.l2, s.l3, s.l4], { opacity: 0 });
-      gsap.set(s.avisoTel, { autoAlpha: 0 });
+      gsap.set([s.llCpu, s.llGpu, s.chipRotulo, s.conversacion, s.salida, ...s.lineasModelo, s.alto], { autoAlpha: 0 });
+      gsap.set([s.avisoTel, s.placa, s.trasera], { autoAlpha: 0 });
       gsap.set([s.nota1, s.nota2], { opacity: 0 });
 
-      // Dónde queda el chip con el teléfono abierto, para hacer zoom ahí.
-      const abierto = { rotationX: 58, scale: 0.74, y: 40 };
-      const giro = { rotationZ: -38 };
-      gsap.set(s.iphone3d, abierto);
-      gsap.set(s.giro, giro);
-      gsap.set(s.frente, { z: 330 });
-      gsap.set(s.trasera, { z: -300 });
+      // Los centros se miden con el mismo encuadre que tendrá cada punto de partida.
+      s.plegado = { rotationX: 0, scale: 1, x: 0, y: 0 };
+      s.abierto = { rotationX: 57, scale: 0.94, x: 316, y: 17 };
+      s.giroAbierto = { rotationZ: -40 };
+      s.frenteAbierto = { z: 308, x: -80, y: -15 };
+      s.traseraAbierta = { z: -253, x: 72, y: 31 };
+      gsap.set(s.iphone3d, s.abierto);
+      gsap.set(s.giro, s.giroAbierto);
+      gsap.set(s.frente, s.frenteAbierto);
+      gsap.set(s.trasera, s.traseraAbierta);
       const c = enEscenario(s.chip);
       s.origenChip = `${c.cx}px ${c.cy}px`;
-      s.abierto = abierto;
-      s.giroAbierto = giro;
-      gsap.set(s.iphone3d, { rotationX: 0, scale: 1, y: 0 });
+      gsap.set(s.iphone3d, s.plegado);
       gsap.set(s.giro, { rotationZ: 0 });
-      gsap.set([s.frente, s.trasera], { z: 0 });
+      gsap.set([s.frente, s.trasera], { z: 0, x: 0, y: 0 });
+
+      const die = enEscenario(s.die);
+      s.hastaDie = { x: die.cx - c.cx, y: die.cy - c.cy };
+      s.planoCpu = { rotationX: 15, rotationZ: -11, x: 0, y: 0, scale: 1 };
+      s.planoGpu = { rotationX: 9, rotationZ: -5, x: -26, y: 8, scale: 1.04 };
+      gsap.set(s.die, s.planoGpu);
       const g = enEscenario(s.gpu);
       s.origenGpu = `${g.cx}px ${g.cy}px`;
+      s.hastaModelo = { x: 960 - g.cx, y: 540 - g.cy };
+      gsap.set(s.die, s.planoCpu);
     },
 
     paso(tl, p, inicio) {
       const luz = (i, color = '#f5f5f7') => {
         s.progreso.forEach((sp, k) => tl.to(sp, { color: k === i ? color : '#424245', duration: 0.6 }, inicio));
       };
-      const fichas = (lineas, en) => {
-        // Las palabras viajan de la conversación a la red.
-        const destinoX = 800 + 20;
-        lineas.forEach((linea, li) => {
-          const caja = enEscenario(linea.querySelector('.texto'));
-          linea.querySelector('.texto').textContent.split(/\s+/).slice(0, 14).forEach((w, k) => {
-            const f = document.createElement('div');
-            f.className = 'ficha';
-            f.textContent = w;
-            s.fichas.appendChild(f);
-            const x0 = caja.x + Math.random() * Math.max(caja.w - 120, 40);
-            const y0 = caja.y + Math.random() * Math.max(caja.h - 30, 10);
-            const y1 = 300 + 20 + Math.random() * 440;
-            tl.fromTo(f,
-              { x: x0, y: y0, opacity: 0, scale: 1 },
-              { keyframes: [
-                { opacity: 1, duration: 0.15 },
-                { x: destinoX - 30, y: y1, scale: 0.6, duration: 0.9, ease: 'power2.in' },
-                { opacity: 0, duration: 0.15 },
-              ] }, `${en}+=${li * 0.25 + k * 0.05}`);
-          });
-        });
-      };
-      const pulso = (en) => {
-        s.capasNodos.forEach((capa, i) => {
-          tl.to(capa, { attr: { r: 12 }, fill: '#ffffff', duration: 0.25, ease: 'power2.out' }, `${en}+=${i * 0.14}`);
-          tl.to(capa, { attr: { r: 9 }, fill: 'rgba(255,255,255,.28)', duration: 0.5 }, `${en}+=${i * 0.14 + 0.3}`);
-          if (s.capasLineas[i]) {
-            tl.to(s.capasLineas[i], { attr: { stroke: 'rgba(255,255,255,.35)' }, duration: 0.25 }, `${en}+=${i * 0.14 + 0.1}`);
-            tl.to(s.capasLineas[i], { attr: { stroke: 'rgba(255,255,255,.08)' }, duration: 0.5 }, `${en}+=${i * 0.14 + 0.4}`);
-          }
-        });
-      };
-      const riesgo = (v, en) => {
-        tl.to(s.riesgo, {
-          v, duration: 1.2, ease: 'power2.out',
-          onUpdate: () => { s.numero.textContent = coma(s.riesgo.v); },
-        }, en);
-        tl.to(s.numero, { color: colorRiesgo(v), duration: 1.2 }, en);
-        tl.to(s.relleno, { width: `${v * 100}%`, backgroundColor: colorRiesgo(v), duration: 1.2, ease: 'power2.out' }, en);
+      const movimiento = !s.movimientoReducido;
+      const pulso = (en, desde) => {
+        tl.to(s.conversacion, { '--lectura': 1, duration: 0.2 }, `${en}+=${desde}`);
+        tl.to(s.senalEntrada, { opacity: 1, duration: 0.18 }, `${en}+=${desde + 0.1}`);
+        tl.to(s.senalEntrada, { opacity: 0.25, duration: 0.32 }, `${en}+=${desde + 0.28}`);
+        tl.to(s.laminas, { opacity: 0.72, duration: 0.18, stagger: 0.13 }, `${en}+=${desde + 0.2}`);
+        tl.to(s.laminas, { opacity: 0, duration: 0.42, stagger: 0.13 }, `${en}+=${desde + 0.38}`);
+        tl.to(s.senalSalida, { opacity: 1, duration: 0.16 }, `${en}+=${desde + 0.88}`);
+        tl.to(s.senalSalida, { opacity: 0.25, duration: 0.4 }, `${en}+=${desde + 1.04}`);
+        tl.to(s.conversacion, { '--lectura': 0, duration: 0.45 }, `${en}+=${desde + 0.74}`);
       };
 
       if (p === 0) {
@@ -418,62 +429,95 @@ ESCENAS.inmersion = (() => {
           { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.9, ease: 'expo.out', stagger: 0.45 }, inicio);
       }
       if (p === 2) {
-        tl.to([s.ondas, ...s.lineasTr, s.pies.asr], { opacity: 0, duration: 0.5 }, inicio);
-        tl.to(s.iphone3d, { ...s.abierto, duration: 1.8, ease: 'expo.inOut' }, `${inicio}+=0.2`);
-        tl.to(s.giro, { ...s.giroAbierto, duration: 1.8, ease: 'expo.inOut' }, `${inicio}+=0.2`);
-        tl.to(s.frente, { z: 330, duration: 1.8, ease: 'expo.inOut' }, `${inicio}+=0.2`);
-        tl.to(s.trasera, { z: -300, duration: 1.8, ease: 'expo.inOut' }, `${inicio}+=0.2`);
-        tl.to(s.chip, { boxShadow: '0 0 0 0.25em #1d2120, 0 0 3em rgba(255,159,10,.85)', duration: 0.8 }, `${inicio}+=1.6`);
-        tl.to(s.pies.dentro, { opacity: 1, duration: 0.8 }, `${inicio}+=1.2`);
+        tl.to([s.ondas, ...s.lineasTr, s.pies.asr], { opacity: 0, duration: 0.4 }, inicio);
+        const pose = { duration: movimiento ? 1.45 : 0.01, ease: 'power3.inOut' };
+        const abrir = `${inicio}+=0.25`;
+        tl.to([s.placa, s.trasera], { autoAlpha: 1, duration: 0.52 }, abrir);
+        tl.to(s.iphone3d, { ...s.abierto, ...pose }, abrir);
+        tl.to(s.giro, { ...s.giroAbierto, ...pose }, abrir);
+        tl.to(s.frente, { ...s.frenteAbierto, '--canto': 1, ...pose }, abrir);
+        tl.to(s.trasera, { ...s.traseraAbierta, ...pose }, abrir);
+        tl.to(s.estudio, { opacity: 1, duration: 1.1 }, abrir);
+        tl.to(s.chip, { '--reflejo-chip': 1, duration: 0.7 }, `${inicio}+=0.95`);
+        tl.to(s.pies.dentro, { opacity: 1, duration: 0.65 }, `${inicio}+=0.65`);
       }
       if (p === 3) {
-        tl.to(s.pies.dentro, { opacity: 0, duration: 0.4 }, inicio);
+        tl.to(s.pies.dentro, { opacity: 0, duration: 0.34 }, inicio);
+
+        // El zoom toma como eje el A17 Pro del despiece y lleva ese punto al encapsulado.
         tl.set(s.camara, { transformOrigin: s.origenChip }, inicio);
-        tl.to(s.camara, { scale: 9, opacity: 0, duration: 1.3, ease: 'expo.in' }, inicio);
-        tl.fromTo(s.vistaChip, { autoAlpha: 0, scale: 0.3, transformOrigin: '960px 550px' },
-          { autoAlpha: 1, scale: 1, duration: 1.3, ease: 'expo.out' }, `${inicio}+=1.0`);
-        tl.to(s.pies.chip, { opacity: 1, duration: 0.6 }, `${inicio}+=1.8`);
-        tl.to(s.cpu, { borderColor: 'rgba(255,255,255,.9)', backgroundColor: 'rgba(255,255,255,.08)', boxShadow: '0 0 60px rgba(255,255,255,.18)', duration: 0.6 }, `${inicio}+=2.1`);
-        tl.fromTo(s.llCpu, { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.8, ease: 'expo.out' }, `${inicio}+=2.2`);
+        if (movimiento) {
+          tl.to(s.camara, { ...s.hastaDie, scale: 6.4, duration: 1.18, ease: 'power2.inOut' }, inicio);
+          tl.fromTo(s.die, { rotationX: 44, rotationZ: -39, scale: 0.42 },
+            { ...s.planoCpu, duration: 1.3, ease: 'power3.out', immediateRender: false }, `${inicio}+=0.62`);
+        }
+        tl.to(s.camara, { opacity: 0, duration: 0.58 }, `${inicio}+=0.62`);
+        tl.to(s.vistaChip, { autoAlpha: 1, duration: 0.55 }, `${inicio}+=0.63`);
+        tl.to(s.chipRotulo, { autoAlpha: 1, duration: 0.58 }, `${inicio}+=1.04`);
+        tl.to(s.pies.chip, { opacity: 1, duration: 0.55 }, `${inicio}+=1.15`);
+        tl.to(s.cpu, { '--luz': 1, duration: 0.6 }, `${inicio}+=1.26`);
+        tl.to(s.llCpu, { autoAlpha: 1, duration: 0.55 }, `${inicio}+=1.35`);
       }
       if (p === 4) {
         luz(1);
-        tl.to(s.cpu, { borderColor: 'rgba(255,255,255,.16)', backgroundColor: 'rgba(255,255,255,.025)', boxShadow: '0 0 0 rgba(255,255,255,0)', duration: 0.5 }, inicio);
-        tl.to(s.llCpu, { opacity: 0.35, duration: 0.5 }, inicio);
-        tl.to(s.gpu, { borderColor: 'rgba(255,255,255,.9)', backgroundColor: 'rgba(255,255,255,.08)', boxShadow: '0 0 60px rgba(255,255,255,.18)', duration: 0.6 }, `${inicio}+=0.2`);
-        tl.fromTo(s.llGpu, { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.8, ease: 'expo.out' }, `${inicio}+=0.3`);
+        tl.to(s.die, { ...s.planoGpu, duration: movimiento ? 1.05 : 0.01, ease: 'power2.inOut' }, inicio);
+        tl.to(s.cpu, { '--luz': 0, duration: 0.46 }, inicio);
+        tl.to(s.llCpu, { autoAlpha: 0, duration: 0.3 }, inicio);
+        tl.to(s.gpu, { '--luz': 1, duration: 0.72 }, `${inicio}+=0.2`);
+        tl.to(s.llGpu, { autoAlpha: 1, duration: 0.5 }, `${inicio}+=0.32`);
       }
       if (p === 5) {
-        tl.to(s.pies.chip, { opacity: 0, duration: 0.4 }, inicio);
+        tl.to([s.pies.chip, s.chipRotulo, s.llGpu], { opacity: 0, duration: 0.35 }, inicio);
+
+        // El segundo acercamiento parte del grupo de seis núcleos iluminado.
         tl.set(s.vistaChip, { transformOrigin: s.origenGpu }, inicio);
-        tl.to(s.vistaChip, { scale: 7, autoAlpha: 0, duration: 1.2, ease: 'expo.in' }, inicio);
-        tl.fromTo(s.vistaModelo, { autoAlpha: 0, scale: 0.4, transformOrigin: '960px 540px' },
-          { autoAlpha: 1, scale: 1, duration: 1.2, ease: 'expo.out' }, `${inicio}+=0.9`);
-        tl.to(s.pies.slm, { opacity: 1, duration: 0.6 }, `${inicio}+=1.5`);
-        tl.fromTo(s.l2, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.8, ease: 'expo.out' }, `${inicio}+=1.6`);
-        fichas([s.l2], `${inicio}+=2.3`);
-        pulso(`${inicio}+=3.3`);
-        riesgo(0.1, `${inicio}+=4.1`);
-        tl.to(s.nota1, { opacity: 1, duration: 0.6 }, `${inicio}+=4.2`);
+        if (movimiento) {
+          tl.to(s.vistaChip, { ...s.hastaModelo, scale: 5, duration: 1.15, ease: 'power2.inOut' }, inicio);
+          tl.fromTo(s.vistaModelo, { scale: 0.62, transformOrigin: '960px 540px' },
+            { scale: 1, duration: 1.16, ease: 'power3.out', immediateRender: false }, `${inicio}+=0.6`);
+        }
+        tl.to(s.vistaChip, { autoAlpha: 0, duration: 0.48 }, `${inicio}+=0.62`);
+        tl.to(s.vistaModelo, { autoAlpha: 1, duration: 0.54 }, `${inicio}+=0.62`);
+        tl.to(s.pies.slm, { opacity: 1, duration: 0.55 }, `${inicio}+=1`);
+        tl.to(s.conversacion, { autoAlpha: 1, duration: 0.5 }, `${inicio}+=1.08`);
+        tl.to(s.lineasModelo.slice(0, 2), { autoAlpha: 1, duration: 0.42, stagger: 0.14 }, `${inicio}+=1.22`);
+        pulso(inicio, 1.8);
+        tl.to(s.salida, { autoAlpha: 1, duration: 0.42 }, `${inicio}+=2.88`);
+        tl.to(s.relleno, { scaleX: riesgoAnterior, duration: 0.44, ease: 'power2.out' }, `${inicio}+=2.88`);
+        tl.to(s.nota1, { opacity: 1, duration: 0.42 }, `${inicio}+=3.18`);
       }
       if (p === 6) {
-        tl.to(s.nota1, { opacity: 0, duration: 0.3 }, inicio);
-        tl.fromTo(s.l3, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.8, ease: 'expo.out' }, inicio);
-        tl.fromTo(s.l4, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.8, ease: 'expo.out' }, `${inicio}+=0.5`);
-        fichas([s.l2, s.l3, s.l4], `${inicio}+=1.2`);
-        pulso(`${inicio}+=2.6`);
-        riesgo(0.6, `${inicio}+=3.4`);
-        tl.to(s.umbral, { backgroundColor: '#ff453a', duration: 0.3 }, `${inicio}+=3.7`);
-        tl.to(s.nota2, { opacity: 1, duration: 0.6 }, `${inicio}+=4.3`);
+        tl.to(s.nota1, { opacity: 0, duration: 0.32 }, inicio);
+        tl.to(s.lineasModelo.slice(2), { autoAlpha: 1, duration: 0.5, stagger: 0.32 }, inicio);
+        pulso(inicio, 0.94);
+
+        const salida = 2.05;
+        const duracion = 0.95;
+        const cruce = salida + duracion * (umbral - riesgoAnterior) / (riesgoNuevo - riesgoAnterior);
+        const color = colorRiesgo(riesgoNuevo);
+        tl.to(s.relleno, { scaleX: riesgoNuevo, duration: duracion, ease: 'none' }, `${inicio}+=${salida}`);
+        tl.set(s.relleno, { backgroundColor: s.ambar }, `${inicio}+=${cruce}`);
+        tl.to(s.relleno, { backgroundColor: color, duration: 0.52 }, `${inicio}+=${cruce}`);
+        tl.to(s.umbral, { '--cruce': 1, duration: 0.16 }, `${inicio}+=${cruce}`);
+        tl.to(s.umbral, { '--cruce': 0.22, duration: 0.7 }, `${inicio}+=${cruce + 0.18}`);
+        tl.set(s.umbral, { '--marca': 'var(--rojo)' }, `${inicio}+=${cruce}`);
+        tl.set(s.bajo, { autoAlpha: 0 }, `${inicio}+=${cruce}`);
+        tl.set(s.alto, { autoAlpha: 1, color }, `${inicio}+=${cruce}`);
+        tl.to(s.nota2, { opacity: 1, duration: 0.5 }, `${inicio}+=${cruce + 0.14}`);
       }
       if (p === 7) {
         luz(2, '#ff453a');
-        tl.to([s.vistaModelo, s.pies.slm], { autoAlpha: 0, scale: 0.7, duration: 0.8, ease: 'expo.in', transformOrigin: '960px 540px' }, inicio);
-        tl.set(s.iphone3d, { rotationX: 0, scale: 1, y: 0 }, inicio);
-        tl.set(s.giro, { rotationZ: 0 }, inicio);
-        tl.set([s.frente, s.trasera], { z: 0 }, inicio);
-        tl.set(s.camara, { transformOrigin: '960px 540px' }, inicio);
-        tl.fromTo(s.camara, { scale: 1.8, opacity: 0 }, { scale: 1, opacity: 1, duration: 1.2, ease: 'expo.out', immediateRender: false }, `${inicio}+=0.7`);
+        tl.to(s.estudio, { opacity: 0, duration: 0.8 }, inicio);
+        tl.to(s.pies.slm, { opacity: 0, duration: 0.4 }, inicio);
+        tl.to(s.vistaModelo, { autoAlpha: 0, scale: movimiento ? 0.7 : 1, duration: 0.82, ease: 'power2.in' }, inicio);
+        tl.set(s.iphone3d, s.plegado, `${inicio}+=0.56`);
+        tl.set(s.giro, { rotationZ: 0 }, `${inicio}+=0.56`);
+        tl.set([s.placa, s.trasera], { autoAlpha: 0 }, `${inicio}+=0.56`);
+        tl.set([s.frente, s.trasera], { z: 0, x: 0, y: 0 }, `${inicio}+=0.56`);
+        tl.set(s.frente, { '--canto': 0 }, `${inicio}+=0.56`);
+        tl.set(s.camara, { x: 0, y: 0, transformOrigin: '960px 540px' }, `${inicio}+=0.56`);
+        tl.fromTo(s.camara, { scale: movimiento ? 1.48 : 1, opacity: 0 },
+          { scale: 1, opacity: 1, duration: 1.2, ease: 'expo.out', immediateRender: false }, `${inicio}+=0.7`);
         tl.fromTo(s.avisoTel, { autoAlpha: 0, y: -40 }, { autoAlpha: 1, y: 0, duration: 0.8, ease: 'back.out(1.5)', immediateRender: false }, `${inicio}+=1.6`);
       }
       if (p === 8) {
