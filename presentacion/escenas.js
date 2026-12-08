@@ -55,6 +55,7 @@ function escenaLlamada({ conAviso }) {
   let corrida = null;
   let ocupada = false;
   let banco, elena, cajaBanco, cajaElena, subtitulo, reloj;
+  let uno = false; // variante con un solo teléfono: la conversación se acumula al costado
 
   function reiniciar() {
     clearInterval(reloj);
@@ -71,6 +72,11 @@ function escenaLlamada({ conAviso }) {
   }
 
   function hablar(quien) {
+    if (uno) {
+      gsap.to(cajaElena, { opacity: 1, duration: 0.4 });
+      gsap.to(elena.querySelector('.halo'), { opacity: quien === 'Elena' ? 1 : 0, duration: 0.4 });
+      return;
+    }
     const [habla, escucha] = quien === 'Elena' ? [cajaElena, cajaBanco] : [cajaBanco, cajaElena];
     gsap.to(habla, { opacity: 1, scale: 1, duration: 0.4, ease: 'power2.out' });
     gsap.to(escucha, { opacity: 0.32, scale: 0.97, duration: 0.4, ease: 'power2.out' });
@@ -79,10 +85,19 @@ function escenaLlamada({ conAviso }) {
   }
 
   function mostrarSubtitulo(linea) {
-    subtitulo.innerHTML = `<div class="quien">${linea.quien}</div><div class="texto">${linea.texto}</div>`;
-    const partes = new SplitText(subtitulo.querySelector('.texto'), { type: 'words', wordsClass: 'palabra' });
+    let caja = subtitulo;
+    if (uno) {
+      [...subtitulo.children].forEach((h) => gsap.to(h, { opacity: 0.28, duration: 0.4 }));
+      while (subtitulo.children.length >= 4) subtitulo.firstElementChild.remove();
+      caja = document.createElement('div');
+      caja.className = `linea-chat ${linea.quien === 'Elena' ? 'de-elena' : ''}`;
+      subtitulo.appendChild(caja);
+      gsap.fromTo(caja, { y: 30 }, { y: 0, duration: 0.5, ease: 'expo.out' });
+    }
+    caja.innerHTML = `<div class="quien">${linea.quien}</div><div class="texto">${linea.texto}</div>`;
+    const partes = new SplitText(caja.querySelector('.texto'), { type: 'words', wordsClass: 'palabra' });
     const dur = Sonido.duracion(linea.n);
-    gsap.fromTo(subtitulo.querySelector('.quien'), { opacity: 0 }, { opacity: 1, duration: 0.25 });
+    gsap.fromTo(caja.querySelector('.quien'), { opacity: 0 }, { opacity: 1, duration: 0.25 });
     gsap.fromTo(partes.words, { opacity: 0.16 }, {
       opacity: 1, duration: 0.18, ease: 'none',
       stagger: (dur * 0.88) / Math.max(partes.words.length, 1),
@@ -136,6 +151,7 @@ function escenaLlamada({ conAviso }) {
       gsap.to(subtitulo, { opacity: 0, duration: 0.4 });
       await c.esperar(0.5);
       gsap.set(subtitulo, { opacity: 1, y: 0 });
+      subtitulo.innerHTML = '';
       hablar('Elena');
       mostrarSubtitulo(LINEA_CIERRE);
       await Sonido.voz(LINEA_CIERRE.n, c);
@@ -166,6 +182,7 @@ function escenaLlamada({ conAviso }) {
   return {
     pasos: 2,
     preparar(el) {
+      uno = el.classList.contains('uno');
       cajaBanco = el.querySelector('.tel-izq');
       cajaElena = el.querySelector('.tel-der');
       subtitulo = el.querySelector('.subtitulo');

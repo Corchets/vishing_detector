@@ -1215,3 +1215,21 @@ body.sin-cursor { cursor: none; }
   background-position: 0 90%;
   background-size: 0% 0.32em;
 }
+
+/* ---------- Variante: la llamada con un solo teléfono ---------- */
+
+.llamada.uno .tel-izq { display: none; }
+.llamada.uno .tel-der { right: auto; left: 300px; top: 96px; font-size: 17px; }
+
+.llamada.uno .subtitulo {
+  left: 920px;
+  right: 150px;
+  align-items: flex-start;
+  justify-content: center;
+  text-align: left;
+}
+
+.llamada.uno .linea-chat { margin-bottom: 40px; }
+.llamada.uno .linea-chat .quien { margin-bottom: 12px; font-size: 22px; }
+.llamada.uno .linea-chat .texto { font-size: 46px; }
+.llamada.uno .linea-chat.de-elena .quien { color: #c7c7cc; }

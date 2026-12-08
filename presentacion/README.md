@@ -65,3 +65,13 @@ El texto de cada línea está en `escenas.js` (`LINEAS`): si el guion cambia una
   sección 9.5. El dibujo del A17 Pro es esquemático: CPU de 6 núcleos, GPU de 6 y Neural Engine de 16.
 - Los riesgos 0,1 y 0,6 y el motivo del aviso son los que dio el detector con el diálogo de la apertura (anexo B
   del guion).
+
+## Alternativas para comparar
+
+Cada una se abre sola en Chrome y reusa los mismos archivos.
+
+| Archivo | Qué cambia | Cómo se maneja |
+|---|---|---|
+| `alt-scroll.html` | La inmersión manejada por scroll, como las páginas de producto: se puede ir para adelante y para atrás a cualquier velocidad y frena en cada paso | Trackpad, ruedita o flechas |
+| `alt-curva.html` | Otra forma de mostrar el «Lee»: el riesgo que dio el detector en cada frase del falso banco, con el aviso, el pedido del código y cuándo lo dicta | Flechas |
+| `alt-un-telefono.html` | La llamada vista solo del lado de Elena: quien llama no se ve y la conversación se acumula al costado | Flechas; `1` apertura, `7` cierre |

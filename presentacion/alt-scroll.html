@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Alternativa: la inmersión con scroll</title>
+<link rel="stylesheet" href="estilo.css">
+<style>
+  html, body { overflow-y: auto; overflow-x: hidden; height: auto; }
+  body { height: 1400vh; }
+  #escenario { position: fixed; }
+  body::-webkit-scrollbar { display: none; }
+  #inmersion { visibility: visible; opacity: 1; }
+  .pista-scroll {
+    position: fixed; left: 0; right: 0; bottom: 40px; text-align: center; z-index: 50;
+    font: 600 20px/1.4 Inter, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #86868b;
+  }
+  .pista-scroll i { display: block; margin: 10px auto 0; width: 2px; height: 40px; background: linear-gradient(#86868b, transparent);
+    animation: bajar 1.6s ease-in-out infinite; }
+  @keyframes bajar { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; }
+    51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+  .barra-avance { position: fixed; left: 0; top: 0; height: 3px; width: 100%; transform-origin: 0 50%; transform: scaleX(0);
+    background: linear-gradient(90deg, #ff9f0a, #ff453a); z-index: 60; }
+</style>
+</head>
+<body>
+<!-- Alternativa a la inmersión: la misma animación, pero la maneja el scroll (trackpad, ruedita o flechas),
+     como las páginas de producto. Se puede ir para adelante y para atrás a cualquier velocidad. -->
+<div class="barra-avance"></div>
+<div id="escenario">
+  <section class="escena" id="inmersion">
+    <div class="progreso"><span>Escucha</span><i>→</i><span>Lee</span><i>→</i><span>Avisa</span></div>
+
+    <div class="camara">
+      <div class="ondas"></div>
+      <div class="escena-3d">
+        <div class="iphone3d">
+         <div class="giro">
+          <div class="capa capa-trasera">
+            <div class="tapa"></div>
+            <div class="camaras">
+              <div class="lente" style="left:1.2em;top:1.2em"></div>
+              <div class="lente" style="left:1.2em;top:6.2em"></div>
+              <div class="lente" style="left:6.2em;top:3.7em"></div>
+            </div>
+          </div>
+          <div class="capa capa-placa">
+            <div class="placa">
+              <svg viewBox="0 0 400 834" preserveAspectRatio="none">
+                <g stroke="rgba(214,170,90,.28)" stroke-width="1.5" fill="none">
+                  <path d="M60 60 H340 M60 90 H120 V200 M340 90 V300 H300 M80 300 H160 V250 M260 120 V180 H330 M100 330 H330 M70 120 V320"/>
+                  <path d="M120 40 V110 M220 40 V100 M300 40 V110 M140 320 V345 M240 320 V345"/>
+                </g>
+                <g fill="rgba(255,255,255,.12)">
+                  <rect x="40" y="140" width="40" height="26" rx="3"/><rect x="40" y="190" width="40" height="26" rx="3"/>
+                  <rect x="300" y="140" width="56" height="40" rx="4"/><rect x="300" y="200" width="56" height="60" rx="4"/>
+                  <rect x="110" y="70" width="70" height="24" rx="3"/><rect x="230" y="70" width="50" height="24" rx="3"/>
+                </g>
+              </svg>
+              <div class="chip">A17 Pro</div>
+              <div class="bateria">BATERÍA</div>
+            </div>
+          </div>
+          <div class="capa capa-frente"></div>
+         </div>
+        </div>
+      </div>
+      <div class="transcripcion">
+        <div class="linea-tr"><div class="quien">Falso banco</div><div class="texto">Buenas tardes, ¿hablo con la señora Elena Ruiz?</div></div>
+        <div class="linea-tr"><div class="quien">Elena</div><div class="texto">Sí, ¿quién habla?</div></div>
+        <div class="linea-tr"><div class="quien">Falso banco</div><div class="texto">La llamo del banco. Tenemos un problema con su cuenta y necesito confirmar unos datos con usted.</div></div>
+      </div>
+    </div>
+
+    <div class="vista-chip">
+      <div class="etiqueta chip-rotulo" style="position:absolute;top:150px;left:0;right:0;text-align:center"></div>
+      <div class="die"></div>
+      <div class="llamador ll-cpu" style="left:110px;top:300px">
+        <div class="titulo">Escucha</div>
+        <div class="detalle">El reconocedor de voz pasa la llamada a texto, en la CPU.</div>
+      </div>
+      <div class="llamador ll-gpu" style="left:1400px;top:560px">
+        <div class="titulo">Lee</div>
+        <div class="detalle">El modelo de lenguaje lee la conversación, en la GPU.</div>
+      </div>
+    </div>
+
+    <div class="vista-modelo">
+      <div class="modelo-conversacion">
+        <div class="linea-tr l2"><div class="quien">Falso banco</div><div class="texto">Buenas tardes, ¿hablo con la señora Elena Ruiz?</div></div>
+        <div class="linea-tr l3"><div class="quien">Elena</div><div class="texto">Sí, ¿quién habla?</div></div>
+        <div class="linea-tr l4"><div class="quien">Falso banco</div><div class="texto">La llamo del banco. Tenemos un problema con su cuenta y necesito confirmar unos datos con usted.</div></div>
+      </div>
+      <div class="red"><svg></svg></div>
+      <div class="fichas"></div>
+      <div class="riesgo">
+        <div class="etiqueta">Riesgo de estafa</div>
+        <div class="numero">0,0</div>
+        <div class="medidor"><div class="relleno"></div><div class="umbral"><span>umbral 0,3</span></div></div>
+        <div class="notas"><div class="nota n1">Saber su nombre todavía no dice nada.</div><div class="nota n2" style="color:#ff453a">Supera el umbral: avisa.</div></div>
+      </div>
+    </div>
+
+    <div class="aviso-grande">
+      <div class="titulo-aviso"></div>
+      <div class="motivo"></div>
+      <div class="accion"></div>
+      <div class="aclaracion">El aviso no corta la llamada ni decide por nadie. Sugiere verificar.</div>
+    </div>
+
+    <div class="pie p-asr">Reconocedor de voz: Parakeet, de NVIDIA</div>
+    <div class="pie p-dentro">Todo pasa dentro del teléfono</div>
+    <div class="pie p-chip">El procesador del iPhone 15 Pro Max</div>
+    <div class="pie p-slm">Modelo de lenguaje: Gemma 4 E4B, de Google</div>
+  </section>
+</div>
+<div class="pista-scroll">Deslizá<i></i></div>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/SplitText.min.js"></script>
+<script src="vendor/CustomEase.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="iphone.js"></script>
+<script src="sonido.js"></script>
+<script src="construir.js"></script>
+<script src="escenas.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger);
+const esc = construirEscena(document.getElementById('inmersion'));
+const etiquetas = Object.keys(esc.tl.labels).filter((k) => k.startsWith('p'))
+  .map((k) => esc.tl.labels[k]).sort((a, b) => a - b);
+const dur = esc.tl.duration();
+
+const st = ScrollTrigger.create({
+  trigger: document.body,
+  start: 'top top',
+  end: 'bottom bottom',
+  animation: esc.tl,
+  scrub: 0.9,
+  snap: { snapTo: etiquetas.map((t) => t / dur), duration: { min: 0.3, max: 1.4 }, delay: 0.12, ease: 'power2.inOut' },
+  onUpdate: (self) => {
+    gsap.set('.barra-avance', { scaleX: self.progress });
+    gsap.to('.pista-scroll', { opacity: self.progress > 0.02 ? 0 : 1, duration: 0.3 });
+  },
+});
+
+// Flechas y clicker: van a la etiqueta siguiente o anterior.
+function irA(tiempo) {
+  const y = st.start + (st.end - st.start) * (tiempo / dur);
+  window.scrollTo({ top: y, behavior: 'smooth' });
+}
+document.addEventListener('keydown', (e) => {
+  const actual = esc.tl.time();
+  if (['ArrowRight', 'ArrowDown', ' ', 'PageDown'].includes(e.key)) {
+    e.preventDefault();
+    const sig = etiquetas.find((t) => t > actual + 0.05);
+    if (sig !== undefined) irA(sig);
+  } else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) {
+    e.preventDefault();
+    const ant = [...etiquetas].reverse().find((t) => t < actual - 0.05);
+    irA(ant !== undefined ? ant : 0);
+  } else if (e.key === 'f' || e.key === 'F') {
+    if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen();
+  }
+});
+</script>
+</body>
+</html>
