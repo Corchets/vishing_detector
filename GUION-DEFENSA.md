@@ -145,24 +145,34 @@ Cuando pensamos en inteligencia artificial, casi todos pensamos en un chat: le p
 mismo tipo de modelo puede hacer algo mucho más útil acá: leer la conversación mientras ocurre, de forma atenta, y darse
 cuenta de hacia dónde va. Justo donde a nosotros, nerviosos y distraídos, se nos puede escapar.
 
-*[Pantalla: tres pasos, «Escucha → Lee → Avisa». Debajo, chico: «Parakeet, de NVIDIA» y «Gemma 4, de Google».]*
+*[Pantalla: inmersión en el teléfono, en nueve pasos. Pasos 1 y 2: la voz entra al teléfono y se vuelve texto.]*
 
-El sistema hace tres cosas.
+El sistema hace tres cosas. Primero, escucha: un reconocedor de voz pasa a texto lo que dice cada uno.
 
-Primero, escucha: un reconocedor de voz pasa a texto lo que dice cada uno.
+*[Paso 3: el teléfono se abre en capas.]*
+
+*(Opcional)* Y todo pasa acá adentro.
+
+*[Pasos 4 y 5: el procesador. La CPU corre el reconocedor y la GPU, el modelo.]*
 
 Luego, lee: cada vez que quien llama termina de hablar, el modelo lee toda la conversación hasta ese momento y responde
 con un solo número, entre cero y uno, que dice qué tan probable es que sea una estafa.
 
-Y por último, avisa: si ese número marca 0,3 o más, aparece el aviso en la pantalla.
-
-*[Pantalla: dos líneas de la llamada de la apertura, cada una con su número: 0,1 y 0,6.]*
+*[Paso 6: la frase 2 de la llamada, con riesgo 0,1.]*
 
 Con la llamada del principio pasa esto. «Buenas tardes, ¿hablo con la señora Elena Ruiz?»: 0,1. Que sepan su nombre
-todavía no dice nada. «La llamo del banco. Tenemos un problema con su cuenta y necesito confirmar unos datos»: 0,6. Ahí
-avisa. Antes de que ella diga una palabra más, y mucho antes del código.
+todavía no dice nada.
 
-*[Pantalla: el aviso, como se ve en el teléfono (ver anexo A).]*
+*[Paso 7: la frase 4, con riesgo 0,6, que pasa el umbral.]*
+
+«La llamo del banco. Tenemos un problema con su cuenta y necesito confirmar unos datos»: 0,6.
+
+*[Paso 8: vuelve al teléfono y salta el aviso.]*
+
+Y por último, avisa: si ese número marca 0,3 o más, aparece el aviso. Antes de que ella diga una palabra más, y mucho
+antes del código.
+
+*[Paso 9: el aviso, grande, como se ve en el teléfono (ver anexo A).]*
 
 Y lo que el usuario ve es esto: el motivo en una frase, y lo que conviene hacer, que es cortar y llamar uno mismo al
 número oficial. El aviso no corta la llamada ni decide por nadie. Solo sugiere verificar.
@@ -220,6 +230,17 @@ telecomunicaciones a sus clientes.
 
 Y no medimos solo si avisa: medimos también cuándo. Un aviso sirve si llega antes de que te pidan el código, o por lo
 menos antes de que lo dictes. Después, ya es tarde.
+
+*[Pantalla: la curva de riesgo de la llamada del principio, frase por frase: 0,1 · 0,6 · 0,7 · 0,8 · 0,8 · 0,95 ·
+0,95. Marca el aviso en la frase 4, el pedido del código en la 12 y el momento en que lo dicta en la 13. En chiquito:
+«Una sola conversación, no una medición».]*
+
+Con la llamada del principio se ve así: el riesgo pasa el umbral en la frase 4 y sigue subiendo. El aviso llegó antes
+de que le pidieran el código.
+
+> Los valores son los del anexo B. En el sistema, después del primer aviso no se vuelve a consultar al modelo: los
+> riesgos posteriores a la frase 4 salen de la corrida del anexo B, que consulta todas las frases para poder medir. Si
+> alguien del jurado lo pregunta, esa es la respuesta.
 
 *[Pantalla: el camino, con cuatro hitos que aparecen de a uno.]*
 
@@ -485,10 +506,16 @@ futuras del informe.
 
 ## Anexo E. Lo que falta producir
 
-- **Voces:** la abuela y el falso banco, en una sesión aparte con ElevenLabs. Filtro de teléfono para la voz del falso
-  banco, mezcla en mono y prueba en la sala.
+- **Voces:** la abuela y el falso banco, con ElevenLabs. La presentación ya reproduce la llamada con voces provisorias
+  de macOS: un archivo por línea, de `presentacion/audio/llamada/01.mp3` a `15.mp3` (el 15 es la respuesta de la
+  abuela en el cierre). Las de ElevenLabs se cambian reemplazando los archivos con el mismo nombre; los subtítulos se
+  sincronizan solos. Los `.mp3` quedan fuera de Git (`.gitignore`): hay que pasarlos por otro lado. Falta el filtro
+  de teléfono para la voz del falso banco, la mezcla en mono y la prueba en la sala.
+- **Si cambia una frase del diálogo**, hay que cambiarla también en `presentacion/escenas.js` (`LINEAS`) y en su
+  audio. La tabla de qué línea va en cada archivo está en `presentacion/README.md`.
 - **Tono de llamada y tono de llamada cortada**, que no sean los de un teléfono de marca.
-- **Diapositivas:** pensadas para proyector, letra grande, nada de estilo genérico de IA. Subtítulos grandes en la
-  llamada.
+- **Diapositivas:** en HTML, en la rama `docs/presentacion-defensa`, carpeta `presentacion/`; se abre
+  `presentacion/index.html` en Chrome. Pensadas para proyector, letra grande, nada de estilo genérico de IA.
+  Subtítulos grandes en la llamada.
 - **Quién habla:** asignar B, C y D.
 - **Ensayos:** cronometrar cada bloque en voz alta y ensayar los cambios de orador.
