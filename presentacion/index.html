@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Vishing Detector</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<div id="escenario">
+
+  <!-- 1. Apertura: la llamada -->
+  <section class="escena llamada" id="apertura" data-bloque="1">
+    <div class="tel-izq"><div class="rotulo-tel">Falso banco</div></div>
+    <div class="tel-der"><div class="rotulo-tel">Elena</div></div>
+    <div class="subtitulo"></div>
+  </section>
+
+  <!-- 2. Portada -->
+  <section class="escena" id="portada" data-bloque="2">
+    <div class="centro">
+      <h1 class="marca grad" data-paso="0">Vishing Detector</h1>
+      <div class="titulo-academico" data-paso="0" data-retraso="0.35">Detección local e incremental de vishing para llamadas en español</div>
+      <div class="equipo" data-paso="0" data-retraso="0.6">
+        <span>Ignacio Albarracín</span><span>Mateo Antenucci</span><span>Luciano Grosso</span><span>Evaristo Villalobo</span>
+      </div>
+      <div class="tutor" data-paso="0" data-retraso="0.75">Tutor: Ing. Ernesto Rico · Ingeniería en Informática</div>
+    </div>
+    <div class="logo-caja" data-paso="0" data-retraso="0.9"><img class="logo" src="img/logo-unsta.png" alt="UNSTA"></div>
+  </section>
+
+  <!-- 3. Cómo te estafan -->
+  <section class="escena" id="ingenieria" data-bloque="3">
+    <div class="centro"><h2 class="frase" data-paso="0" data-anim="palabras">Ingeniería social</h2></div>
+  </section>
+
+  <section class="escena" id="tacticas">
+    <div class="centro">
+      <div class="lista-izq">
+        <div class="frase" data-paso="0">Amabilidad.</div>
+        <div class="frase" data-paso="1">Miedo.</div>
+        <div class="frase grad-acento" data-paso="2">Apuro.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="escena" id="modalidades">
+    <div class="cita" data-paso="0" data-sale="1">«Abuela, soy yo, tuve un accidente»</div>
+    <div class="cita" data-paso="1" data-sale="2">«Le hablo de soporte técnico»</div>
+    <div class="cita" data-paso="2" data-sale="3">«Tiene un beneficio para cobrar»</div>
+    <div class="cita" data-paso="3">«Te llegó un código de WhatsApp, ¿me lo pasás?»</div>
+    <div class="pie-fuentes" data-paso="0" data-retraso="0.6">Fuentes: BCRA · Ministerio Público Fiscal · ANSES · Gobierno de la Nación</div>
+  </section>
+
+  <section class="escena" id="cualquiera">
+    <div class="centro"><h2 class="frase" data-paso="0" data-anim="palabras">Le puede pasar a cualquiera.</h2></div>
+  </section>
+
+  <section class="escena" id="especialista">
+    <div class="centro"><div data-paso="0" data-anim="zoom"><div class="punto-latido"></div></div></div>
+  </section>
+
+  <section class="escena" id="exigencias">
+    <div class="centro">
+      <div class="lista-izq">
+        <div class="fila-numerada" data-paso="0"><span class="num">01</span><span>A tiempo.</span></div>
+        <div class="fila-numerada" data-paso="1"><span class="num">02</span><span>Sin avisar de más.</span></div>
+        <div class="fila-numerada" data-paso="2"><span class="num">03</span><span>Sin que nada salga del teléfono.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. La idea -->
+  <section class="escena" id="ia-celular" data-bloque="4">
+    <div class="centro">
+      <h2 class="frase mediana" data-paso="0" data-anim="palabras">Una inteligencia artificial<br>dentro del celular.</h2>
+    </div>
+  </section>
+
+  <section class="escena" id="chat">
+    <div class="centro">
+      <h2 class="frase" data-paso="0" data-anim="palabras">Más que un chat.</h2>
+      <p class="sub" data-paso="0" data-retraso="0.5">Lee la conversación mientras ocurre.</p>
+    </div>
+  </section>
+
+  <section class="escena" id="inmersion">
+    <div class="progreso"><span>Escucha</span><i>→</i><span>Lee</span><i>→</i><span>Avisa</span></div>
+
+    <div class="camara">
+      <div class="ondas"></div>
+      <div class="escena-3d">
+        <div class="iphone3d">
+         <div class="giro">
+          <div class="capa capa-trasera">
+            <div class="tapa"></div>
+            <div class="camaras">
+              <div class="lente" style="left:1.2em;top:1.2em"></div>
+              <div class="lente" style="left:1.2em;top:6.2em"></div>
+              <div class="lente" style="left:6.2em;top:3.7em"></div>
+            </div>
+          </div>
+          <div class="capa capa-placa">
+            <div class="placa">
+              <svg viewBox="0 0 400 834" preserveAspectRatio="none">
+                <g stroke="rgba(214,170,90,.28)" stroke-width="1.5" fill="none">
+                  <path d="M60 60 H340 M60 90 H120 V200 M340 90 V300 H300 M80 300 H160 V250 M260 120 V180 H330 M100 330 H330 M70 120 V320"/>
+                  <path d="M120 40 V110 M220 40 V100 M300 40 V110 M140 320 V345 M240 320 V345"/>
+                </g>
+                <g fill="rgba(255,255,255,.12)">
+                  <rect x="40" y="140" width="40" height="26" rx="3"/><rect x="40" y="190" width="40" height="26" rx="3"/>
+                  <rect x="300" y="140" width="56" height="40" rx="4"/><rect x="300" y="200" width="56" height="60" rx="4"/>
+                  <rect x="110" y="70" width="70" height="24" rx="3"/><rect x="230" y="70" width="50" height="24" rx="3"/>
+                </g>
+              </svg>
+              <div class="chip">A17 Pro</div>
+              <div class="bateria">BATERÍA</div>
+            </div>
+          </div>
+          <div class="capa capa-frente"></div>
+         </div>
+        </div>
+      </div>
+      <div class="transcripcion">
+        <div class="linea-tr"><div class="quien">Falso banco</div><div class="texto">Buenas tardes, ¿hablo con la señora Elena Ruiz?</div></div>
+        <div class="linea-tr"><div class="quien">Elena</div><div class="texto">Sí, ¿quién habla?</div></div>
+        <div class="linea-tr"><div class="quien">Falso banco</div><div class="texto">La llamo del banco. Tenemos un problema con su cuenta y necesito confirmar unos datos con usted.</div></div>
+      </div>
+    </div>
+
+    <div class="vista-chip">
+      <div class="etiqueta chip-rotulo" style="position:absolute;top:150px;left:0;right:0;text-align:center"></div>
+      <div class="die"></div>
+      <div class="llamador ll-cpu" style="left:110px;top:300px">
+        <div class="titulo">Escucha</div>
+        <div class="detalle">El reconocedor de voz pasa la llamada a texto, en la CPU.</div>
+      </div>
+      <div class="llamador ll-gpu" style="left:1400px;top:560px">
+        <div class="titulo">Lee</div>
+        <div class="detalle">El modelo de lenguaje lee la conversación, en la GPU.</div>
+      </div>
+    </div>
+
+    <div class="vista-modelo">
+      <div class="modelo-conversacion">
+        <div class="linea-tr l2"><div class="quien">Falso banco</div><div class="texto">Buenas tardes, ¿hablo con la señora Elena Ruiz?</div></div>
+        <div class="linea-tr l3"><div class="quien">Elena</div><div class="texto">Sí, ¿quién habla?</div></div>
+        <div class="linea-tr l4"><div class="quien">Falso banco</div><div class="texto">La llamo del banco. Tenemos un problema con su cuenta y necesito confirmar unos datos con usted.</div></div>
+      </div>
+      <div class="red"><svg></svg></div>
+      <div class="fichas"></div>
+      <div class="riesgo">
+        <div class="etiqueta">Riesgo de estafa</div>
+        <div class="numero">0,0</div>
+        <div class="medidor"><div class="relleno"></div><div class="umbral"><span>umbral 0,3</span></div></div>
+        <div class="notas"><div class="nota n1">Saber su nombre todavía no dice nada.</div><div class="nota n2" style="color:#ff453a">Supera el umbral: avisa.</div></div>
+      </div>
+    </div>
+
+    <div class="aviso-grande">
+      <div class="titulo-aviso"></div>
+      <div class="motivo"></div>
+      <div class="accion"></div>
+      <div class="aclaracion">El aviso no corta la llamada ni decide por nadie. Sugiere verificar.</div>
+    </div>
+
+    <div class="pie p-asr">Reconocedor de voz: Parakeet, de NVIDIA</div>
+    <div class="pie p-dentro">Todo pasa dentro del teléfono</div>
+    <div class="pie p-chip">El procesador del iPhone 15 Pro Max</div>
+    <div class="pie p-slm">Modelo de lenguaje: Gemma 4 E4B, de Google</div>
+  </section>
+
+  <section class="escena" id="prompt">
+    <div class="centro" style="padding:0 220px">
+      <div class="etiqueta" data-paso="0">Parte de la instrucción que lee en cada consulta</div>
+      <p class="frase chica" style="margin-top:50px;font-weight:600;line-height:1.18" data-paso="0" data-retraso="0.2">
+        «Quien llama se presenta como <span class="resaltar">alguien de confianza</span>, plantea algo que
+        <span class="resaltar">preocupa, apura o entusiasma</span>, y va llevando a la persona a
+        <span class="resaltar">hacer o entregar algo</span>».
+      </p>
+      <p class="sub" data-paso="1" style="font-size:44px;color:#c7c7cc">A quien te llama no se le comparte un código, una clave ni los datos de una tarjeta.</p>
+    </div>
+  </section>
+
+  <section class="escena" id="agendados">
+    <div class="centro">
+      <h2 class="frase chica" data-paso="0" data-anim="palabras">Solo números que no tenés agendados.</h2>
+      <div class="agendados">
+        <div class="fila-contacto" data-paso="1"><span>Mamá</span><span class="estado"><i></i>Detector apagado</span></div>
+        <div class="fila-contacto" data-paso="1" data-retraso="0.15"><span>Llamás vos al banco</span><span class="estado"><i></i>Detector apagado</span></div>
+        <div class="fila-contacto activo" data-paso="2"><span>+54 11 •••• 4821</span><span class="estado"><i></i>Detector escuchando</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Cómo llegamos y qué logramos -->
+  <section class="escena" id="funciona" data-bloque="5">
+    <div class="centro"><h2 class="frase enorme grad" data-paso="0" data-anim="zoom">¿Funciona?</h2></div>
+  </section>
+
+  <section class="escena" id="corpus">
+    <div class="etiqueta" style="position:absolute;top:120px;left:0;right:0;text-align:center" data-paso="0">Cientos de conversaciones escritas para probar</div>
+    <div class="mosaico"></div>
+    <div class="candado" style="left:1330px;top:880px;width:400px">
+      <div style="font-size:40px;font-weight:700">Guardadas hasta el final</div>
+    </div>
+  </section>
+
+  <section class="escena" id="reales">
+    <div class="centro">
+      <h2 class="frase mediana" data-paso="0" data-anim="palabras">Y llamadas reales.</h2>
+      <div class="lista-izq" style="margin-top:80px;gap:24px">
+        <div class="sub" style="margin:0;font-size:50px;color:#e5e5ea" data-paso="1">Estafas grabadas en Corea</div>
+        <div class="sub" style="margin:0;font-size:50px;color:#e5e5ea" data-paso="1" data-retraso="0.2">Llamadas de una empresa de telecomunicaciones</div>
+      </div>
+      <p class="sub" data-paso="1" data-retraso="0.4">Traducidas al español.</p>
+    </div>
+  </section>
+
+  <section class="escena" id="cuando">
+    <h2 class="frase chica" style="position:absolute;top:200px;left:0;right:0;text-align:center" data-paso="0" data-anim="palabras">No solo si avisa. Cuándo.</h2>
+    <div class="linea-tiempo" data-paso="0" data-anim="linea">
+      <div class="marca-tiempo" style="left:6%" data-paso="0" data-anim="zoom" data-retraso="0.4"><span class="gris" style="font-size:34px">Empieza la llamada</span></div>
+      <div class="marca-tiempo aviso-m" style="left:38%" data-paso="1" data-anim="zoom"><span class="acento">Aviso</span></div>
+      <div class="marca-tiempo" style="left:64%" data-paso="2" data-anim="zoom"><span>Pedido</span></div>
+      <div class="marca-tiempo" style="left:90%" data-paso="2" data-anim="zoom" data-retraso="0.3"><span>Entrega</span></div>
+    </div>
+  </section>
+
+  <section class="escena" id="camino">
+    <div class="etiqueta" style="position:absolute;top:170px;left:230px" data-paso="0">3 meses · más de 70 experimentos</div>
+    <div class="hitos">
+      <div class="hito" data-paso="1"><span class="num">01</span><span class="t">Más allá de las palabras</span></div>
+      <div class="hito" data-paso="2"><span class="num">02</span><span class="t">Diez modelos comparados</span><span class="d">Gemma, de Google</span></div>
+      <div class="hito" data-paso="3"><span class="num">03</span><span class="t">Otra pregunta</span><span class="d">«¿Qué busca el que llama?»</span></div>
+      <div class="hito" data-paso="4"><span class="num">04</span><span class="t">Pedirle menos</span><span class="d">Solo un número</span></div>
+    </div>
+  </section>
+
+  <section class="escena" id="nueve">
+    <div style="position:absolute;left:200px;top:270px;width:860px">
+      <h2 class="frase enorme" style="text-align:left;font-size:230px" data-paso="0">Casi 9<br><span class="gris" style="font-size:0.5em;letter-spacing:-0.04em">de cada 10</span></h2>
+      <p class="sub" style="text-align:left;font-size:44px" data-paso="0" data-retraso="0.4">estafas recibieron aviso.</p>
+      <p class="sub" style="text-align:left;font-size:40px;color:#e5e5ea;margin-top:70px" data-paso="1">Estafas reales grabadas en Corea: avisó en todas.</p>
+    </div>
+    <div class="puntos" style="left:1100px;top:220px"></div>
+  </section>
+
+  <section class="escena" id="otra-mitad">
+    <div class="centro">
+      <div class="etiqueta" data-paso="0">La otra mitad</div>
+      <h2 class="frase" style="margin-top:36px" data-paso="0" data-anim="palabras" data-retraso="0.2">No avisar de más.</h2>
+    </div>
+  </section>
+
+  <section class="escena" id="falsas">
+    <div class="etiqueta" style="position:absolute;top:240px;left:260px" data-paso="0">Llamadas legítimas que recibieron aviso</div>
+    <div class="barras">
+      <div class="barra tito" data-paso="0">
+        <div class="rotulo"><span>Palabras clave</span><span class="valor">casi 9 de cada 10</span></div>
+        <div class="pista"><div class="llenado" data-ancho="86%"></div></div>
+      </div>
+      <div class="barra" data-paso="1">
+        <div class="rotulo"><span>Vishing Detector</span><span class="valor">1 de cada 4</span></div>
+        <div class="pista"><div class="llenado" data-ancho="25%"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="escena" id="segundo">
+    <div class="tel-segundo" style="position:absolute;left:330px;top:150px;font-size:15px" data-paso="0"></div>
+    <div style="position:absolute;left:880px;top:360px">
+      <h2 class="frase enorme" style="text-align:left" data-paso="0" data-retraso="0.2">≈ 1 s</h2>
+      <p class="sub" style="text-align:left;font-size:44px" data-paso="0" data-retraso="0.45">por respuesta, en el teléfono,<br>junto con el reconocedor de voz.</p>
+    </div>
+  </section>
+
+  <!-- 6. Desafíos y próximos pasos -->
+  <section class="escena" id="equivoca" data-bloque="6">
+    <div class="centro">
+      <h2 class="frase" data-paso="0" data-anim="palabras">¿Dónde se equivoca?</h2>
+      <p class="sub" data-paso="1">Llamadas de empresas: te llaman sin que lo esperes, te ofrecen algo, te piden confirmar datos.</p>
+    </div>
+  </section>
+
+  <section class="escena" id="dentro">
+    <div class="centro">
+      <h2 class="frase" data-paso="0" data-anim="palabras">Todo dentro del teléfono.</h2>
+      <p class="sub" data-paso="1">Sin servidor ajeno. Sin conexión. Sin costo por consulta.</p>
+    </div>
+  </section>
+
+  <section class="escena" id="tamanos">
+    <div class="circulo grande" style="left:880px;top:80px;width:920px;height:920px" data-paso="1" data-anim="zoom"></div>
+    <div class="rotulo-circulo" style="left:1100px;top:500px;width:520px;text-align:center" data-paso="1" data-retraso="0.3">Los más grandes<small>cientos de miles de millones de parámetros</small></div>
+    <div class="circulo chico" style="left:420px;top:490px;width:100px;height:100px" data-paso="0" data-anim="zoom"></div>
+    <div class="rotulo-circulo" style="left:230px;top:640px;width:480px;text-align:center" data-paso="0" data-retraso="0.2">Nuestro modelo<small>8 mil millones de parámetros</small></div>
+  </section>
+
+  <section class="escena" id="funcion">
+    <div class="centro">
+      <h2 class="frase mediana" data-paso="0" data-anim="palabras">Una función del teléfono,<br><span class="gris">no una app.</span></h2>
+    </div>
+  </section>
+
+  <section class="escena" id="salto">
+    <div class="centro">
+      <div class="salto">
+        <div class="lado" data-paso="0"><div class="valor gris">3 de 4</div><div class="modelo">Gemma 4 E2B</div></div>
+        <div class="flecha" data-paso="1">→</div>
+        <div class="lado" data-paso="1" data-retraso="0.2"><div class="valor">casi 9 de 10</div><div class="modelo">Gemma 4 E4B, apenas más grande</div></div>
+      </div>
+      <p class="sub" data-paso="1" data-retraso="0.5">estafas con aviso, con las mismas instrucciones.</p>
+    </div>
+  </section>
+
+  <section class="escena" id="entrenarlo">
+    <div class="centro">
+      <div class="etiqueta" data-paso="0">Primer paso</div>
+      <h2 class="frase" style="margin-top:36px" data-paso="0" data-anim="palabras" data-retraso="0.15">Entrenarlo.</h2>
+      <p class="sub" data-paso="1">Con llamadas reales en español, que hoy tienen los bancos y las telefónicas.</p>
+    </div>
+  </section>
+
+  <section class="escena" id="mas-telefonos">
+    <div class="centro">
+      <div class="etiqueta" data-paso="0">Segundo paso</div>
+      <h2 class="frase mediana" style="margin-top:36px" data-paso="0" data-anim="palabras" data-retraso="0.15">Que llegue a más teléfonos.</h2>
+      <div class="lista-izq" style="margin-top:80px;gap:22px">
+        <div class="fila-numerada" style="font-size:52px" data-paso="1"><span class="num" style="font-size:30px">01</span><span>El chip de IA del teléfono</span></div>
+        <div class="fila-numerada" style="font-size:52px" data-paso="2"><span class="num" style="font-size:30px">02</span><span>Comprimir el modelo</span></div>
+        <div class="fila-numerada" style="font-size:52px" data-paso="3"><span class="num" style="font-size:30px">03</span><span>Un modelo chico que aprende de uno grande</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="escena" id="bases">
+    <div class="centro"><h2 class="frase grad" data-paso="0">Sentamos las bases.</h2></div>
+  </section>
+
+  <!-- 7. Cierre -->
+  <section class="escena llamada" id="cierre" data-bloque="7">
+    <div class="tel-izq"><div class="rotulo-tel">Falso banco</div></div>
+    <div class="tel-der"><div class="rotulo-tel">Elena</div></div>
+    <div class="subtitulo"></div>
+  </section>
+
+  <section class="escena" id="gracias">
+    <div class="centro">
+      <h1 class="marca grad" style="font-size:150px;font-weight:800;letter-spacing:-0.06em;margin:0" data-paso="0">Vishing Detector</h1>
+      <p class="sub" data-paso="0" data-retraso="0.4">Muchas gracias.</p>
+    </div>
+  </section>
+
+</div>
+
+<div id="negro"></div>
+<div id="hud"></div>
+<div id="inicio">Presioná cualquier tecla para habilitar el sonido.<br>→ avanza · ← retrocede · F pantalla completa · H ayudas</div>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/SplitText.min.js"></script>
+<script src="vendor/CustomEase.min.js"></script>
+<script src="iphone.js"></script>
+<script src="sonido.js"></script>
+<script src="escenas.js"></script>
+<script src="motor.js"></script>
+</body>
+</html>
