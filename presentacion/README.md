@@ -51,6 +51,8 @@ archivos con el mismo nombre: los subtítulos se sincronizan solos con la duraci
 
 El texto de cada línea está en `escenas.js` (`LINEAS`): si el guion cambia una frase, se cambia ahí y en el audio.
 
+**Estos audios están en Git aunque el repo excluye los `.mp3`**, porque son voces sintéticas, no grabaciones de personas, y la defensa tiene que poder correr desde cualquier copia. Se agregaron con `git add -f`. Al reemplazar un archivo con el mismo nombre, Git lo sigue; si se agrega uno nuevo, hace falta `git add -f` otra vez.
+
 ## Archivos
 
 - `index.html`: las escenas, en orden. Lo que aparece en cada paso se marca con `data-paso="n"`; lo que se va,
