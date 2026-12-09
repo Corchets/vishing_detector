@@ -2141,6 +2141,24 @@ body.ensayo #escenario { left: calc((100% - 640px) / 2); }
 #ensayo .ens-reloj { color: #f5f5f7; font-size: 20px; }
 #ensayo .ens-bloque { font-size: 16px; color: #86868b; line-height: 1.4; }
 #ensayo .ens-ahora { flex: 1; }
+
+/* Cuándo se aprieta: la barra dice si la animación del último clic sigue en curso; [→] marca dónde va el próximo. */
+#ensayo .ens-estado { display: flex; flex-direction: column; gap: 8px; font-size: 16px; color: #30d158; }
+#ensayo .ens-estado[data-modo="animando"], #ensayo .ens-estado[data-modo="llamada"] { color: #ff9f0a; }
+#ensayo .ens-barra { height: 6px; border-radius: 3px; background: #2c2c2e; overflow: hidden; }
+#ensayo .ens-barra i { display: block; height: 100%; background: currentColor; transform-origin: 0 50%; }
+#ensayo .ens-clic {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 10px;
+  border-radius: 8px;
+  background: #f5f5f7;
+  color: #000;
+  font-size: 0.72em;
+  font-weight: 700;
+  font-style: normal;
+  vertical-align: 0.08em;
+}
 #ensayo .ens-ahora p { margin: 0 0 16px; }
 #ensayo .ens-texto { font-size: 27px; line-height: 1.38; }
 
