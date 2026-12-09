@@ -110,8 +110,8 @@ Para que esa ayuda sirva, tiene que cumplir tres cosas.
 *[`ia-celular` · «Vishing Detector» y, debajo, «Una inteligencia artificial dentro del celular».]*
 
 Nosotros desarrollamos ese especialista. Se llama Vishing Detector: una inteligencia artificial que funciona dentro
-de tu celular. La conversación no se manda a ningún servidor, ni siquiera a nosotros, y cuando cortás, se borra.
-Para algo tan privado como una llamada, tenía que ser así.
+de tu celular. La conversación no se manda a ningún servidor, ni siquiera a nosotros, y cuando cortás, se borra,
+respetando tu privacidad al 100 %.
 
 *[`chat` · «Más que un chat.» · «Lee la conversación mientras ocurre.» A la derecha, arriba, un chat: una pregunta y
 una respuesta que se escribe. Debajo, una conversación que llega turno por turno; el último se vuelve ámbar.]*
@@ -127,8 +127,8 @@ El sistema hace tres cosas. Primero, escucha: *(sin clic, del otro lado del tel�
 Parakeet, de NVIDIA, pasa a texto lo que dice cada uno.
 
 [→] *(El teléfono se abre en capas: «Todo pasa dentro del teléfono». Enseguida, sin clic, el procesador del iPhone: la
-CPU corre el reconocedor.)* Y todo esto pasa adentro del teléfono, en su procesador, el del iPhone 15 Pro Max: el
-reconocedor corre en la CPU.
+CPU corre el reconocedor.)* Y todo esto pasa adentro del teléfono, en su procesador: el reconocedor corre en la
+CPU.
 
 [→] Después, lee: *(la GPU corre el modelo)* en la GPU corre un modelo de lenguaje que, cada vez que quien llama
 termina de hablar, lee toda la conversación hasta ese momento y responde con un solo número, entre cero y uno: qué tan probable es que sea una estafa.
@@ -138,9 +138,8 @@ Con la llamada del principio pasa esto.
 medidor marca 0,1.)* 0,1. Que sepan su nombre todavía no dice nada.
 
 [→] *(Aparecen «Sí, ¿quién habla?» y «La llamo del banco. Hubo un problema con su cuenta y necesito confirmar unos
-datos con usted». El medidor pasa el umbral y se resaltan las tres partes de la frase.)* 0,6. En una sola frase aparecen
-las tres señales de las que advierten los bancos: alguien que dice ser del banco, un problema que preocupa y un pedido
-de datos.
+datos con usted». El medidor pasa el umbral y se resaltan las tres partes de la frase.)* 0,6. Alcanzó una sola frase: se
+presenta como el banco, plantea un problema y pide datos. Es el abc de una estafa.
 
 [→] Y por último, avisa: si ese número llega a 0,3, aparece el aviso. *(Sin clic, el aviso pasa a verse grande: anexo
 A.)* Esto es lo que ve la persona: el motivo y qué conviene hacer, que es cortar y
@@ -421,6 +420,10 @@ le cuesta.
 se juzga según el tipo de llamada en que aparece.
 
 **¿El modelo en la nube se comparó con el que usan ahora?** No: con Gemma 4 E2B, el anterior. Con E4B no se repitió.
+
+**¿Qué reconocedor usan y cómo sabe cuándo termina una frase?** Parakeet, de NVIDIA, que corre en el teléfono. La
+frase se corta después de 0,8 s de silencio, y antes de transcribir un filtro, Silero, descarta lo que no es voz para
+que no transcriba ruido (sección 5.2).
 
 **¿Y aprovechar mejor el hardware?** En el iPhone ya usa la parte gráfica. El paso siguiente sería el chip de
 inteligencia artificial o el motor que trae cada sistema, pero depende de cada procesador y está sobre todo en los

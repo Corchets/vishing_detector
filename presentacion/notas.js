@@ -160,7 +160,7 @@ const NOTAS = {
    [
     {
      "o": "Luciano",
-     "t": "Nosotros desarrollamos ese especialista. Se llama Vishing Detector: una inteligencia artificial que funciona dentro de tu celular. La conversación no se manda a ningún servidor, ni siquiera a nosotros, y cuando cortás, se borra. Para algo tan privado como una llamada, tenía que ser así."
+     "t": "Nosotros desarrollamos ese especialista. Se llama Vishing Detector: una inteligencia artificial que funciona dentro de tu celular. La conversación no se manda a ningún servidor, ni siquiera a nosotros, y cuando cortás, se borra, respetando tu privacidad al 100 %."
     }
    ]
   ]
@@ -200,7 +200,7 @@ const NOTAS = {
     },
     {
      "o": "Luciano",
-     "t": "Y todo esto pasa adentro del teléfono, en su procesador, el del iPhone 15 Pro Max: el reconocedor corre en la CPU."
+     "t": "Y todo esto pasa adentro del teléfono, en su procesador: el reconocedor corre en la CPU."
     }
    ],
    [
@@ -231,7 +231,7 @@ const NOTAS = {
     },
     {
      "o": "Luciano",
-     "t": "0,6. En una sola frase aparecen las tres señales de las que advierten los bancos: alguien que dice ser del banco, un problema que preocupa y un pedido de datos."
+     "t": "0,6. Alcanzó una sola frase: se presenta como el banco, plantea un problema y pide datos. Es el abc de una estafa."
     }
    ],
    [
