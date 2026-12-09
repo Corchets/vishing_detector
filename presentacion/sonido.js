@@ -1,4 +1,5 @@
-// Sonidos: el timbre, el tono de cortado y el aviso se sintetizan; las voces son archivos en audio/llamada/.
+// Sonidos: el tono de cortado y el aviso se sintetizan; las voces son archivos en audio/llamada/. El timbre es el
+// tono del iPhone si está el archivo (audio/timbre-iphone.mp3, fuera de Git: ver README); si no, se sintetiza.
 
 const Sonido = (() => {
   let ctx = null;
@@ -33,8 +34,34 @@ const Sonido = (() => {
     o.onended = () => activos.delete(o);
   }
 
-  // Timbre tipo marimba: un arpegio que se repite cada 1,6 s.
+  // El tono del iPhone, si está. No se sube al repositorio porque es de Apple: cada uno lo saca de su Mac.
+  // Suena una sola vez (la frase dura 3,3 s): si nadie lo para, se termina solo.
+  const tono = new Audio('audio/timbre-iphone.mp3');
+  tono.preload = 'auto';
+  let faltaTono = false;
+  let apagado = null;
+  tono.addEventListener('error', () => { faltaTono = true; });
+
   function timbre(veces = 2) {
+    if (faltaTono) { timbreSintetizado(veces); return; }
+    clearInterval(apagado);
+    tono.currentTime = 0;
+    tono.volume = 0.85;
+    tono.play().catch(() => timbreSintetizado(veces));
+  }
+
+  // Al atender, el tono se apaga rápido en vez de cortarse en seco.
+  function pararTimbre() {
+    clearInterval(apagado);
+    if (tono.paused) return;
+    apagado = setInterval(() => {
+      tono.volume = Math.max(0, tono.volume - 0.17);
+      if (tono.volume <= 0) { clearInterval(apagado); tono.pause(); }
+    }, 30);
+  }
+
+  // Sin el archivo: un arpegio tipo marimba que se repite cada 1,6 s.
+  function timbreSintetizado(veces) {
     const arpegio = [1046.5, 1318.5, 1568, 1318.5, 1568, 2093];
     for (let v = 0; v < veces; v++) {
       arpegio.forEach((f, i) => {
@@ -92,9 +119,11 @@ const Sonido = (() => {
     activos.forEach((o) => { try { o.stop(); } catch (e) { /* ya terminó */ } });
     activos.clear();
     Object.values(voces).forEach((a) => a.pause());
+    clearInterval(apagado);
+    tono.pause();
   }
 
-  return { habilitar, timbre, cortado, aviso, voz, cargarVoz, duracion, callar };
+  return { habilitar, timbre, pararTimbre, cortado, aviso, voz, cargarVoz, duracion, callar };
 })();
 
 // Una corrida es una secuencia con tiempos propios (la llamada). Se puede cancelar en cualquier momento.

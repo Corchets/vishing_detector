@@ -37,7 +37,9 @@ function irEscena(i, p, direccion) {
   if (vieja !== nueva) {
     if (vieja.def.alSalir) vieja.def.alSalir(vieja);
     gsap.to(vieja.el, { autoAlpha: 0, duration: direccion === 'salto' ? 0 : 0.45, ease: 'power2.out' });
+    vieja.el.classList.remove('activa');
   }
+  nueva.el.classList.add('activa'); // lo que late (el punto que escucha) solo se mueve en la escena visible
   estado.i = i;
   estado.paso = p;
   gsap.killTweensOf(nueva.el);
@@ -54,9 +56,15 @@ function irEscena(i, p, direccion) {
   actualizar();
 }
 
+// Un doble clic del clicker no tiene que saltear un paso: dos avances seguidos necesitan un respiro.
+let ultimoAvance = 0;
+
 function siguiente() {
   const esc = escenas[estado.i];
   if (esc.def.ocupada && esc.def.ocupada()) return;
+  const ahora = performance.now();
+  if (ahora - ultimoAvance < 300) return;
+  ultimoAvance = ahora;
   if (estado.paso < esc.pasos - 1) irPaso(estado.paso + 1, 'adelante');
   else if (estado.i < escenas.length - 1) irEscena(estado.i + 1, 0, 'adelante');
 }
@@ -91,9 +99,30 @@ function actualizar() {
 let temporizadorCursor = null;
 document.addEventListener('mousemove', () => {
   document.body.classList.remove('sin-cursor');
+  document.body.classList.add('con-mouse');
   clearTimeout(temporizadorCursor);
-  temporizadorCursor = setTimeout(() => document.body.classList.add('sin-cursor'), 1500);
+  temporizadorCursor = setTimeout(() => {
+    document.body.classList.add('sin-cursor');
+    document.body.classList.remove('con-mouse');
+  }, 1500);
 });
+
+// Para ensayar: mientras suena la llamada (o las voces de la inmersión), al mover el mouse aparece un botón que
+// la saltea y sigue. En la defensa nadie mueve el mouse, así que no se ve. La tecla S la corta sin avanzar.
+const saltear = document.getElementById('saltear');
+if (saltear) {
+  setInterval(() => {
+    const esc = escenas[estado.i];
+    document.body.classList.toggle('con-audio', !!(esc.def.ocupada && esc.def.ocupada()));
+  }, 200);
+  saltear.addEventListener('click', () => {
+    const esc = escenas[estado.i];
+    if (esc.def.saltar) esc.def.saltar();
+    ultimoAvance = 0;
+    siguiente();
+    saltear.blur();
+  });
+}
 
 document.addEventListener('keydown', (e) => {
   Sonido.habilitar();
@@ -103,6 +132,7 @@ document.addEventListener('keydown', (e) => {
     return;
   }
   const k = e.key;
+  if (e.repeat) return; // una tecla o un botón que quedó apretado no recorre la presentación
   if (['ArrowRight', ' ', 'PageDown', 'Enter', 'n'].includes(k)) { e.preventDefault(); siguiente(); }
   else if (['ArrowLeft', 'PageUp', 'Backspace', 'p'].includes(k)) { e.preventDefault(); anterior(); }
   else if (k === 'f' || k === 'F') {

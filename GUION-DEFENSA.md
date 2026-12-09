@@ -27,9 +27,10 @@ Cada uno habla entre tres y tres minutos y medio. Los cambios de orador caen al 
 
 ## 1. Apertura · Mateo
 
-*[`apertura` · Negro y dos segundos de silencio. Suena el teléfono dos veces. Dos teléfonos: «Falso banco» y «Marta».
-En el de ella, «+54 11 •••• 4821 · llamada entrante», sin nombre, porque no está agendado. Se ilumina el teléfono de
-quien habla. Subtítulos grandes.]*
+*[`apertura` · Negro y dos segundos de silencio. Suena el teléfono. Dos teléfonos, sin rótulos: el de quien llama, con
+una silueta y «llamando…», y el de Marta, con «+54 11 •••• 4821 · llamada entrante», sin nombre, porque no está
+agendado. Se ilumina el teléfono de quien habla. Subtítulos grandes, con el nombre de quien habla arriba: «Número
+desconocido» o «Marta».]*
 
 [→] *(Arranca la llamada. No se toca nada hasta que corta.)*
 
@@ -88,7 +89,8 @@ error». [→] Y ahora se suma la inteligencia artificial: con unos segundos de 
 
 Y no les pasa solo a los mayores: le puede pasar a cualquiera. Te llaman cuando no lo esperás, te ponen nervioso y tenés que decidir en el momento, mientras del otro lado te siguen hablando.
 
-*[`especialista` · Un punto que late, solo.]*
+*[`especialista` · Una llamada en tres pistas: «Número desconocido» y «Vos», con sus voces, y debajo «Un especialista
+en estafas», en silencio: «Solo escucha.»]*
 
 Ahora imaginen que cada vez que atienden un número desconocido, tienen al lado un especialista en detectar estafas que escucha la llamada con ustedes. No se mete en nada más y no se acuerda de nada después. Solo está atento a una cosa: si esto se parece a una estafa. Y si se parece, les avisa.
 
@@ -215,8 +217,8 @@ número. El motivo lo escribe únicamente cuando avisa.
 Así, en un iPhone 15 Pro Max, junto con el reconocedor de voz, responde en alrededor de un segundo cada vez que quien
 llama termina de hablar.
 
-*[`nueve` · «Casi 9 de cada 10 estafas recibieron aviso.» Después: «Casi siempre, antes de la entrega. Muchas veces,
-antes del pedido.»]*
+*[`nueve` · «88 de 100 estafas recibieron aviso.» Al lado, cien casillas y 88 encendidas. Después: «30 de 32, antes de
+que la persona entregara lo que le pedían. 52 de 80, antes de que se lo pidieran.»]*
 
 Con todo esto, el detector avisó en casi nueve de cada diez estafas, [→] casi siempre antes de que la persona entregara
 lo que le pedían, y muchas veces antes de que se lo pidieran.
@@ -235,12 +237,12 @@ pago. Eso es lo que aporta la inteligencia artificial: no se queda con una palab
 
 ## 6. Desafíos y próximos pasos · Evaristo
 
-*[`equivoca` · «Dónde se equivoca» · «Llamadas de empresas: te llaman sin que lo esperes, te ofrecen algo, te piden
-confirmar datos.» Después: «En las llamadas reales de la empresa, avisó en la mitad.»]*
+*[`equivoca` · «Dónde se equivoca» · «Empresas que llaman a sus clientes: ofrecen algo, piden confirmar datos.»
+Después: «En las llamadas reales de la empresa de telecomunicaciones, avisó en la mitad.»]*
 
-Cuando miramos en qué llamadas legítimas avisa de más, [→] aparecen sobre todo las de empresas que te ofrecen algo
-o te piden confirmar datos, [→] como las llamadas reales de la empresa de telecomunicaciones: ahí avisó en la mitad. Por la
-forma, el detector las confunde con una estafa. Ese es el desafío que queda: avisar menos en esas llamadas sin dejar
+Cuando miramos en qué llamadas legítimas avisa de más, [→] aparecen sobre todo las de empresas que llaman a sus
+clientes para ofrecerles algo o pedirles que confirmen datos, [→] como las llamadas reales de la empresa de
+telecomunicaciones: ahí avisó en la mitad. Por la forma, el detector las confunde con una estafa. Ese es el desafío que queda: avisar menos en esas llamadas sin dejar
 pasar las estafas.
 
 *[`dentro` · «Todo dentro del teléfono.» Después: «Sin servidor ajeno · Sin depender de internet · Sin costo por
@@ -289,9 +291,10 @@ puede avisar a tiempo en la mayoría de las estafas, en español y sin que la co
 
 **Mateo:** Volvamos a esa llamada. Esta vez, con el detector.
 
-*[`cierre` · Suena el teléfono. Los mismos dos teléfonos y los subtítulos. Se repiten las frases 1 a 4 de la
-apertura. Unos tres segundos después de la frase 4 aparece el aviso en el teléfono de Marta, con un sonido, y queda
-unos segundos para que se lea.]*
+*[`cierre` · Suena el teléfono. Los mismos dos teléfonos y los subtítulos; debajo del de Marta se lee «Detector
+escuchando». Se repiten las frases 1 a 4 de la apertura. Poco más de un segundo después de la frase 4, que es lo
+que tarda el detector, aparece el aviso en el teléfono de Marta, con un sonido, el rótulo pasa a «Posible estafa» y
+queda unos segundos para que se lea.]*
 
 [→] *(Arranca la llamada. El aviso aparece solo. No se toca nada hasta que corta.)*
 

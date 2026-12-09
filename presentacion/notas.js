@@ -3,7 +3,7 @@
 const NOTAS = {
  "apertura": {
   "bloque": "1. Apertura",
-  "pantalla": "Negro y dos segundos de silencio. Suena el teléfono dos veces. Dos teléfonos: «Falso banco» y «Marta». En el de ella, «+54 11 •••• 4821 · llamada entrante», sin nombre, porque no está agendado. Se ilumina el teléfono de quien habla. Subtítulos grandes.",
+  "pantalla": "Negro y dos segundos de silencio. Suena el teléfono. Dos teléfonos, sin rótulos: el de quien llama, con una silueta y «llamando…», y el de Marta, con «+54 11 •••• 4821 · llamada entrante», sin nombre, porque no está agendado. Se ilumina el teléfono de quien habla. Subtítulos grandes, con el nombre de quien habla arriba: «Número desconocido» o «Marta».",
   "pasos": [
    [],
    [
@@ -115,7 +115,7 @@ const NOTAS = {
  },
  "especialista": {
   "bloque": "3. Cómo te estafan",
-  "pantalla": "Un punto que late, solo.",
+  "pantalla": "Una llamada en tres pistas: «Número desconocido» y «Vos», con sus voces, y debajo «Un especialista en estafas», en silencio: «Solo escucha.»",
   "pasos": [
    [
     {
@@ -416,7 +416,7 @@ const NOTAS = {
  },
  "nueve": {
   "bloque": "5. Cómo llegamos y qué logramos",
-  "pantalla": "«Casi 9 de cada 10 estafas recibieron aviso.» Después: «Casi siempre, antes de la entrega. Muchas veces, antes del pedido.»",
+  "pantalla": "«88 de 100 estafas recibieron aviso.» Al lado, cien casillas y 88 encendidas. Después: «30 de 32, antes de que la persona entregara lo que le pedían. 52 de 80, antes de que se lo pidieran.»",
   "pasos": [
    [
     {
@@ -458,7 +458,7 @@ const NOTAS = {
  },
  "equivoca": {
   "bloque": "6. Desafíos y próximos pasos",
-  "pantalla": "«Dónde se equivoca» · «Llamadas de empresas: te llaman sin que lo esperes, te ofrecen algo, te piden confirmar datos.» Después: «En las llamadas reales de la empresa, avisó en la mitad.»",
+  "pantalla": "«Dónde se equivoca» · «Empresas que llaman a sus clientes: ofrecen algo, piden confirmar datos.» Después: «En las llamadas reales de la empresa de telecomunicaciones, avisó en la mitad.»",
   "pasos": [
    [
     {
@@ -469,7 +469,7 @@ const NOTAS = {
    [
     {
      "o": "Evaristo",
-     "t": "aparecen sobre todo las de empresas que te ofrecen algo o te piden confirmar datos,"
+     "t": "aparecen sobre todo las de empresas que llaman a sus clientes para ofrecerles algo o pedirles que confirmen datos,"
     }
    ],
    [
@@ -582,7 +582,7 @@ const NOTAS = {
  },
  "cierre": {
   "bloque": "7. Cierre",
-  "pantalla": "Suena el teléfono. Los mismos dos teléfonos y los subtítulos. Se repiten las frases 1 a 4 de la apertura. Unos tres segundos después de la frase 4 aparece el aviso en el teléfono de Marta, con un sonido, y queda unos segundos para que se lea.",
+  "pantalla": "Suena el teléfono. Los mismos dos teléfonos y los subtítulos; debajo del de Marta se lee «Detector escuchando». Se repiten las frases 1 a 4 de la apertura. Poco más de un segundo después de la frase 4, que es lo que tarda el detector, aparece el aviso en el teléfono de Marta, con un sonido, el rótulo pasa a «Posible estafa» y queda unos segundos para que se lea.",
   "pasos": [
    [],
    [

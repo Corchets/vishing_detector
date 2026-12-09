@@ -11,8 +11,8 @@
 
   <!-- 1. Apertura: la llamada -->
   <section class="escena llamada" id="apertura" data-bloque="1">
-    <div class="tel-izq"><div class="rotulo-tel">Falso banco</div></div>
-    <div class="tel-der"><div class="rotulo-tel">Marta</div></div>
+    <div class="tel-izq"></div>
+    <div class="tel-der"></div>
     <div class="subtitulo"></div>
   </section>
 
@@ -56,14 +56,17 @@
   </section>
 
   <section class="escena" id="cualquiera">
+    <div class="gente" aria-hidden="true"></div>
     <div class="centro">
       <h2 class="frase" data-paso="0" data-anim="palabras">Le puede pasar <strong>a cualquiera.</strong></h2>
     </div>
   </section>
 
   <section class="escena" id="especialista">
-    <div class="centro">
-      <div class="escucha" data-paso="0" data-anim="zoom" aria-hidden="true"><i></i></div>
+    <div class="tres-pistas" role="img" aria-label="Una llamada: hablan un número desconocido y vos. Un especialista en estafas escucha, en silencio.">
+      <div class="pista" data-paso="0"><span class="nombre">Número desconocido</span><span class="onda"></span></div>
+      <div class="pista vos" data-paso="0" data-retraso="0.14"><span class="nombre">Vos</span><span class="onda"></span></div>
+      <div class="pista atento" data-paso="0" data-retraso="1"><span class="nombre">Un especialista en estafas<small>Solo escucha.</small></span><span class="silencio"></span></div>
     </div>
   </section>
 
@@ -209,9 +212,9 @@
         </div>
       </div>
       <div class="transcripcion">
-        <div class="linea-tr"><div class="quien">Falso banco</div><div class="texto">Buenas tardes, ¿hablo con la señora Marta Ruiz?</div></div>
+        <div class="linea-tr"><div class="quien">Número desconocido</div><div class="texto">Buenas tardes, ¿hablo con la señora Marta Ruiz?</div></div>
         <div class="linea-tr"><div class="quien">Marta</div><div class="texto">Sí, ¿quién habla?</div></div>
-        <div class="linea-tr"><div class="quien">Falso banco</div><div class="texto">La llamo del banco. Hubo un problema con su cuenta y necesito confirmar unos datos con usted.</div></div>
+        <div class="linea-tr"><div class="quien">Número desconocido</div><div class="texto">La llamo del banco. Hubo un problema con su cuenta y necesito confirmar unos datos con usted.</div></div>
       </div>
     </div>
 
@@ -224,9 +227,9 @@
 
     <div class="vista-modelo">
       <div class="modelo-conversacion">
-        <div class="linea-tr l2"><div class="quien">Falso banco</div><div class="texto">Buenas tardes, ¿hablo con la señora Marta Ruiz?</div></div>
+        <div class="linea-tr l2"><div class="quien">Número desconocido</div><div class="texto">Buenas tardes, ¿hablo con la señora Marta Ruiz?</div></div>
         <div class="linea-tr l3"><div class="quien">Marta</div><div class="texto">Sí, ¿quién habla?</div></div>
-        <div class="linea-tr l4"><div class="quien">Falso banco</div><div class="texto"><span class="patron">La llamo del banco.</span> <span class="patron">Hubo un problema con su cuenta</span> y <span class="patron">necesito confirmar unos datos</span> con usted.</div></div>
+        <div class="linea-tr l4"><div class="quien">Número desconocido</div><div class="texto"><span class="patron">La llamo del banco.</span> <span class="patron">Hubo un problema con su cuenta</span> y <span class="patron">necesito confirmar unos datos</span> con usted.</div></div>
       </div>
       <div class="red" aria-hidden="true"><svg></svg></div>
       <div class="riesgo">
@@ -335,11 +338,18 @@
     </div>
   </section>
   <section class="escena" id="segundo">
-    <div class="dos-columnas">
-      <div class="telefono-defensa-soporte" data-paso="0" data-anim="nada"></div>
-      <div>
-        <h2 class="frase enorme" data-paso="0" data-retraso="0.16">≈ 1 s</h2>
-        <p class="sub" data-paso="0" data-retraso="0.34">por respuesta, en el teléfono,<br>junto con el reconocedor de voz.</p>
+    <div class="pagina">
+      <div class="dato">
+        <h2 class="frase enorme" data-paso="0">≈ 1 s</h2>
+        <p class="sub" data-paso="0" data-retraso="0.18">por respuesta, en el teléfono,<br>junto con el reconocedor de voz.</p>
+      </div>
+      <div class="segundo-real" aria-hidden="true">
+        <div class="voz"></div>
+        <div class="espera"><i></i></div>
+        <div class="respuesta"></div>
+        <span class="rot">Quien llama termina de hablar</span>
+        <span class="rot">un segundo</span>
+        <span class="rot">El detector responde</span>
       </div>
     </div>
   </section>
@@ -347,9 +357,12 @@
   <section class="escena" id="nueve">
     <div class="dos-columnas">
       <div>
-        <h2 class="frase" data-paso="0">Casi 9 <span>de cada 10</span></h2>
+        <h2 class="frase" data-paso="0">88<span>de 100</span></h2>
         <p class="sub" data-paso="0" data-retraso="0.28">estafas recibieron aviso.</p>
-        <p class="sub resultado-real" data-paso="1">Casi siempre, antes de la entrega.<br>Muchas veces, antes del pedido.</p>
+        <dl class="a-tiempo" data-paso="1">
+          <dt>30 de 32</dt><dd>antes de que la persona entregara lo que le pedían.</dd>
+          <dt>52 de 80</dt><dd>antes de que se lo pidieran.</dd>
+        </dl>
       </div>
       <div class="puntos" aria-hidden="true"></div>
     </div>
@@ -376,8 +389,8 @@
   <section class="escena" id="equivoca" data-bloque="6">
     <div class="pagina">
       <h2 class="frase" data-paso="0" data-anim="palabras">Dónde se equivoca</h2>
-      <p class="sub" data-paso="1"><strong>Llamadas de empresas:</strong> te llaman sin que lo esperes, te ofrecen algo, te piden confirmar datos.</p>
-      <p class="sub reales-mitad" data-paso="2">En las llamadas reales de la empresa, avisó en la mitad.</p>
+      <p class="sub" data-paso="1"><strong>Empresas que llaman a sus clientes:</strong> ofrecen algo, piden confirmar datos.</p>
+      <p class="sub reales-mitad" data-paso="2"><span class="dos" aria-hidden="true"><i></i><i></i></span><span>En las llamadas reales de la empresa de telecomunicaciones, avisó en la mitad.</span></p>
     </div>
   </section>
 
@@ -434,8 +447,9 @@
 
   <!-- 7. Cierre -->
   <section class="escena llamada" id="cierre" data-bloque="7">
-    <div class="tel-izq"><div class="rotulo-tel">Falso banco</div></div>
-    <div class="tel-der"><div class="rotulo-tel">Marta</div></div>
+    <div class="tel-izq"></div>
+    <div class="tel-der"></div>
+    <div class="estado-detector"><span class="oye" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="texto-estado">Detector escuchando</span></div>
     <div class="subtitulo"></div>
   </section>
 
@@ -451,6 +465,7 @@
 
 <div id="negro"></div>
 <div id="hud"></div>
+<button id="saltear" type="button">Saltear la llamada →</button>
 <div id="inicio">Presioná cualquier tecla para habilitar el sonido.<br>→ avanza · ← retrocede · F pantalla completa · H ayudas</div>
 
 <script src="vendor/gsap.min.js"></script>

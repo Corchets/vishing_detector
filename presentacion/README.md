@@ -16,12 +16,16 @@ No necesita internet ni servidor. Al abrir, una tecla cualquiera habilita el son
 | `→`, espacio, `PageDown`, clicker | Avanza un paso |
 | `←`, `PageUp` | Retrocede un paso, sin animar |
 | `1` a `7` | Salta al comienzo de ese bloque del guion |
-| `S` | Corta la llamada que está sonando |
+| `S` | Corta la llamada que está sonando, sin avanzar |
 | `B` o `.` | Pantalla negra (el botón de pantalla negra del clicker) |
 | `H` | Muestra escena y paso, para ensayar |
 | `F` | Pantalla completa |
 
-Mientras suena la llamada, o las voces de la inmersión, `→` no hace nada: así un clic de más no la corta.
+Mientras suena la llamada, o las voces de la inmersión, `→` no hace nada: así un clic de más no la corta. Dos avances
+en menos de 0,3 s cuentan como uno, por si el clicker manda un doble clic.
+
+Para ensayar sin escuchar la llamada entera: mientras suena, al mover el mouse aparece abajo a la derecha el botón
+«Saltear la llamada», que la corta y pasa a lo que sigue. Si el mouse no se mueve, no se ve.
 
 La dirección guarda la escena y el paso (`index.html#inmersion/3`): al recargar, vuelve ahí.
 
@@ -65,6 +69,23 @@ actualizan ahí sus duraciones (`afinfo archivo.mp3`). Si no coinciden, la conso
 
 El texto de cada línea está en `escenas.js` (`LINEAS`): si el guion cambia una frase, se cambia ahí y en el audio.
 
+En pantalla, quien llama aparece siempre como «Número desconocido», en las dos llamadas y en la conversación de la
+inmersión: que era un falso banco lo entiende el público, no se anuncia. El nombre sale de `LINEAS`, en `escenas.js`.
+«Falso banco» queda solo como nombre del papel en esta tabla y en el guion. Los teléfonos no llevan rótulo: el de
+Marta muestra el número que la llama y el otro, una silueta, para que ninguno de los dos se lea como el del otro.
+
+### El timbre
+
+Si existe `audio/timbre-iphone.mp3`, el teléfono suena con el tono de llamada del iPhone («Reflection»); si no, con un
+arpegio sintetizado. El archivo **no está en Git**: el tono es de Apple y no se redistribuye. Cada Mac ya lo trae, así
+que en la computadora de la defensa se genera una vez con:
+
+```bash
+ffmpeg -y -i "/System/Library/PrivateFrameworks/ToneLibrary.framework/Versions/A/Resources/Ringtones/Reflection.m4r" -af "volume=4dB" -c:a libmp3lame -q:a 2 presentacion/audio/timbre-iphone.mp3
+```
+
+En la apertura suena la frase entera (3,3 s) y en el cierre se corta antes, cuando Marta atiende.
+
 **Estos audios están en Git aunque el repo excluye los `.mp3`**, porque son voces sintéticas, no grabaciones de personas, y la defensa tiene que poder correr desde cualquier copia. Se agregaron con `git add -f`. Al reemplazar un archivo con el mismo nombre, Git lo sigue; si se agrega uno nuevo, hace falta `git add -f` otra vez.
 
 ## Archivos
@@ -74,6 +95,17 @@ El texto de cada línea está en `escenas.js` (`LINEAS`): si el guion cambia una
 - `escenas.js`: las escenas con comportamiento propio: la llamada, la inmersión en el teléfono y los gráficos.
 - `motor.js`: escala, pasos y teclas. `iphone.js`: el iPhone en HTML. `sonido.js`: timbre, tonos y voces.
 - `vendor/`: GSAP 3.15.1 con SplitText y CustomEase (gratuitos desde 2025). `fuentes/`: Inter (licencia OFL).
+
+## Criterios para el proyector
+
+Están como variables al comienzo de `estilo.css`. Un proyector aclara el negro y come los grises, así que:
+
+- Ningún texto es más oscuro que `--gris`; las líneas divisorias son de 2 px en `--linea`; lo «apagado» de un
+  gráfico usa `--apagado`. Lo que hay que leer mide 30 px o más sobre el lienzo de 1920 × 1080.
+- El color significa siempre lo mismo: ámbar es sospecha o aviso de más, rojo es solo el aviso, blanco es neutro.
+- El detector escuchando se muestra con las cinco barras del logo en movimiento (`.oye`): al pie del teléfono de
+  Marta en el cierre, donde pasan a rojo y se detienen cuando avisa. Lo que se mueve en bucle solo se mueve en la
+  escena que se está viendo.
 
 ## Qué dice la inmersión y de dónde sale
 

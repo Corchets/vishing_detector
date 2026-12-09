@@ -23,6 +23,7 @@ const AVISO = {
   accion: 'Cortá y llamá vos al número oficial.',
 };
 
+// Sin `quien`, la cabecera muestra una silueta: un teléfono del que no se sabe de quién es.
 function crearIphone({ quien = '', estado = 'en-llamada', hora = '19:02' } = {}) {
   const el = document.createElement('div');
   el.className = 'iphone';
@@ -37,7 +38,7 @@ function crearIphone({ quien = '', estado = 'en-llamada', hora = '19:02' } = {})
           <div class="barra-estado"><span class="hora">${hora}</span><span>${SENAL}${BATERIA}</span></div>
           <div class="isla"></div>
           <div class="cabecera">
-            <div class="quien-llama">${quien}</div>
+            ${quien ? `<div class="quien-llama">${quien}</div>` : `<div class="silueta">${svg('contacto')}</div>`}
             <div class="estado-llamada">
               <span data-solo="entrante">llamada entrante</span>
               <span data-solo="saliente">llamando…</span>

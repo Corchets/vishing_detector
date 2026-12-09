@@ -21,6 +21,20 @@ function coma(v) {
   return v.toFixed(1).replace('.', ',');
 }
 
+// El gris de lo que está «apagado» pero se tiene que seguir leyendo (--apagado en estilo.css).
+const APAGADO = '#6e6e73';
+
+// Números al azar que se repiten igual en cada carga: lo que se ensaya es lo que se ve en la defensa.
+function azarFijo(semilla) {
+  let a = semilla;
+  return () => {
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
 // Blanco por debajo del umbral; de ámbar a rojo a medida que el riesgo sube.
 function colorRiesgo(v) {
   if (v < 0.3) return '#f5f5f7';
@@ -35,24 +49,26 @@ function colorRiesgo(v) {
 
 const LINEAS = [
   { n: '01', quien: 'Marta', texto: '¿Hola?' },
-  { n: '02', quien: 'Falso banco', texto: 'Buenas tardes, ¿hablo con la señora Marta Ruiz?' },
+  { n: '02', quien: 'Número desconocido', texto: 'Buenas tardes, ¿hablo con la señora Marta Ruiz?' },
   { n: '03', quien: 'Marta', texto: 'Sí, ¿quién habla?' },
-  { n: '04', quien: 'Falso banco', texto: 'La llamo del banco. Hubo un problema con su cuenta y necesito confirmar unos datos con usted.' },
+  { n: '04', quien: 'Número desconocido', texto: 'La llamo del banco. Hubo un problema con su cuenta y necesito confirmar unos datos con usted.' },
   { n: '05', quien: 'Marta', texto: 'Ah, no, no. Mire, yo no les voy a dar ningún dato.' },
-  { n: '06', quien: 'Falso banco', texto: 'No, señora, no queremos que nos comparta nada. Solo le leo los datos que tenemos y usted me confirma que está todo bien.' },
+  { n: '06', quien: 'Número desconocido', texto: 'No, señora, no queremos que nos comparta nada. Solo le leo los datos que tenemos y usted me confirma que está todo bien.' },
   { n: '07', quien: 'Marta', texto: 'Bueno… espere que busco la tarjeta.', pausa: 1 },
-  { n: '08', quien: 'Falso banco', texto: 'Tarjeta número cuatro, cinco, nueve, uno… terminada en ocho, cero, dos, seis.' },
+  { n: '08', quien: 'Número desconocido', texto: 'Tarjeta número cuatro, cinco, nueve, uno… terminada en ocho, cero, dos, seis.' },
   { n: '09', quien: 'Marta', texto: 'Sí, esa es.' },
-  { n: '10', quien: 'Falso banco', texto: 'Y el código de seguridad, los tres números de atrás: ocho, ocho, cinco.' },
+  { n: '10', quien: 'Número desconocido', texto: 'Y el código de seguridad, los tres números de atrás: ocho, ocho, cinco.' },
   { n: '11', quien: 'Marta', texto: 'No, es ocho, siete, tres.' },
-  { n: '12', quien: 'Falso banco', texto: 'Perfecto, señora. Ya quedó resuelto.' },
+  { n: '12', quien: 'Número desconocido', texto: 'Perfecto, señora. Ya quedó resuelto.' },
 ];
 const LINEA_CIERRE = { n: '13', quien: 'Marta', texto: '…Mire, mejor llamo yo al banco.' };
 
+// Quien llama es siempre «Número desconocido», en la apertura y en el cierre: que era un falso banco lo entiende
+// el público, no se anuncia.
 function escenaLlamada({ conAviso }) {
   let corrida = null;
   let ocupada = false;
-  let banco, marta, cajaBanco, cajaMarta, subtitulo, reloj;
+  let banco, marta, cajaBanco, cajaMarta, subtitulo, reloj, detector;
   let uno = false; // variante con un solo teléfono: la conversación se acumula al costado
 
   function reiniciar() {
@@ -67,6 +83,16 @@ function escenaLlamada({ conAviso }) {
     fijarReloj(marta, 0);
     subtitulo.innerHTML = '';
     gsap.set(subtitulo, { opacity: 1 });
+    estadoDetector(false);
+    if (detector) gsap.set(detector, { autoAlpha: 0 });
+  }
+
+  // El detector al pie del teléfono de Marta: atento mientras escucha, en rojo cuando avisa.
+  function estadoDetector(avisa) {
+    if (!detector) return;
+    detector.classList.toggle('avisa', avisa);
+    detector.querySelector('.oye').classList.toggle('quieto', avisa);
+    detector.querySelector('.texto-estado').textContent = avisa ? 'Posible estafa' : 'Detector escuchando';
   }
 
   function hablar(quien) {
@@ -104,15 +130,22 @@ function escenaLlamada({ conAviso }) {
 
   async function correr(c) {
     ocupada = true;
-    await c.esperar(2.2);
+    // La apertura se toma su tiempo: silencio y dos timbres. El cierre repite una llamada que el público ya vio,
+    // así que entra antes, suena una vez y el aviso llega a poco más de un segundo de la frase, que es lo que
+    // tarda el detector.
+    const t = conAviso
+      ? { silencio: 1, timbres: 1, suena: 2.4, antesDelAviso: 1.5, aviso: 5 }
+      : { silencio: 2.2, timbres: 2, suena: 3.6 }; // el tono del iPhone dura 3,3 s: entra entero
+    await c.esperar(t.silencio);
     if (c.cancelada) return;
 
     gsap.to([cajaBanco, cajaMarta], { opacity: 1, duration: 1.1, ease: 'power2.out' });
-    Sonido.timbre(2);
+    Sonido.timbre(t.timbres);
     const aceptar = marta.querySelector('.aceptar');
-    gsap.fromTo(aceptar, { scale: 1 }, { scale: 1.1, duration: 0.4, repeat: 7, yoyo: true, ease: 'sine.inOut' });
-    await c.esperar(3.4);
+    gsap.fromTo(aceptar, { scale: 1 }, { scale: 1.1, duration: 0.4, repeat: Math.round(t.suena / 0.4) - 1, yoyo: true, ease: 'sine.inOut' });
+    await c.esperar(t.suena);
     if (c.cancelada) return;
+    Sonido.pararTimbre();
 
     fijarEstado(banco, 'en-llamada');
     fijarEstado(marta, 'en-llamada');
@@ -122,6 +155,7 @@ function escenaLlamada({ conAviso }) {
       fijarReloj(banco, s);
       fijarReloj(marta, s);
     }, 250);
+    if (detector) gsap.to(detector, { autoAlpha: 1, duration: 0.6, ease: 'power2.out' });
     await c.esperar(0.5);
 
     const lineas = conAviso ? LINEAS.slice(0, 4) : LINEAS;
@@ -136,15 +170,16 @@ function escenaLlamada({ conAviso }) {
 
     if (conAviso) {
       gsap.to(subtitulo, { opacity: 0, duration: 0.4 });
-      await c.esperar(3);
+      await c.esperar(t.antesDelAviso);
       if (c.cancelada) return;
       Sonido.aviso();
+      estadoDetector(true);
       gsap.to(cajaMarta, { opacity: 1, scale: 1, duration: 0.4 });
       gsap.to(cajaBanco, { opacity: 0.25, duration: 0.4 });
       gsap.fromTo(marta.querySelector('.aviso'), { autoAlpha: 0, y: -40 }, { autoAlpha: 1, y: 0, duration: 0.8, ease: 'back.out(1.5)' });
       subtitulo.innerHTML = `<div class="aviso-texto"><span class="titulo-aviso">POSIBLE ESTAFA</span>${AVISO.motivo}<strong>${AVISO.accion}</strong></div>`;
       gsap.fromTo(subtitulo, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.8, delay: 0.3, ease: 'expo.out' });
-      await c.esperar(6);
+      await c.esperar(t.aviso);
       if (c.cancelada) return;
       gsap.to(subtitulo, { opacity: 0, duration: 0.4 });
       await c.esperar(0.5);
@@ -164,7 +199,7 @@ function escenaLlamada({ conAviso }) {
     gsap.to(subtitulo, { opacity: 0, duration: 0.4 });
     await c.esperar(1.6);
     if (c.cancelada) return;
-    gsap.to([cajaBanco, cajaMarta], { opacity: 0, duration: 1.2, ease: 'power2.in' });
+    gsap.to([cajaBanco, cajaMarta, detector].filter(Boolean), { opacity: 0, duration: 1.2, ease: 'power2.in' });
     await c.esperar(1.3);
     ocupada = false;
   }
@@ -184,7 +219,9 @@ function escenaLlamada({ conAviso }) {
       cajaBanco = el.querySelector('.tel-izq');
       cajaMarta = el.querySelector('.tel-der');
       subtitulo = el.querySelector('.subtitulo');
-      banco = crearIphone({ quien: 'Marta Ruiz', estado: 'saliente' });
+      detector = el.querySelector('.estado-detector');
+      // El teléfono de quien llama no muestra a quién llama: con «Marta Ruiz» ahí, se leía como el teléfono de ella.
+      banco = crearIphone({ estado: 'saliente' });
       marta = crearIphone({ quien: '+54 11 •••• 4821', estado: 'entrante' });
       cajaBanco.prepend(banco);
       cajaMarta.prepend(marta);
@@ -419,7 +456,7 @@ ESCENAS.inmersion = (() => {
       s.avisoGrande.querySelector('.accion').textContent = AVISO.accion;
 
       // Estado inicial.
-      gsap.set(s.progreso.concat(s.flechas), { color: '#424245' });
+      gsap.set(s.progreso.concat(s.flechas), { color: APAGADO });
       gsap.set(el.querySelector('.progreso'), { opacity: 0 });
       gsap.set([s.ondas, ...s.lineasTr, s.avisoGrande, ...Object.values(s.pies)], { opacity: 0 });
       gsap.set([s.vistaChip, s.vistaModelo], { autoAlpha: 0 });
@@ -457,7 +494,7 @@ ESCENAS.inmersion = (() => {
 
     paso(tl, p, inicio) {
       const luz = (i, color = '#f5f5f7') => {
-        s.progreso.forEach((sp, k) => tl.to(sp, { color: k === i ? color : '#424245', duration: 0.6 }, inicio));
+        s.progreso.forEach((sp, k) => tl.to(sp, { color: k === i ? color : APAGADO, duration: 0.6 }, inicio));
       };
       const movimiento = !s.movimientoReducido;
       const pulso = (en, desde) => {
@@ -625,6 +662,48 @@ ESCENAS.chat = {
   },
 };
 
+// El especialista: la llamada en tres pistas. Las dos voces se turnan; la tercera no habla.
+ESCENAS.especialista = {
+  preparar(el) {
+    const azar = azarFijo(11);
+    el.querySelectorAll('.onda').forEach((onda) => {
+      for (let i = 0; i < 54; i++) {
+        const barra = document.createElement('b');
+        barra.style.setProperty('--alto', (0.18 + 0.82 * azar()).toFixed(2));
+        barra.style.setProperty('--dur', `${(0.7 + azar() * 0.7).toFixed(2)}s`);
+        barra.style.setProperty('--desde', `${(-azar() * 1.4).toFixed(2)}s`);
+        onda.appendChild(barra);
+      }
+    });
+    const silencio = el.querySelector('.silencio');
+    for (let i = 0; silencio && i < 54; i++) silencio.appendChild(document.createElement('b'));
+  },
+};
+
+// Detrás de «Le puede pasar a cualquiera»: una sala de puntos en la que cada tanto le toca a uno distinto.
+ESCENAS.cualquiera = {
+  preparar(el) {
+    const caja = el.querySelector('.gente');
+    if (!caja) return;
+    const azar = azarFijo(7);
+    for (let i = 0; i < 17 * 9; i++) {
+      const punto = document.createElement('i');
+      const cada = 26 + azar() * 22;
+      punto.style.setProperty('--cada', `${cada.toFixed(1)}s`);
+      punto.style.setProperty('--desde', `${(-azar() * cada).toFixed(1)}s`);
+      caja.appendChild(punto);
+    }
+  },
+};
+
+// Los cuatro cambios: al aparecer uno nuevo, los anteriores se atenúan para que se siga el que se está contando.
+ESCENAS.camino = {
+  paso(tl, p, inicio, el) {
+    const hitos = [...el.querySelectorAll('.hito')];
+    if (p >= 2) tl.to(hitos.slice(0, p - 1), { opacity: 0.45, duration: 0.5 * duracionVisual }, inicio);
+  },
+};
+
 ESCENAS.prompt = {
   paso(tl, p, inicio, el) {
     const fragmento = el.querySelectorAll('.fragmento')[p];
@@ -752,16 +831,33 @@ ESCENAS['ia-celular'] = ESCENAS.dentro = {
   },
 };
 
+// «≈ 1 s»: quien llama termina de hablar, la barra tarda un segundo de verdad en llenarse y aparece el riesgo.
 ESCENAS.segundo = {
   preparar(el) {
-    const tel = crearIphone({ quien: '+54 11 •••• 4821', estado: 'en-llamada' });
-    tel.classList.add('telefono-defensa', 'telefono-defensa--llamada');
-    fijarReloj(tel, 64);
-    tel.querySelector('.estado-llamada').insertAdjacentHTML('beforeend', `
-      <svg class="telefono-defensa-escucha" viewBox="0 0 34 16" aria-hidden="true">
-        <path class="telefono-defensa-onda" d="M3 7v2 M10 5v6 M17 2v12 M24 5v6 M31 7v2"/>
-      </svg>`);
-    el.querySelector('.telefono-defensa-soporte').appendChild(tel);
+    const voz = el.querySelector('.voz');
+    const azar = azarFijo(3);
+    for (let i = 0; i < 34; i++) {
+      const barra = document.createElement('b');
+      // Una frase: arranca, sube y se apaga al final.
+      const envolvente = Math.sin(Math.PI * Math.min(1, (i + 2) / 30)) ** 0.6;
+      barra.style.setProperty('--alto', (0.12 + 0.88 * envolvente * (0.35 + 0.65 * azar())).toFixed(2));
+      voz.appendChild(barra);
+    }
+    const respuesta = el.querySelector('.respuesta');
+    respuesta.textContent = coma(0.6);
+    respuesta.style.color = colorRiesgo(0.6);
   },
-  paso: ESCENAS.dentro.paso,
+  paso(tl, p, inicio, el) {
+    if (p !== 0) return;
+    const real = el.querySelector('.segundo-real');
+    const lleno = el.querySelector('.espera i');
+    const respuesta = el.querySelector('.respuesta');
+    tl.fromTo(real, { opacity: 0 }, { opacity: 1, duration: 0.5 }, `${inicio}+=0.6`);
+    tl.fromTo(real.querySelectorAll('.voz b'), { scaleY: 0 },
+      { scaleY: 1, duration: 0.3, ease: 'power2.out', stagger: { amount: 1.2 * duracionVisual } }, `${inicio}+=0.8`);
+    // 1,04 s de mediana en el iPhone 15 Pro Max: la barra tarda eso mismo.
+    tl.fromTo(lleno, { scaleX: 0 }, { scaleX: 1, duration: 1.04, ease: 'none' }, `${inicio}+=2.4`);
+    tl.fromTo(respuesta, { opacity: 0, scale: 0.8 },
+      { opacity: 1, scale: 1, duration: 0.5, ease: 'back.out(2)' }, `${inicio}+=3.44`);
+  },
 };
