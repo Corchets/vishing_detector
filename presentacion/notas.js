@@ -191,7 +191,7 @@ const NOTAS = {
     },
     {
      "o": "Luciano",
-     "t": "un reconocedor de voz pasa a texto lo que dice cada uno. Usamos Parakeet, de NVIDIA."
+     "t": "un reconocedor de voz pasa a texto lo que dice cada uno. Usamos el modelo Parakeet, de NVIDIA."
     }
    ],
    [
@@ -213,7 +213,7 @@ const NOTAS = {
     },
     {
      "o": "Luciano",
-     "t": "en la GPU corre un modelo de lenguaje que, cada vez que quien llama termina de hablar, lee toda la conversación hasta ese momento y responde con un solo número, entre cero y uno: qué tan probable es que sea una estafa. Con la llamada del principio pasa esto."
+     "t": "en la GPU corre un modelo de lenguaje que, cada vez que quien llama termina de hablar, lee toda la conversación hasta ese momento y responde con un solo número, entre cero y uno, que significa qué tan probable es que sea una estafa. Con la llamada del principio pasa esto."
     }
    ],
    [
@@ -231,7 +231,7 @@ const NOTAS = {
     },
     {
      "o": "Luciano",
-     "t": "0,6. Alcanzó una sola frase: se presenta como el banco, plantea un problema y pide datos. Es el abc de una estafa."
+     "t": "Pero con la frase siguiente, el riesgo sube a 0,6: se presenta como el banco, plantea un problema y pide datos. Es el abc de una estafa."
     }
    ],
    [
@@ -256,19 +256,19 @@ const NOTAS = {
    [
     {
      "o": "Luciano",
-     "t": "Para saber qué buscar, en cada consulta el modelo lee una instrucción fija, lo que se llama el prompt del sistema. La escribimos a partir de las advertencias oficiales. Le explica cómo se arma una estafa: quien llama se presenta como alguien de confianza, plantea algo que preocupa o apura, y va llevando a la persona a entregar algo para robarle plata o tomar sus cuentas."
+     "t": "¿Y cómo sabe qué buscar? En cada consulta, el modelo lee una instrucción fija, lo que se llama el system prompt. La escribimos nosotros, a partir de las advertencias oficiales. Primero, le explica cómo se arma una estafa: alguien que se hace pasar por alguien de confianza, algo que preocupa o apura, y un pedido para quedarse con tu plata o tus cuentas."
     }
    ],
    [
     {
      "o": "Luciano",
-     "t": "Le suma los consejos de siempre, como no dictarle un código a quien te llamó,"
+     "t": "Después, le suma los consejos de siempre: a quien te llamó no se le dicta un código."
     }
    ],
    [
     {
      "o": "Luciano",
-     "t": "pero además le aclara lo que no alcanza para sospechar: una llamada legítima también puede pedir tu nombre, avisarte de un problema u ofrecerte algo."
+     "t": "Y por último, le aclara lo que no alcanza para sospechar: una llamada legítima también puede pedir tu nombre, avisarte de un problema u ofrecerte algo."
     }
    ]
   ]
@@ -289,7 +289,7 @@ const NOTAS = {
    [
     {
      "o": "Luciano",
-     "t": "Si llamás vos al banco, o te llama alguien de tus contactos, no hace nada: cuando llamás vos, es normal que te pidan datos, y una llamada de un contacto casi nunca es una estafa. Analizar esas llamadas solo sumaría falsas alarmas y gastaría recursos, como la batería."
+     "t": "Si llamás vos al banco, o te llama alguien de tus contactos, no se prende: cuando uno llama, es normal que le pidan datos, y una llamada de un contacto casi nunca es una estafa. Analizar esas llamadas solo sumaría falsas alarmas y gastaría recursos, como la batería."
     }
    ]
   ]

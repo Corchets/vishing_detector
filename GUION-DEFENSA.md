@@ -124,21 +124,21 @@ quién lo dijo («¿Hola?», «Buenas tardes, ¿hablo con la señora Marta Ruiz?
 procesador, el modelo leyendo la llamada y el aviso.]*
 
 El sistema hace tres cosas. Primero, escucha: *(sin clic, del otro lado del teléfono sale el texto)* un reconocedor de voz
-pasa a texto lo que dice cada uno. Usamos Parakeet, de NVIDIA.
+pasa a texto lo que dice cada uno. Usamos el modelo Parakeet, de NVIDIA.
 
 [→] *(El teléfono se abre en capas: «Todo pasa dentro del teléfono». Enseguida, sin clic, el procesador del iPhone: la
 CPU corre el reconocedor.)* Y todo esto pasa adentro del teléfono, en su procesador: el ASR corre en la CPU.
 
 [→] Después, lee: *(la GPU corre el modelo)* en la GPU corre un modelo de lenguaje que, cada vez que quien llama
-termina de hablar, lee toda la conversación hasta ese momento y responde con un solo número, entre cero y uno: qué tan probable es que sea una estafa.
+termina de hablar, lee toda la conversación hasta ese momento y responde con un solo número, entre cero y uno, que significa qué tan probable es que sea una estafa.
 Con la llamada del principio pasa esto.
 
 [→] *(Aparecen «¿Hola?» y «Buenas tardes, ¿hablo con la señora Marta Ruiz?» en la conversación, sin sonido. El
 medidor marca 0,1.)* 0,1. Que sepan su nombre todavía no dice nada.
 
 [→] *(Aparecen «Sí, ¿quién habla?» y «La llamo del banco. Hubo un problema con su cuenta y necesito confirmar unos
-datos con usted». El medidor pasa el umbral y se resaltan las tres partes de la frase.)* 0,6. Alcanzó una sola frase: se
-presenta como el banco, plantea un problema y pide datos. Es el abc de una estafa.
+datos con usted». El medidor pasa el umbral y se resaltan las tres partes de la frase.)* Pero con la frase siguiente, el
+riesgo sube a 0,6: se presenta como el banco, plantea un problema y pide datos. Es el abc de una estafa.
 
 [→] Y por último, avisa: si ese número llega a 0,3, aparece el aviso. *(Sin clic, el aviso pasa a verse grande: anexo
 A.)* Esto es lo que ve la persona: el motivo y qué conviene hacer. El aviso no corta la
@@ -152,17 +152,19 @@ tomar sus cuentas» ·
 «Una llamada legítima también puede pedir el nombre, el DNI, (…) avisar un problema u ofrecer un producto. Eso solo no
 la vuelve una estafa».]*
 
-Para saber qué buscar, en cada consulta el modelo lee una instrucción fija, lo que se llama el prompt del sistema. La
-escribimos a partir de las advertencias oficiales. Le explica cómo se arma una estafa: quien llama se presenta como alguien de confianza, plantea algo que
-preocupa o apura, y va llevando a la persona a entregar algo para robarle plata o tomar sus cuentas. [→] Le suma los
-consejos de siempre, como no dictarle un código a quien te llamó, [→] pero además le aclara lo que no alcanza para sospechar: una llamada legítima también puede pedir tu nombre, avisarte de un problema u ofrecerte algo.
+¿Y cómo sabe qué buscar? En cada consulta, el modelo lee una instrucción fija, lo que se llama el system prompt. La
+escribimos nosotros, a partir de las advertencias oficiales. Primero, le explica cómo se arma una estafa: alguien que
+se hace pasar por alguien de confianza, algo que preocupa o apura, y un pedido para quedarse con tu plata o tus
+cuentas. [→] Después, le suma los consejos de siempre: a quien te llamó no se le dicta un código. [→] Y por último, le
+aclara lo que no alcanza para sospechar: una llamada legítima también puede pedir tu nombre, avisarte de un problema u
+ofrecerte algo.
 
 *[`agendados` · «Solo números que no tenés agendados.» Tres filas: arriba, «+54 11 •••• 4821», con el detector
 escuchando; debajo, «Mamá» y «Llamás vos al banco», con el detector apagado.]*
 
 Y para no avisar de más, el detector se activa solo cuando te llama un número que no tenés agendado. *(Sin clic,
 aparece el número desconocido, con el detector escuchando.)* [→] Si llamás vos al banco, o te llama alguien de tus
-contactos, no hace nada: cuando llamás vos, es normal que te pidan datos, y una llamada de un contacto casi nunca es
+contactos, no se prende: cuando uno llama, es normal que le pidan datos, y una llamada de un contacto casi nunca es
 una estafa. Analizar esas llamadas solo sumaría falsas alarmas y gastaría recursos, como la batería.
 
 *[`funcion` · «Una función del teléfono, no una app.»]*
