@@ -246,24 +246,27 @@ ESCENAS.cierre = escenaLlamada({ conAviso: true });
 
 // ---------- La inmersión: de la llamada al procesador y al modelo ----------
 
-// En los pasos 6 y 7 (p5 y p6) suenan las primeras frases de la llamada a medida que aparecen en la conversación
-// que lee el modelo. Los tiempos de esos pasos se arman con estas duraciones, en segundos: si se cambian los audios
-// 01 a 04, se actualizan acá (al cargar, la consola avisa si no coinciden).
+// En los pasos 6 y 7 (p5 y p6) aparecen las primeras frases de la llamada en la conversación que lee el modelo.
+// Entran seguidas y en silencio, porque el orador habla encima. Con `index.html?voces` además suenan, y cada una
+// entra cuando empieza a sonar: ahí los tiempos se arman con estas duraciones, en segundos. Si se cambian los audios
+// 01 a 04, se actualizan acá (con `?voces`, la consola avisa si no coinciden).
+const CON_VOCES = new URLSearchParams(location.search).has('voces');
 const DURACION_VOZ = { '01': 0.84, '02': 3.06, '03': 1.54, '04': 5.36 };
 const PAUSA_VOZ = 0.35;
+const ENTRE_FRASES = 0.7; // sin voces: lo que tarda en entrar una frase antes de la siguiente
 
 function vocesDesde(inicio, nombres) {
   let t = inicio;
   return nombres.map((n) => {
     const v = { n, en: t };
-    t += DURACION_VOZ[n] + PAUSA_VOZ;
+    t += CON_VOCES ? DURACION_VOZ[n] + PAUSA_VOZ : ENTRE_FRASES;
     return v;
   });
 }
 
 function finVoces(voces) {
   const ultima = voces[voces.length - 1];
-  return ultima.en + DURACION_VOZ[ultima.n];
+  return ultima.en + (CON_VOCES ? DURACION_VOZ[ultima.n] : ENTRE_FRASES);
 }
 
 ESCENAS.inmersion = (() => {
@@ -301,7 +304,7 @@ ESCENAS.inmersion = (() => {
     pasos: 9,
     preparar(el) {
       s.el = el;
-      Object.keys(DURACION_VOZ).forEach((n) => {
+      if (CON_VOCES) Object.keys(DURACION_VOZ).forEach((n) => {
         const a = Sonido.cargarVoz(n);
         const revisar = () => {
           if (Math.abs(a.duration - DURACION_VOZ[n]) > 0.25) {
@@ -573,7 +576,7 @@ ESCENAS.inmersion = (() => {
         tl.to(s.vistaModelo, { autoAlpha: 1, duration: 0.54 }, `${inicio}+=0.62`);
         tl.to(s.pies.slm, { opacity: 1, duration: 0.55 }, `${inicio}+=1`);
         tl.to(s.conversacion, { autoAlpha: 1, duration: 0.5 }, `${inicio}+=1.08`);
-        // Cada frase aparece cuando empieza a sonar; el modelo lee cuando termina la de quien llama.
+        // Las frases entran de a una; el modelo lee cuando termina la de quien llama.
         voces[5].forEach((v, k) => tl.to(s.lineasModelo[k], { autoAlpha: 1, duration: 0.42 }, `${inicio}+=${v.en}`));
         const lee = finVoces(voces[5]) + 0.3;
         pulso(inicio, lee);
@@ -631,7 +634,7 @@ ESCENAS.inmersion = (() => {
 
     alPaso(p, direccion) {
       callar();
-      if (voces[p] && direccion === 'adelante') hacerSonar(voces[p]);
+      if (CON_VOCES && voces[p] && direccion === 'adelante') hacerSonar(voces[p]);
       if (p === 7 && direccion === 'adelante') setTimeout(() => Sonido.aviso(), 1600);
     },
     alSalir: callar,
@@ -647,18 +650,25 @@ const duracionVisual = window.matchMedia('(prefers-reduced-motion: reduce)').mat
 
 ESCENAS.chat = {
   paso(tl, p, inicio, el) {
-    const turnos = el.querySelectorAll('.transcripcion-visual-turno');
-    const lector = el.querySelector('.transcripcion-visual-lector');
-    const en = (segundos) => `${inicio}+=${segundos * duracionVisual}`;
-    tl.fromTo(el.querySelector('.transcripcion-visual'), { opacity: 0 },
-      { opacity: 1, duration: 0.6 * duracionVisual, ease: 'power2.out' }, inicio);
-    tl.fromTo(turnos, { opacity: 0, y: duracionVisual === 1 ? 10 : 0 },
-      { opacity: 1, y: 0, duration: 0.4 * duracionVisual, stagger: 0.42 * duracionVisual, ease: 'power2.out' }, en(0.36));
-    tl.fromTo(lector, { opacity: 0, yPercent: 0 },
-      { opacity: 1, duration: 0.24 * duracionVisual }, en(0.64));
-    for (let i = 1; i < turnos.length; i++) {
-      tl.to(lector, { yPercent: i * 100, duration: duracionVisual === 1 ? 0.32 : 0, ease: 'power2.inOut' }, en(0.64 + i * 0.42));
-    }
+    const d = duracionVisual;
+    const [pregunta, respuesta] = el.querySelectorAll('.burbuja');
+    const corriente = el.querySelector('.corriente');
+    const turnos = [...el.querySelectorAll('.turno')];
+    // Un chat: una pregunta y una respuesta que se escribe.
+    tl.fromTo(pregunta, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.5 * d, ease: 'expo.out' }, `${inicio}+=0.35`);
+    tl.fromTo(respuesta, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.5 * d, ease: 'expo.out' }, `${inicio}+=0.85`);
+    tl.fromTo(respuesta.querySelectorAll('i'), { scaleX: 0 },
+      { scaleX: 1, duration: 0.4 * d, stagger: 0.16 * d, ease: 'power2.out' }, `${inicio}+=1`);
+    // Más que eso: la conversación llega turno por turno y el modelo la va leyendo.
+    tl.to(el.querySelector('.burbujas'), { opacity: 0.4, duration: 0.5 * d }, `${inicio}+=2`);
+    tl.fromTo(corriente, { opacity: 0 }, { opacity: 1, duration: 0.4 * d }, `${inicio}+=2`);
+    turnos.forEach((turno, k) => {
+      tl.fromTo(turno.querySelectorAll('i'), { scaleX: 0 },
+        { scaleX: 1, duration: 0.5 * d, stagger: 0.14 * d, ease: 'power2.out' }, `${inicio}+=${2.15 + k * 0.5 * d}`);
+    });
+    // El último turno se entibia: ya ve hacia dónde va.
+    tl.to(turnos[2].querySelectorAll('i'), { backgroundColor: getComputedStyle(el).getPropertyValue('--ambar').trim() || '#ff9f0a',
+      duration: 0.5 * d }, `${inicio}+=${2.15 + 1.5 * d + 0.35}`);
   },
 };
 

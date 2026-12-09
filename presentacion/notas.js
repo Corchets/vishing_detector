@@ -167,7 +167,7 @@ const NOTAS = {
  },
  "chat": {
   "bloque": "4. La idea",
-  "pantalla": "«Más que un chat.» · «Lee la conversación mientras ocurre.» A la derecha, una transcripción «En vivo»: entran los turnos de dos voces y un resaltado ámbar sigue la lectura.",
+  "pantalla": "«Más que un chat.» · «Lee la conversación mientras ocurre.» A la derecha, arriba, un chat: una pregunta y una respuesta que se escribe. Debajo, una conversación que llega turno por turno; el último se vuelve ámbar.",
   "pasos": [
    [
     {
@@ -218,7 +218,7 @@ const NOTAS = {
    ],
    [
     {
-     "n": "Suenan «¿Hola?» y «Buenas tardes, ¿hablo con la señora Marta Ruiz?», con las voces de la apertura, mientras aparecen en la conversación. El medidor marca 0,1."
+     "n": "Aparecen «¿Hola?» y «Buenas tardes, ¿hablo con la señora Marta Ruiz?» en la conversación, sin sonido. El medidor marca 0,1."
     },
     {
      "o": "Luciano",
@@ -227,7 +227,7 @@ const NOTAS = {
    ],
    [
     {
-     "n": "Suenan «Sí, ¿quién habla?» y «La llamo del banco. Hubo un problema con su cuenta y necesito confirmar unos datos con usted». El medidor pasa el umbral y se resaltan las tres partes de la frase."
+     "n": "Aparecen «Sí, ¿quién habla?» y «La llamo del banco. Hubo un problema con su cuenta y necesito confirmar unos datos con usted». El medidor pasa el umbral y se resaltan las tres partes de la frase."
     },
     {
      "o": "Luciano",

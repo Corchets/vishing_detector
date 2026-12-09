@@ -21,7 +21,7 @@ No necesita internet ni servidor. Al abrir, una tecla cualquiera habilita el son
 | `H` | Muestra escena y paso, para ensayar |
 | `F` | Pantalla completa |
 
-Mientras suena la llamada, o las voces de la inmersión, `→` no hace nada: así un clic de más no la corta. Dos avances
+Mientras suena la llamada, `→` no hace nada: así un clic de más no la corta. Dos avances
 en menos de 0,3 s cuentan como uno, por si el clicker manda un doble clic.
 
 Para ensayar sin escuchar la llamada entera: mientras suena, al mover el mouse aparece abajo a la derecha el botón
@@ -47,9 +47,11 @@ provisorias, hechas con las voces de macOS (Grandma y Reed, en español de Méxi
 ElevenLabs, alcanza con reemplazar los archivos con el mismo nombre: los subtítulos se sincronizan solos con la
 duración de cada uno.
 
-Las líneas 01 a 04 también suenan en la inmersión (pasos 6 y 7), a medida que aparecen en la conversación que lee el
-modelo. Esos pasos arman sus tiempos con `DURACION_VOZ`, en `escenas.js`: si se reemplazan esos cuatro audios, se
-actualizan ahí sus duraciones (`afinfo archivo.mp3`). Si no coinciden, la consola del navegador lo avisa.
+En la inmersión (pasos 6 y 7), las líneas 01 a 04 aparecen en la conversación que lee el modelo, en silencio: ahí
+habla el orador, y la llamada ya se escuchó en la apertura y vuelve en el cierre. Con `index.html?voces` además
+suenan, cada una al aparecer, y `→` espera a que terminen; es la versión para comparar. En ese modo los tiempos salen
+de `DURACION_VOZ`, en `escenas.js`: si se reemplazan esos cuatro audios, se actualizan ahí sus duraciones
+(`afinfo archivo.mp3`). Si no coinciden, la consola del navegador lo avisa.
 
 | Archivo | Quién | Línea |
 |---|---|---|
@@ -76,9 +78,8 @@ Marta muestra el número que la llama y el otro, una silueta, para que ninguno d
 
 ### El timbre
 
-Si existe `audio/timbre-iphone.mp3`, el teléfono suena con el tono de llamada del iPhone («Reflection»); si no, con un
-arpegio sintetizado. El archivo **no está en Git**: el tono es de Apple y no se redistribuye. Cada Mac ya lo trae, así
-que en la computadora de la defensa se genera una vez con:
+El teléfono suena con el tono de llamada del iPhone («Reflection»), en `audio/timbre-iphone.mp3`; si el archivo
+falta, con un arpegio sintetizado. El tono es de Apple. Se sacó de un Mac con:
 
 ```bash
 ffmpeg -y -i "/System/Library/PrivateFrameworks/ToneLibrary.framework/Versions/A/Resources/Ringtones/Reflection.m4r" -af "volume=4dB" -c:a libmp3lame -q:a 2 presentacion/audio/timbre-iphone.mp3

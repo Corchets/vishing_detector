@@ -111,8 +111,8 @@ Para que esa ayuda sirva, tiene que cumplir tres cosas.
 Nosotros desarrollamos ese especialista. Se llama Vishing Detector: una inteligencia artificial que funciona dentro
 de tu celular. La conversación nunca sale de ahí, y cuando cortás, se borra.
 
-*[`chat` · «Más que un chat.» · «Lee la conversación mientras ocurre.» A la derecha, una transcripción «En vivo»:
-entran los turnos de dos voces y un resaltado ámbar sigue la lectura.]*
+*[`chat` · «Más que un chat.» · «Lee la conversación mientras ocurre.» A la derecha, arriba, un chat: una pregunta y
+una respuesta que se escribe. Debajo, una conversación que llega turno por turno; el último se vuelve ámbar.]*
 
 Cuando pensamos en inteligencia artificial, casi todos pensamos en un chat: le preguntás algo y te contesta. Pero el
 mismo tipo de modelo puede hacer algo más útil acá: leer la conversación mientras ocurre y darse cuenta de hacia dónde va.
@@ -129,11 +129,11 @@ el reconocedor.)*
 conversación hasta ese momento y responde con un solo número, entre cero y uno: qué tan probable es que sea una estafa.
 Con la llamada del principio pasa esto.
 
-[→] *(Suenan «¿Hola?» y «Buenas tardes, ¿hablo con la señora Marta Ruiz?», con las voces de la apertura, mientras
-aparecen en la conversación. El medidor marca 0,1.)* 0,1. Que sepan su nombre todavía no dice nada.
+[→] *(Aparecen «¿Hola?» y «Buenas tardes, ¿hablo con la señora Marta Ruiz?» en la conversación, sin sonido. El
+medidor marca 0,1.)* 0,1. Que sepan su nombre todavía no dice nada.
 
-[→] *(Suenan «Sí, ¿quién habla?» y «La llamo del banco. Hubo un problema con su cuenta y necesito confirmar unos datos
-con usted». El medidor pasa el umbral y se resaltan las tres partes de la frase.)* 0,6. En una sola frase aparece el
+[→] *(Aparecen «Sí, ¿quién habla?» y «La llamo del banco. Hubo un problema con su cuenta y necesito confirmar unos
+datos con usted». El medidor pasa el umbral y se resaltan las tres partes de la frase.)* 0,6. En una sola frase aparece el
 patrón de las advertencias: alguien que dice ser del banco, un problema que preocupa y un pedido de datos.
 
 [→] Y por último, avisa: si ese número llega a 0,3, aparece el aviso.

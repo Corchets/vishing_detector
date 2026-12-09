@@ -1,5 +1,5 @@
 // Sonidos: el tono de cortado y el aviso se sintetizan; las voces son archivos en audio/llamada/. El timbre es el
-// tono del iPhone si está el archivo (audio/timbre-iphone.mp3, fuera de Git: ver README); si no, se sintetiza.
+// tono del iPhone (audio/timbre-iphone.mp3: ver README); si falta el archivo, se sintetiza.
 
 const Sonido = (() => {
   let ctx = null;
@@ -34,7 +34,7 @@ const Sonido = (() => {
     o.onended = () => activos.delete(o);
   }
 
-  // El tono del iPhone, si está. No se sube al repositorio porque es de Apple: cada uno lo saca de su Mac.
+  // El tono del iPhone, si está el archivo.
   // Suena una sola vez (la frase dura 3,3 s): si nadie lo para, se termina solo.
   const tono = new Audio('audio/timbre-iphone.mp3');
   tono.preload = 'auto';

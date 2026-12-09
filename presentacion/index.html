@@ -124,35 +124,15 @@
         <h2 class="frase" data-paso="0" data-anim="palabras">Más que un chat.</h2>
         <p class="sub" data-paso="0" data-retraso="0.32">Lee la conversación mientras ocurre.</p>
       </div>
-      <div class="transcripcion-visual" role="img" aria-label="Una llamada se transcribe en vivo. El modelo va leyendo los turnos de las dos voces a medida que aparecen.">
-        <div class="transcripcion-visual-cabecera">
-          <span class="transcripcion-visual-titulo">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/>
-            </svg>
-            Transcripción
-          </span>
-          <span class="transcripcion-visual-vivo">En vivo</span>
+      <div class="visual-chat" aria-hidden="true">
+        <div class="burbujas">
+          <div class="burbuja pregunta"><i></i><i></i></div>
+          <div class="burbuja"><i></i><i></i><i></i></div>
         </div>
-        <svg class="transcripcion-visual-onda" viewBox="0 0 550 72" aria-hidden="true">
-          <path d="M2 36h546" stroke="#39393c"/>
-          <path d="M10 34v4m15-7v10m15-4v-2m15-9v20m15-14v8m15-16v24m15-40v56m15-48v40m15-32v24m15-17v10m15-11v12m15-31v50m15-46v42m15-31v20m15-14v8m15-7v6m15-8v10m15-21v32m15-40v48m15-57v66m15-50v34m15-25v16m15-13v10m15-18v26m15-38v50m15-34v18m15-14v10m15-6v2m15-5v8m15-12v16m15-24v32m15-35v38m15-29v20m15-17v14m15-11v8m15-6v4"
-            fill="none" stroke="#c7c7cc" stroke-width="4" stroke-linecap="round"/>
-        </svg>
-        <div class="transcripcion-visual-registro">
-          <div class="transcripcion-visual-lector"></div>
-          <div class="transcripcion-visual-turno">
-            <span class="transcripcion-visual-voz"></span>
-            <span class="transcripcion-visual-renglones"><i></i><i></i></span>
-          </div>
-          <div class="transcripcion-visual-turno transcripcion-visual-turno-remoto">
-            <span class="transcripcion-visual-voz"></span>
-            <span class="transcripcion-visual-renglones"><i></i><i></i></span>
-          </div>
-          <div class="transcripcion-visual-turno">
-            <span class="transcripcion-visual-voz"></span>
-            <span class="transcripcion-visual-renglones"><i></i><i></i></span>
-          </div>
+        <div class="corriente">
+          <div class="turno"><i></i><i></i></div>
+          <div class="turno otro"><i></i></div>
+          <div class="turno final"><i></i><i></i></div>
         </div>
       </div>
     </div>
