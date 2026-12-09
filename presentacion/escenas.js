@@ -608,11 +608,34 @@ ESCENAS.inmersion = (() => {
 
 const duracionVisual = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0.2 : 1;
 
+ESCENAS.especialista = {
+  paso(tl, p, inicio, el) {
+    tl.fromTo(el.querySelector('.escucha-telefono'), { opacity: 0 },
+      { opacity: 1, duration: 0.72 * duracionVisual, ease: 'power2.out' }, inicio);
+    tl.fromTo(el.querySelector('.escucha-onda'),
+      { opacity: 0, scaleY: duracionVisual === 1 ? 0.24 : 1, transformOrigin: 'center' },
+      { opacity: 1, scaleY: 1, duration: 0.82 * duracionVisual, ease: 'power2.out' }, `${inicio}+=${0.28 * duracionVisual}`);
+    tl.fromTo(el.querySelector('.escucha-presencia'), { opacity: 0 },
+      { opacity: 1, duration: 0.86 * duracionVisual, ease: 'power2.out' }, `${inicio}+=${0.53 * duracionVisual}`);
+  },
+  alEntrar({ el }) { el.classList.add('escucha-activa'); },
+  alSalir({ el }) { el.classList.remove('escucha-activa'); },
+};
+
 ESCENAS.chat = {
   paso(tl, p, inicio, el) {
-    tl.fromTo(el.querySelectorAll('.transcripcion-visual i'),
-      { opacity: 0, scaleX: 0.25, transformOrigin: 'left' },
-      { opacity: 1, scaleX: 1, duration: 0.55 * duracionVisual, stagger: 0.12 * duracionVisual, ease: 'power3.out' }, `${inicio}+=0.3`);
+    const turnos = el.querySelectorAll('.transcripcion-visual-turno');
+    const lector = el.querySelector('.transcripcion-visual-lector');
+    const en = (segundos) => `${inicio}+=${segundos * duracionVisual}`;
+    tl.fromTo(el.querySelector('.transcripcion-visual'), { opacity: 0 },
+      { opacity: 1, duration: 0.6 * duracionVisual, ease: 'power2.out' }, inicio);
+    tl.fromTo(turnos, { opacity: 0, y: duracionVisual === 1 ? 10 : 0 },
+      { opacity: 1, y: 0, duration: 0.4 * duracionVisual, stagger: 0.42 * duracionVisual, ease: 'power2.out' }, en(0.36));
+    tl.fromTo(lector, { opacity: 0, yPercent: 0 },
+      { opacity: 1, duration: 0.24 * duracionVisual }, en(0.64));
+    for (let i = 1; i < turnos.length; i++) {
+      tl.to(lector, { yPercent: i * 100, duration: duracionVisual === 1 ? 0.32 : 0, ease: 'power2.inOut' }, en(0.64 + i * 0.42));
+    }
   },
 };
 
