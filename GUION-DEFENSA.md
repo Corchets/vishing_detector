@@ -1,6 +1,6 @@
 # Guion de la defensa
 
-Versión del 2026-12-08. Unos 20 minutos, con los cuatro hablando.
+Versión del 2026-12-09. Unos 20 minutos, con los cuatro hablando.
 
 - El texto común es lo que se dice en voz alta. Se dice, no se lee.
 - *[`escena` · …]* es lo que se ve en ese momento: el `id` de la escena en la presentación y lo que muestra. Se
@@ -78,8 +78,7 @@ tienen datos tuyos, y eso lo vuelve todavía más creíble. Todo con un mismo ob
 código que te llegó por mensaje, los datos de tu tarjeta, una transferencia.
 
 *[`modalidades` · Tres frases, una por vez: «Abuela, soy yo, tuve un accidente» · «Le hablo de soporte técnico» ·
-«Te llegó un código de WhatsApp, ¿me lo pasás?». Al final, «Voces imitadas con inteligencia artificial». Al pie:
-«Fuentes: BCRA · Ministerio Público Fiscal · Gobierno de la Nación · Banco Galicia».]*
+«Te llegó un código de WhatsApp, ¿me lo pasás?». Al final, «Voces imitadas con inteligencia artificial».]*
 
 Hay muchas versiones, y los organismos oficiales y los propios bancos advierten sobre ellas: el familiar que tuvo un
 accidente, [→] el de soporte técnico que te pide instalar un programa, [→] el código de WhatsApp que te llegó «por
@@ -87,7 +86,7 @@ error». [→] Y ahora se suma la inteligencia artificial: con unos segundos de 
 
 *[`cualquiera` · «Le puede pasar a cualquiera.»]*
 
-Y no les pasa solo a los abuelos: le puede pasar a cualquiera. Te llaman cuando no lo esperás, te ponen nervioso y tenés que decidir en el momento, mientras del otro lado te siguen hablando.
+Y no les pasa solo a los mayores: le puede pasar a cualquiera. Te llaman cuando no lo esperás, te ponen nervioso y tenés que decidir en el momento, mientras del otro lado te siguen hablando.
 
 *[`especialista` · Un punto que late, solo.]*
 
@@ -123,14 +122,16 @@ El sistema hace tres cosas. Primero, escucha: [→] un reconocedor de voz pasa a
 [→] *(El teléfono se abre en capas: «Todo pasa dentro del teléfono».)* [→] *(El procesador del iPhone: la CPU corre
 el reconocedor.)*
 
-[→] Después, lee: *(la GPU corre el modelo)* [→] cada vez que quien llama termina de hablar, el modelo lee toda la
+[→] Después, lee: *(la GPU corre el modelo)* cada vez que quien llama termina de hablar, el modelo lee toda la
 conversación hasta ese momento y responde con un solo número, entre cero y uno: qué tan probable es que sea una estafa.
-Con la llamada del principio pasa esto. «Buenas tardes, ¿hablo con la señora Marta Ruiz?»: 0,1. Que sepan su nombre
-todavía no dice nada.
+Con la llamada del principio pasa esto.
 
-[→] «La llamo del banco. Hubo un problema con su cuenta y necesito confirmar unos datos»: 0,6. *(El medidor pasa el
-umbral y se resaltan las tres partes de la frase.)* En una sola frase aparece el patrón de las advertencias: alguien
-que dice ser del banco, un problema que preocupa y un pedido de datos.
+[→] *(Suenan «¿Hola?» y «Buenas tardes, ¿hablo con la señora Marta Ruiz?», con las voces de la apertura, mientras
+aparecen en la conversación. El medidor marca 0,1.)* 0,1. Que sepan su nombre todavía no dice nada.
+
+[→] *(Suenan «Sí, ¿quién habla?» y «La llamo del banco. Hubo un problema con su cuenta y necesito confirmar unos datos
+con usted». El medidor pasa el umbral y se resaltan las tres partes de la frase.)* 0,6. En una sola frase aparece el
+patrón de las advertencias: alguien que dice ser del banco, un problema que preocupa y un pedido de datos.
 
 [→] Y por último, avisa: si ese número llega a 0,3, aparece el aviso.
 
@@ -150,8 +151,8 @@ oficiales. Le explica cómo se arma una estafa: quien llama se presenta como alg
 preocupa o apura, y va llevando a la persona a entregar algo para robarle plata o tomar sus cuentas. [→] Le suma los
 consejos de siempre, como no dictarle un código a quien te llamó, [→] pero además le aclara lo que no alcanza para sospechar: una llamada legítima también puede pedir tu nombre, avisarte de un problema u ofrecerte algo.
 
-*[`agendados` · «Solo números que no tenés agendados.» Tres filas: «Mamá» y «Llamás vos al banco», con el detector
-apagado; «+54 11 •••• 4821», con el detector escuchando.]*
+*[`agendados` · «Solo números que no tenés agendados.» Tres filas: arriba, «+54 11 •••• 4821», con el detector
+escuchando; debajo, «Mamá» y «Llamás vos al banco», con el detector apagado.]*
 
 El detector se activa solo cuando te llama un número que no tenés agendado. [→] *(Aparece el número desconocido, con
 el detector escuchando.)* Si llamás vos al banco, o te llama alguien de tus contactos, [→] no hace nada. Por dos razones: una llamada de un contacto casi nunca es una estafa, así que nos

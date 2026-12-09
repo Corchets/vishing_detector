@@ -209,15 +209,70 @@ ESCENAS.cierre = escenaLlamada({ conAviso: true });
 
 // ---------- La inmersión: de la llamada al procesador y al modelo ----------
 
+// En los pasos 6 y 7 (p5 y p6) suenan las primeras frases de la llamada a medida que aparecen en la conversación
+// que lee el modelo. Los tiempos de esos pasos se arman con estas duraciones, en segundos: si se cambian los audios
+// 01 a 04, se actualizan acá (al cargar, la consola avisa si no coinciden).
+const DURACION_VOZ = { '01': 0.84, '02': 3.06, '03': 1.54, '04': 5.36 };
+const PAUSA_VOZ = 0.35;
+
+function vocesDesde(inicio, nombres) {
+  let t = inicio;
+  return nombres.map((n) => {
+    const v = { n, en: t };
+    t += DURACION_VOZ[n] + PAUSA_VOZ;
+    return v;
+  });
+}
+
+function finVoces(voces) {
+  const ultima = voces[voces.length - 1];
+  return ultima.en + DURACION_VOZ[ultima.n];
+}
+
 ESCENAS.inmersion = (() => {
   const s = {};
   const riesgoAnterior = 0.1;
   const riesgoNuevo = 0.6;
   const umbral = 0.3;
+  const voces = {
+    5: vocesDesde(1.3, ['01', '02']), // «¿Hola?» · «Buenas tardes, ¿hablo con la señora Marta Ruiz?»
+    6: vocesDesde(0.3, ['03', '04']), // «Sí, ¿quién habla?» · «La llamo del banco…»
+  };
+
+  async function hacerSonar(lista) {
+    const c = new Corrida();
+    s.corrida = c;
+    s.hablando = true;
+    const t0 = performance.now();
+    for (const v of lista) {
+      const espera = v.en - (performance.now() - t0) / 1000;
+      if (espera > 0) await c.esperar(espera);
+      if (c.cancelada) return;
+      await Sonido.voz(v.n, c);
+      if (c.cancelada) return;
+    }
+    s.hablando = false;
+  }
+
+  function callar() {
+    if (s.corrida) s.corrida.cancelar();
+    s.corrida = null;
+    s.hablando = false;
+  }
+
   return {
     pasos: 9,
     preparar(el) {
       s.el = el;
+      Object.keys(DURACION_VOZ).forEach((n) => {
+        const a = Sonido.cargarVoz(n);
+        const revisar = () => {
+          if (Math.abs(a.duration - DURACION_VOZ[n]) > 0.25) {
+            console.warn(`Inmersión: la voz ${n} dura ${a.duration.toFixed(2)} s y DURACION_VOZ dice ${DURACION_VOZ[n]} s.`);
+          }
+        };
+        if (a.readyState >= 1) revisar(); else a.addEventListener('loadedmetadata', revisar, { once: true });
+      });
       s.progreso = [...el.querySelectorAll('.progreso span')];
       s.flechas = [...el.querySelectorAll('.progreso i')];
       s.camara = el.querySelector('.camara');
@@ -480,18 +535,21 @@ ESCENAS.inmersion = (() => {
         tl.to(s.vistaModelo, { autoAlpha: 1, duration: 0.54 }, `${inicio}+=0.62`);
         tl.to(s.pies.slm, { opacity: 1, duration: 0.55 }, `${inicio}+=1`);
         tl.to(s.conversacion, { autoAlpha: 1, duration: 0.5 }, `${inicio}+=1.08`);
-        tl.to(s.lineasModelo.slice(0, 2), { autoAlpha: 1, duration: 0.42, stagger: 0.14 }, `${inicio}+=1.22`);
-        pulso(inicio, 1.8);
-        tl.to(s.salida, { autoAlpha: 1, duration: 0.42 }, `${inicio}+=2.88`);
-        tl.to(s.relleno, { scaleX: riesgoAnterior, duration: 0.44, ease: 'power2.out' }, `${inicio}+=2.88`);
-        tl.to(s.nota1, { opacity: 1, duration: 0.42 }, `${inicio}+=3.18`);
+        // Cada frase aparece cuando empieza a sonar; el modelo lee cuando termina la de quien llama.
+        voces[5].forEach((v, k) => tl.to(s.lineasModelo[k], { autoAlpha: 1, duration: 0.42 }, `${inicio}+=${v.en}`));
+        const lee = finVoces(voces[5]) + 0.3;
+        pulso(inicio, lee);
+        tl.to(s.salida, { autoAlpha: 1, duration: 0.42 }, `${inicio}+=${lee + 1.08}`);
+        tl.to(s.relleno, { scaleX: riesgoAnterior, duration: 0.44, ease: 'power2.out' }, `${inicio}+=${lee + 1.08}`);
+        tl.to(s.nota1, { opacity: 1, duration: 0.42 }, `${inicio}+=${lee + 1.38}`);
       }
       if (p === 6) {
         tl.to(s.nota1, { opacity: 0, duration: 0.32 }, inicio);
-        tl.to(s.lineasModelo.slice(2), { autoAlpha: 1, duration: 0.5, stagger: 0.32 }, inicio);
-        pulso(inicio, 0.94);
+        voces[6].forEach((v, k) => tl.to(s.lineasModelo[2 + k], { autoAlpha: 1, duration: 0.5 }, `${inicio}+=${v.en}`));
+        const lee = finVoces(voces[6]) + 0.3;
+        pulso(inicio, lee);
 
-        const salida = 2.05;
+        const salida = lee + 1.11;
         const duracion = 0.95;
         const cruce = salida + duracion * (umbral - riesgoAnterior) / (riesgoNuevo - riesgoAnterior);
         const color = colorRiesgo(riesgoNuevo);
@@ -534,8 +592,14 @@ ESCENAS.inmersion = (() => {
     },
 
     alPaso(p, direccion) {
+      callar();
+      if (voces[p] && direccion === 'adelante') hacerSonar(voces[p]);
       if (p === 7 && direccion === 'adelante') setTimeout(() => Sonido.aviso(), 1600);
     },
+    alSalir: callar,
+    // Mientras suenan las voces, → no hace nada (como en la llamada); S las corta.
+    ocupada: () => s.hablando,
+    saltar: callar,
   };
 })();
 

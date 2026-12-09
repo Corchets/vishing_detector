@@ -241,20 +241,9 @@ body.sin-cursor { cursor: none; }
 .tacticas .frase:nth-child(2) { padding-left: 22%; color: #c7c7cc; }
 .tacticas .frase:nth-child(3) { padding-left: 44%; color: var(--ambar); border-color: #6e3218; }
 
-.pie-fuentes {
-  position: absolute;
-  bottom: 86px;
-  left: 156px;
-  right: 156px;
-  padding-top: 26px;
-  border-top: 1px solid var(--gris-oscuro);
-  font-size: 28px;
-  color: var(--gris);
-}
-
 .cita {
   position: absolute;
-  inset: 0 156px 116px;
+  inset: 0 156px;
   display: flex;
   align-items: center;
   font-size: 124px;
@@ -1386,6 +1375,8 @@ body.sin-cursor { cursor: none; }
 }
 
 .fila-contacto.activo { background: #121214; border-bottom: 1px solid var(--gris-oscuro); }
+.fila-contacto.activo + .fila-contacto { border-top-color: transparent; }
+.fila-contacto:last-child { border-bottom: 1px solid var(--gris-oscuro); }
 .fila-contacto.activo .estado { color: var(--texto); }
 .fila-contacto.activo .estado i { background: var(--texto); border-color: var(--texto); }
 

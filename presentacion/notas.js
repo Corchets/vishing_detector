@@ -73,7 +73,7 @@ const NOTAS = {
  },
  "modalidades": {
   "bloque": "3. Cómo te estafan",
-  "pantalla": "Tres frases, una por vez: «Abuela, soy yo, tuve un accidente» · «Le hablo de soporte técnico» · «Te llegó un código de WhatsApp, ¿me lo pasás?». Al final, «Voces imitadas con inteligencia artificial». Al pie: «Fuentes: BCRA · Ministerio Público Fiscal · Gobierno de la Nación · Banco Galicia».",
+  "pantalla": "Tres frases, una por vez: «Abuela, soy yo, tuve un accidente» · «Le hablo de soporte técnico» · «Te llegó un código de WhatsApp, ¿me lo pasás?». Al final, «Voces imitadas con inteligencia artificial».",
   "pasos": [
    [
     {
@@ -108,7 +108,7 @@ const NOTAS = {
    [
     {
      "o": "Mateo",
-     "t": "Y no les pasa solo a los abuelos: le puede pasar a cualquiera. Te llaman cuando no lo esperás, te ponen nervioso y tenés que decidir en el momento, mientras del otro lado te siguen hablando."
+     "t": "Y no les pasa solo a los mayores: le puede pasar a cualquiera. Te llaman cuando no lo esperás, te ponen nervioso y tenés que decidir en el momento, mientras del otro lado te siguen hablando."
     }
    ]
   ]
@@ -210,25 +210,28 @@ const NOTAS = {
     },
     {
      "n": "la GPU corre el modelo"
+    },
+    {
+     "o": "Luciano",
+     "t": "cada vez que quien llama termina de hablar, el modelo lee toda la conversación hasta ese momento y responde con un solo número, entre cero y uno: qué tan probable es que sea una estafa. Con la llamada del principio pasa esto."
     }
    ],
    [
     {
+     "n": "Suenan «¿Hola?» y «Buenas tardes, ¿hablo con la señora Marta Ruiz?», con las voces de la apertura, mientras aparecen en la conversación. El medidor marca 0,1."
+    },
+    {
      "o": "Luciano",
-     "t": "cada vez que quien llama termina de hablar, el modelo lee toda la conversación hasta ese momento y responde con un solo número, entre cero y uno: qué tan probable es que sea una estafa. Con la llamada del principio pasa esto. «Buenas tardes, ¿hablo con la señora Marta Ruiz?»: 0,1. Que sepan su nombre todavía no dice nada."
+     "t": "0,1. Que sepan su nombre todavía no dice nada."
     }
    ],
    [
     {
-     "o": "Luciano",
-     "t": "«La llamo del banco. Hubo un problema con su cuenta y necesito confirmar unos datos»: 0,6."
-    },
-    {
-     "n": "El medidor pasa el umbral y se resaltan las tres partes de la frase."
+     "n": "Suenan «Sí, ¿quién habla?» y «La llamo del banco. Hubo un problema con su cuenta y necesito confirmar unos datos con usted». El medidor pasa el umbral y se resaltan las tres partes de la frase."
     },
     {
      "o": "Luciano",
-     "t": "En una sola frase aparece el patrón de las advertencias: alguien que dice ser del banco, un problema que preocupa y un pedido de datos."
+     "t": "0,6. En una sola frase aparece el patrón de las advertencias: alguien que dice ser del banco, un problema que preocupa y un pedido de datos."
     }
    ],
    [
@@ -274,7 +277,7 @@ const NOTAS = {
  },
  "agendados": {
   "bloque": "4. La idea",
-  "pantalla": "«Solo números que no tenés agendados.» Tres filas: «Mamá» y «Llamás vos al banco», con el detector apagado; «+54 11 •••• 4821», con el detector escuchando.",
+  "pantalla": "«Solo números que no tenés agendados.» Tres filas: arriba, «+54 11 •••• 4821», con el detector escuchando; debajo, «Mamá» y «Llamás vos al banco», con el detector apagado.",
   "pasos": [
    [
     {

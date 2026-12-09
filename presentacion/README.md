@@ -21,7 +21,7 @@ No necesita internet ni servidor. Al abrir, una tecla cualquiera habilita el son
 | `H` | Muestra escena y paso, para ensayar |
 | `F` | Pantalla completa |
 
-Mientras suena la llamada, `→` no hace nada: así un clic de más no la corta.
+Mientras suena la llamada, o las voces de la inmersión, `→` no hace nada: así un clic de más no la corta.
 
 La dirección guarda la escena y el paso (`index.html#inmersion/3`): al recargar, vuelve ahí.
 
@@ -42,6 +42,10 @@ La dirección guarda la escena y el paso (`index.html#inmersion/3`): al recargar
 provisorias, hechas con las voces de macOS (Grandma y Reed, en español de México). Para cambiarlas por las de
 ElevenLabs, alcanza con reemplazar los archivos con el mismo nombre: los subtítulos se sincronizan solos con la
 duración de cada uno.
+
+Las líneas 01 a 04 también suenan en la inmersión (pasos 6 y 7), a medida que aparecen en la conversación que lee el
+modelo. Esos pasos arman sus tiempos con `DURACION_VOZ`, en `escenas.js`: si se reemplazan esos cuatro audios, se
+actualizan ahí sus duraciones (`afinfo archivo.mp3`). Si no coinciden, la consola del navegador lo avisa.
 
 | Archivo | Quién | Línea |
 |---|---|---|
