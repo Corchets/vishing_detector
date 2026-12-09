@@ -1727,16 +1727,35 @@ body.sin-cursor { cursor: none; }
 }
 
 .circulo { border-radius: 50%; }
-.circulo.chico { width: 61px; height: 61px; background: var(--texto); }
+
+.circulo svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  mask-image: radial-gradient(ellipse 92% 85% at 31% 27%, #000 10%, #000b 45%, #0003 77%, #0001);
+}
+
+.circulo.chico {
+  width: 61px;
+  height: 61px;
+  background:
+    radial-gradient(ellipse at 71% 90%, #e4e4ea77, transparent 37%),
+    radial-gradient(circle at 32% 24%, #fff 8%, #f5f5f7 30%, #c2c2ca 64%, #6b6b75 93%);
+  box-shadow: inset 0 0 0 1px #ffffff45, 0 0 25px #f5f5f736;
+}
+
+.circulo.chico svg { fill: #4f4f59; opacity: 0.62; }
 
 .circulo.grande {
   width: 560px;
   height: 560px;
-  border: 2px solid #77777c;
   background:
-    radial-gradient(circle closest-side, transparent 33%, #ffffff12 33.1% 33.6%, transparent 33.7% 66%, #ffffff12 66.1% 66.6%, transparent 66.7%),
-    radial-gradient(circle at top, #242426, #0b0b0c 74%);
+    radial-gradient(ellipse 62% 44% at 80% 93%, #93939b4d, transparent 76%),
+    radial-gradient(ellipse 86% 86% at 32% 24%, #696970, #3c3c43 32%, #202025 60%, #101012 85%);
+  box-shadow: inset 0 0 0 1px #ffffff38, 0 0 74px #a1a1a613;
 }
+
+.circulo.grande svg { fill: #e8e8ed; opacity: 0.63; }
 
 .rotulo-circulo {
   align-self: start;
