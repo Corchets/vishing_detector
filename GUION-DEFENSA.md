@@ -291,14 +291,16 @@ puede avisar a tiempo en la mayoría de las estafas, en español y sin que la co
 
 ## 7. Cierre · Mateo
 
-**Mateo:** Volvamos a esa llamada. Esta vez, con el detector.
+**Mateo:** Volvamos a esa llamada. Esta vez, con el detector. *(Se dice con «Sentamos las bases» todavía en pantalla.
+El clic que sigue pasa al cierre y la llamada arranca sola.)*
 
-*[`cierre` · Suena el teléfono. Los mismos dos teléfonos y los subtítulos; debajo del de Marta se lee «Detector
-escuchando». Se repiten las frases 1 a 4 de la apertura. Poco más de un segundo después de la frase 4, que es lo
-que tarda el detector, aparece el aviso en el teléfono de Marta, con un sonido, el rótulo pasa a «Posible estafa» y
-queda unos segundos para que se lea.]*
+*[`cierre` · Negro, un segundo y medio, y suena el teléfono. Los mismos dos teléfonos y los subtítulos; debajo del de
+Marta se lee «Detector escuchando». Se repiten las frases 1 a 4 de la apertura. Poco más de un segundo después de la
+frase 4, que es lo que tarda el detector, aparece el aviso en el teléfono de Marta, con un sonido, el rótulo pasa a
+«Posible estafa» y queda unos segundos para que se lea.]*
 
-[→] *(Arranca la llamada. El aviso aparece solo. No se toca nada hasta que corta.)*
+*(Sin clic: la llamada arranca sola al llegar a esta pantalla y el aviso aparece solo. No se toca nada hasta que
+corta.)*
 
 | Quién | Texto |
 |---|---|

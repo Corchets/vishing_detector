@@ -558,18 +558,20 @@ const NOTAS = {
     {
      "o": "Mateo",
      "t": "Volvamos a esa llamada. Esta vez, con el detector."
+    },
+    {
+     "n": "Se dice con «Sentamos las bases» todavía en pantalla. El clic que sigue pasa al cierre y la llamada arranca sola."
     }
    ]
   ]
  },
  "cierre": {
   "bloque": "7. Cierre",
-  "pantalla": "Suena el teléfono. Los mismos dos teléfonos y los subtítulos; debajo del de Marta se lee «Detector escuchando». Se repiten las frases 1 a 4 de la apertura. Poco más de un segundo después de la frase 4, que es lo que tarda el detector, aparece el aviso en el teléfono de Marta, con un sonido, el rótulo pasa a «Posible estafa» y queda unos segundos para que se lea.",
+  "pantalla": "Negro, un segundo y medio, y suena el teléfono. Los mismos dos teléfonos y los subtítulos; debajo del de Marta se lee «Detector escuchando». Se repiten las frases 1 a 4 de la apertura. Poco más de un segundo después de la frase 4, que es lo que tarda el detector, aparece el aviso en el teléfono de Marta, con un sonido, el rótulo pasa a «Posible estafa» y queda unos segundos para que se lea.",
   "pasos": [
-   [],
    [
     {
-     "n": "Arranca la llamada. El aviso aparece solo. No se toca nada hasta que corta."
+     "n": "Sin clic: la llamada arranca sola al llegar a esta pantalla y el aviso aparece solo. No se toca nada hasta que corta."
     },
     {
      "n": "Audio · Marta: «…Mire, mejor llamo yo al banco.»"

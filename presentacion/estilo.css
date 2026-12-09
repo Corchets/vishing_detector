@@ -608,19 +608,22 @@ body.sin-cursor { cursor: none; }
    atenúe cuando habla el otro, que es justo cuando escucha. Al avisar, se pone rojo. */
 .llamada .estado-detector {
   position: absolute;
-  top: 934px; /* termina a más de 60 px del borde: un proyector puede recortar la orilla */
-  right: 110px;
-  width: 520px;
+  top: 926px; /* termina a más de 60 px del borde: un proyector puede recortar la orilla */
+  right: 70px; /* centrado bajo el teléfono, que está a 170 px del borde y mide 400 */
+  width: 600px;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 18px;
-  font-size: 34px;
-  font-weight: 600;
+  gap: 22px;
+  font-size: 48px; /* es la única señal de que el detector está: se tiene que leer desde el fondo */
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+  white-space: nowrap;
   color: var(--texto);
 }
 
-.llamada .estado-detector .oye { font-size: 36px; }
+.llamada .estado-detector .oye { font-size: 52px; }
 .llamada .estado-detector.avisa { color: var(--rojo); }
 
 /* Lo que se mueve en bucle solo se mueve en la escena que se está viendo. */
@@ -669,7 +672,7 @@ body.sin-cursor { cursor: none; }
 .subtitulo .aviso-texto .titulo-aviso {
   display: block;
   margin-bottom: 22px;
-  font-size: 30px;
+  font-size: 40px; /* rojo sobre negro rinde poco en un proyector: no puede ser lo más chico de la pantalla */
   font-weight: 800;
   letter-spacing: 0.12em;
   color: var(--rojo);

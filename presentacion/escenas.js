@@ -65,7 +65,10 @@ const LINEA_CIERRE = { n: '13', quien: 'Marta', texto: '…Mire, mejor llamo yo 
 
 // Quien llama es siempre «Número desconocido», en la apertura y en el cierre: que era un falso banco lo entiende
 // el público, no se anuncia.
-function escenaLlamada({ conAviso }) {
+// La apertura espera un clic en negro antes de sonar. El cierre arranca solo al llegar desde la pantalla anterior:
+// quien habla dice su frase sobre esa pantalla y el mismo clic que la pasa hace sonar el teléfono.
+function escenaLlamada({ conAviso, arrancaSola = false }) {
+  const pasoQueArranca = arrancaSola ? 0 : 1;
   let corrida = null;
   let ocupada = false;
   let banco, marta, cajaBanco, cajaMarta, subtitulo, reloj, detector;
@@ -132,9 +135,9 @@ function escenaLlamada({ conAviso }) {
     ocupada = true;
     // La apertura se toma su tiempo: silencio y dos timbres. El cierre repite una llamada que el público ya vio,
     // así que entra antes, suena una vez y el aviso llega a poco más de un segundo de la frase, que es lo que
-    // tarda el detector.
+    // tarda el detector. Su silencio es el único negro entre la pantalla anterior y el timbre.
     const t = conAviso
-      ? { silencio: 1, timbres: 1, suena: 2.4, antesDelAviso: 1.5, aviso: 5 }
+      ? { silencio: 1.5, timbres: 1, suena: 2.4, antesDelAviso: 1.5, aviso: 5 }
       : { silencio: 2.2, timbres: 2, suena: 3.6 }; // el tono del iPhone dura 3,3 s: entra entero
     await c.esperar(t.silencio);
     if (c.cancelada) return;
@@ -213,7 +216,7 @@ function escenaLlamada({ conAviso }) {
   }
 
   return {
-    pasos: 2,
+    pasos: pasoQueArranca + 1,
     preparar(el) {
       uno = el.classList.contains('uno');
       cajaBanco = el.querySelector('.tel-izq');
@@ -230,7 +233,7 @@ function escenaLlamada({ conAviso }) {
     },
     alPaso(p, direccion) {
       cancelar();
-      if (p === 1 && direccion === 'adelante') {
+      if (p === pasoQueArranca && direccion === 'adelante') {
         corrida = new Corrida();
         correr(corrida);
       }
@@ -242,7 +245,7 @@ function escenaLlamada({ conAviso }) {
 }
 
 ESCENAS.apertura = escenaLlamada({ conAviso: false });
-ESCENAS.cierre = escenaLlamada({ conAviso: true });
+ESCENAS.cierre = escenaLlamada({ conAviso: true, arrancaSola: true });
 
 // ---------- La inmersión: de la llamada al procesador y al modelo ----------
 

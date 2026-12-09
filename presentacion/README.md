@@ -25,6 +25,10 @@ No necesita internet ni servidor. Al abrir, una tecla cualquiera habilita el son
 Mientras suena la llamada, `→` no hace nada: así un clic de más no la corta. Dos avances
 en menos de 0,3 s cuentan como uno, por si el clicker manda un doble clic.
 
+La llamada de la apertura espera un clic en negro. La del cierre no: arranca sola al pasar «Sentamos las bases»,
+así que la frase que la presenta se dice antes de ese clic. Para volver a escucharla, `7`; si se llega con `←` o
+recargando la página, queda en negro y no suena.
+
 Para ensayar sin escuchar la llamada entera: mientras suena, al mover el mouse aparece abajo a la derecha el botón
 «Saltear la llamada», que la corta y pasa a lo que sigue. Si el mouse no se mueve, no se ve.
 
