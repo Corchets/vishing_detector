@@ -2076,9 +2076,9 @@ body.con-audio.con-mouse #saltear { opacity: 1; pointer-events: auto; }
   z-index: 95;
 }
 
-/* Un subrayado de marcador, neutro: el rojo queda para el aviso. */
+/* Un subrayado de marcador en ámbar, el color de la sospecha: el rojo queda para el aviso. */
 #prompt .resaltar {
-  background-image: linear-gradient(rgba(245, 245, 247, 0.34), rgba(245, 245, 247, 0.34));
+  background-image: linear-gradient(rgba(255, 159, 10, 0.85), rgba(255, 159, 10, 0.85));
   background-repeat: no-repeat;
   background-position: 0 92%;
   background-size: 0% 0.3em;
