@@ -555,22 +555,22 @@ ESCENAS.inmersion = (() => {
         tl.to(s.pies.dentro, { opacity: 1, duration: 0.65 }, `${inicio}+=0.65`);
       }
       if (p === 3) {
-        tl.to(s.pies.dentro, { opacity: 0, duration: 0.34 }, inicio);
+        tl.to(s.pies.dentro, { opacity: 0, duration: 0.25 }, inicio);
 
         // El zoom toma como eje el A17 Pro del despiece y lleva ese punto al encapsulado.
         tl.set(s.camara, { transformOrigin: s.origenChip }, inicio);
         if (movimiento) {
-          tl.to(s.camara, { ...s.hastaDie, scale: 6.4, duration: 1.18, ease: 'power2.inOut' }, inicio);
+          tl.to(s.camara, { ...s.hastaDie, scale: 6.4, duration: 0.87, ease: 'power2.inOut' }, inicio);
           tl.fromTo(s.die, { rotationX: 44, rotationZ: -39, scale: 0.42 },
-            { ...s.planoCpu, duration: 1.3, ease: 'power3.out', immediateRender: false }, `${inicio}+=0.62`);
+            { ...s.planoCpu, duration: 0.96, ease: 'power3.out', immediateRender: false }, `${inicio}+=0.46`);
         }
-        tl.to(s.camara, { opacity: 0, duration: 0.58 }, `${inicio}+=0.62`);
-        tl.to(s.vistaChip, { autoAlpha: 1, duration: 0.55 }, `${inicio}+=0.63`);
-        tl.to(s.chipRotulo, { autoAlpha: 1, duration: 0.58 }, `${inicio}+=1.04`);
-        tl.to(s.pies.chip, { opacity: 1, duration: 0.55 }, `${inicio}+=1.15`);
-        tl.to(s.die, { '--foco': 1, duration: 0.6 }, `${inicio}+=1.26`);
-        tl.to(s.cpu, { '--luz': 1, duration: 0.6 }, `${inicio}+=1.26`);
-        tl.to(s.llCpu, { autoAlpha: 1, duration: 0.55 }, `${inicio}+=1.35`);
+        tl.to(s.camara, { opacity: 0, duration: 0.43 }, `${inicio}+=0.46`);
+        tl.to(s.vistaChip, { autoAlpha: 1, duration: 0.41 }, `${inicio}+=0.46`);
+        tl.to(s.chipRotulo, { autoAlpha: 1, duration: 0.43 }, `${inicio}+=0.77`);
+        tl.to(s.pies.chip, { opacity: 1, duration: 0.41 }, `${inicio}+=0.85`);
+        tl.to(s.die, { '--foco': 1, duration: 0.44 }, `${inicio}+=0.93`);
+        tl.to(s.cpu, { '--luz': 1, duration: 0.44 }, `${inicio}+=0.93`);
+        tl.to(s.llCpu, { autoAlpha: 1, duration: 0.41 }, `${inicio}+=0.99`);
       }
       if (p === 4) {
         luz(1);
