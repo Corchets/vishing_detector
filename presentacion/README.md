@@ -43,10 +43,11 @@ La dirección guarda la escena y el paso (`index.html#inmersion/3`): al recargar
 
 ## Las voces
 
-`audio/llamada/01.mp3` a `13.mp3`, una línea por archivo, en el orden del guion. Las actuales son
-provisorias, hechas con las voces de macOS (Grandma y Reed, en español de México). Para cambiarlas por las de
-ElevenLabs, alcanza con reemplazar los archivos con el mismo nombre: los subtítulos se sincronizan solos con la
-duración de cada uno.
+`audio/llamada/01.mp3` a `13.mp3`, una línea por archivo, en el orden del guion. Son de ElevenLabs: dos voces
+diseñadas para la defensa (Marta, una mujer de unos 80 años, y quien llama, con acento del norte argentino),
+generadas frase por frase con Text to Speech sobre el texto exacto de `LINEAS`. No se cambió ninguna palabra: los
+subtítulos y el anexo B del guion dependen de ese texto. Para reemplazar una voz, alcanza con reemplazar el archivo
+con el mismo nombre: los subtítulos se sincronizan solos con la duración de cada uno.
 
 En la inmersión (clics 4 y 5), las líneas 01 a 04 aparecen en la conversación que lee el modelo, en silencio: ahí
 habla el orador, y la llamada ya se escuchó en la apertura y vuelve en el cierre. Con `index.html?voces` además
