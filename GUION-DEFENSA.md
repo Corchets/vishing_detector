@@ -14,7 +14,7 @@ Versión del 2026-12-08. Unos 20 minutos, con los cuatro hablando.
 | 3 | Cómo te estafan | B | 2:35 |
 | 4 | La idea | C | 3:30 |
 | 5 | Cómo llegamos y qué logramos | D | 3:30 |
-| 6 | Desafíos y próximos pasos | B | 3:30 |
+| 6 | Desafíos y próximos pasos | B | 3:10 |
 | 7 | Cierre | Audio y Mateo | 0:45 |
 | | **Total** | | **unos 15 minutos y medio de voz y audio; con pausas, animaciones y cambios de orador, unos 18** |
 
@@ -43,7 +43,7 @@ quien habla. Subtítulos grandes.]*
 
 *[Tono de llamada cortada. Negro, dos segundos.]*
 
-**Mateo:** Una llamada como esta recibió mi abuela. Y en la Argentina se denuncian estafas así todos los días.
+**Mateo:** Una llamada como esta recibió mi abuela. Y todos los días, miles de personas reciben otras parecidas.
 
 ---
 
@@ -235,12 +235,12 @@ pago. Eso es lo que aporta la inteligencia artificial: no se queda con una palab
 ## 6. Desafíos y próximos pasos
 
 *[`equivoca` · «Dónde se equivoca» · «Llamadas de empresas: te llaman sin que lo esperes, te ofrecen algo, te piden
-confirmar datos.» Después: «Llamadas reales de la empresa: aviso en la mitad.»]*
+confirmar datos.» Después: «En las llamadas reales de la empresa, avisó en la mitad.»]*
 
 Cuando miramos en qué llamadas legítimas avisa de más, aparecen sobre todo las de empresas que te ofrecen algo o te
-piden confirmar datos. Por la forma, el detector las confunde con una estafa. Con las llamadas reales de la empresa de
-telecomunicaciones pasó lo mismo: avisó en la mitad. Ese es el desafío que queda: avisar menos en esas llamadas sin
-dejar pasar las estafas.
+piden confirmar datos, como las llamadas reales de la empresa de telecomunicaciones: ahí avisó en la mitad. Por la
+forma, el detector las confunde con una estafa. Ese es el desafío que queda: avisar menos en esas llamadas sin dejar
+pasar las estafas.
 
 *[`dentro` · «Todo dentro del teléfono.» Después: «Sin servidor ajeno · Sin depender de internet · Sin costo por
 consulta».]*
@@ -255,8 +255,8 @@ cientos de miles de millones».]*
 
 Una de las principales diferencias con los modelos más grandes es la cantidad de parámetros. Los parámetros son,
 básicamente, lo que el modelo aprendió: cuantos más tiene, más matices entiende, pero más memoria y procesamiento
-necesita. El nuestro tiene ocho mil millones; los más grandes, cientos de miles de millones. Y se nota: probamos uno grande en la nube con las mismas instrucciones y, comparado con
-nuestra versión anterior, avisó antes y con la mitad de falsas alarmas. Ese es el precio de la privacidad, y aun así lo elegimos.
+necesita. El nuestro tiene ocho mil millones; los más grandes, cientos de miles de millones. Y se nota: probamos uno grande en la nube con las
+mismas instrucciones, y avisó antes y con la mitad de falsas alarmas. Ese es el precio de la privacidad, y aun así lo elegimos.
 
 *[`sigue` · «Lo que sigue.»]*
 
@@ -270,15 +270,12 @@ El primero es entrenarlo. Hoy el modelo trabaja solo con instrucciones. Entrenar
 marcadas como estafa o como legítima, para que aprenda a distinguirlas. Sin embargo, conseguir esa cantidad de llamadas reales en español, de forma pública, no es nada
 fácil.
 
-*[`mas-telefonos` · «Segundo paso» · «Que llegue a más gente.» · «01 Aprovechar mejor el hardware» · «02 Un modelo
-más chico».]*
+*[`mas-telefonos` · «Segundo paso» · «Que llegue a más gente.» · «Un modelo más chico, entrenado para esta única
+tarea.»]*
 
-El segundo es que llegue a la mayor cantidad de gente. Hoy necesita un celular de gama alta, y hay dos caminos para
-intentar bajar ese requisito. Uno es aprovechar mejor el hardware: en el teléfono de gama media que probamos, el modelo corrió
-solo en el procesador principal, y en el iPhone la parte gráfica lo hizo dos veces y media más rápido. Usar esa parte,
-o el chip de inteligencia artificial que traen algunos teléfonos, no cambia el modelo ni las instrucciones. El
-otro es hacer el mismo entrenamiento con un modelo aún más chico: si aprende de las respuestas de un modelo más
-grande, podría acercarse a él en esta única tarea.
+El segundo es que llegue a la mayor cantidad de gente. Hoy necesita un celular de gama alta. Para bajar ese requisito,
+el mismo entrenamiento se puede hacer con un modelo aún más chico: si aprende de las respuestas de uno más grande,
+podría acercarse a él en esta única tarea y entrar en teléfonos más baratos.
 
 *[`bases` · «Sentamos las bases.»]*
 
@@ -358,7 +355,7 @@ Para responder si el jurado pregunta de dónde sale algo que se dijo. Las seccio
 
 | Lo que se dice | Dato | Fuente |
 |---|---|---|
-| En la Argentina se denuncian estafas así todos los días | La UFECI recibió 34.468 reportes en 2024, unos 94 por día; 5.509 fueron ataques a cuentas de WhatsApp, que en general empiezan con un llamado | [UFECI, informe 2024](https://www.mpf.gob.ar/ufeci/files/2025/06/UFECI_informe_anual_2024-1.pdf), secciones 4.2 y 4.3 |
+| Todos los días, miles de personas reciben llamadas parecidas | La UFECI recibió 34.468 reportes en 2024, unos 94 por día; 5.509 fueron ataques a cuentas de WhatsApp, que en general empiezan con un llamado | [UFECI, informe 2024](https://www.mpf.gob.ar/ufeci/files/2025/06/UFECI_informe_anual_2024-1.pdf), secciones 4.2 y 4.3 |
 | Vishing, la estafa por teléfono | *Voice phishing* | Resumen y sección 3.1 |
 | Las modalidades y quién las advierte | BCRA, Ministerio Público Fiscal, Gobierno de la Nación, Banco Galicia | Sección 3.2 |
 | Cuando cortás, la conversación se borra | La transcripción se descarta al terminar la llamada; el audio no se graba | Tabla 4.3 |
@@ -379,12 +376,9 @@ Para responder si el jurado pregunta de dónde sale algo que se dijo. Las seccio
 | Contras de un modelo por internet | La transcripción sale del teléfono, depende de la red, cada consulta cuesta | Tabla 4.5 |
 | Ocho mil millones de parámetros | Gemma 4 E4B: 8000 millones en total, unos 4500 millones efectivos | Sección 5.3 |
 | Cientos de miles de millones | DeepSeek-V3: 671 mil millones | Su informe técnico |
-| Uno grande en la nube: antes y con la mitad de falsas alarmas que nuestra versión anterior | Gemini 3.8 Flash contra Gemma 4 E2B, con el mismo prompt: 10 contra 21 de 75 legítimas | Sección 8.10 |
+| Uno grande en la nube: antes y con la mitad de falsas alarmas | Gemini 3.8 Flash contra Gemma 4 E2B, con el mismo prompt: 10 contra 21 de 75 legítimas | Sección 8.10 |
 | Hoy necesita uno de gama alta | En el Samsung Galaxy A56, ni E2B respondió a tiempo (2,85 s de mediana) | Secciones 8.8 y 11.5 |
 | Entrenarlo | Ajuste fino con QLoRA, propuesto y sin probar; Unsloth documenta LoRA para Gemma 4 E2B y E4B y la exportación al formato del teléfono | Sección 11.2; [Unsloth](https://unsloth.ai/docs/models/gemma-4/train) |
-| En el de gama media, solo en el procesador principal | En el A56, el modelo corrió solo en la CPU | Sección 11.5 |
-| La parte gráfica, dos veces y media más rápido | En el iPhone, la GPU aceleró la consulta unas 2,5 veces respecto de la CPU | Secciones 5.4 y 11.5 |
-| La parte gráfica o el chip de IA no cambian el modelo | LiteRT-LM, el motor de Google, usa la GPU y la NPU en Android y ofrece Gemma 4 E4B | Sección 11.5 |
 | Un modelo más chico que aprende de uno más grande | El mismo ajuste fino en un modelo más chico, con las respuestas de E4B o del modelo remoto como ejemplos | Sección 11.5 |
 | El aviso, unos tres segundos después de la frase 4 | Primer aviso de una llamada en el iPhone: de 2,6 a 3 s | Sección 9.5 |
 
@@ -416,6 +410,10 @@ le cuesta.
 se juzga según el tipo de llamada en que aparece.
 
 **¿El modelo en la nube se comparó con el que usan ahora?** No: con Gemma 4 E2B, el anterior. Con E4B no se repitió.
+
+**¿Y aprovechar mejor el hardware?** En el iPhone ya usa la parte gráfica. El paso siguiente sería el chip de
+inteligencia artificial o el motor que trae cada sistema, pero depende de cada procesador y está sobre todo en los
+teléfonos más caros, justo lo contrario de llegar a más gente (sección 11.5).
 
 **¿Y comprimirlo más?** Es otra opción, pero no sabemos si funciona. Ya usa unos 4 bits por valor en lugar de 16, y
 comprimirlo más puede hacerlo avisar peor, sobre todo porque muchas respuestas quedan cerca del umbral (sección 11.5).
