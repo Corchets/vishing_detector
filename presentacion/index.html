@@ -63,52 +63,7 @@
 
   <section class="escena" id="especialista">
     <div class="centro">
-      <svg class="escucha" viewBox="0 0 1080 620" role="img" aria-label="Una presencia atenta acompaña a la persona durante la llamada.">
-        <defs>
-          <linearGradient id="escucha-marco" x2="0.84" y2="1">
-            <stop stop-color="#a2a2a9"/><stop offset="0.48" stop-color="#49494e"/><stop offset="1" stop-color="#6e6e73"/>
-          </linearGradient>
-          <linearGradient id="escucha-pantalla" x2="0.7" y2="1">
-            <stop stop-color="#222225"/><stop offset="0.78" stop-color="#070708"/>
-          </linearGradient>
-          <radialGradient id="escucha-avatar" cx="0.4" cy="0.26" r="0.82">
-            <stop stop-color="#3a3a40"/><stop offset="1" stop-color="#151518"/>
-          </radialGradient>
-          <linearGradient id="escucha-senal">
-            <stop stop-color="#86868b" stop-opacity="0.32"/><stop offset="0.4" stop-color="#f5f5f7"/>
-            <stop offset="0.84" stop-color="#ffc57d"/><stop offset="1" stop-color="var(--ambar)" stop-opacity="0.48"/>
-          </linearGradient>
-          <radialGradient id="escucha-luz">
-            <stop stop-color="var(--ambar)" stop-opacity="0.17"/><stop offset="1" stop-color="var(--ambar)" stop-opacity="0"/>
-          </radialGradient>
-        </defs>
-        <g class="escucha-telefono">
-          <rect x="104" y="74" width="268" height="472" rx="52" fill="#080809" stroke="url(#escucha-marco)" stroke-width="3"/>
-          <rect x="115" y="85" width="246" height="450" rx="42" fill="url(#escucha-pantalla)" stroke="#333336"/>
-          <rect x="200" y="104" width="76" height="12" rx="6" fill="#080809" stroke="#38383b"/>
-          <circle cx="238" cy="251" r="73" fill="url(#escucha-avatar)" stroke="#505055"/>
-          <g fill="#d1d1d6">
-            <circle cx="238" cy="232" r="21"/>
-            <path d="M196 287a42 34 0 0 1 84 0Z" opacity=".8"/>
-          </g>
-          <circle cx="238" cy="409" r="37" fill="#242427" stroke="#616166"/>
-          <path transform="translate(220 391) scale(1.5)" fill="#f5f5f7"
-            d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/>
-          <path d="M204 514h68" stroke="#57575c" stroke-width="4" stroke-linecap="round"/>
-        </g>
-        <path class="escucha-onda" d="M372 310h338M401 306v8m13-15v22m13-37v52m13-64v76m13-61v46m13-30v14m13-35v56m13-86v116m13-143v170m13-115v60m13-44v28m13-59v90m13-74v58m13-36v14m13-35v56m13-76v96m13-66v36m13-59v82m13-56v30m13-22v14m13-19v24m13-17v10"
-          fill="none" stroke="url(#escucha-senal)" stroke-width="5" stroke-linecap="round"/>
-        <g class="escucha-presencia">
-          <circle cx="826" cy="310" r="179" fill="url(#escucha-luz)"/>
-          <g class="escucha-anillos" fill="none" stroke="var(--ambar)">
-            <circle cx="826" cy="310" r="159" stroke-opacity=".29" stroke-width="1.5"/>
-            <circle cx="826" cy="310" r="126" stroke-opacity=".55" stroke-width="2"/>
-          </g>
-          <circle cx="826" cy="310" r="93" fill="#151008" stroke="#ad7638" stroke-width="2"/>
-          <path transform="translate(766 250) scale(5)" d="M6 8.5a5.5 5.5 0 0 1 11 0c0 3-3 4.2-3.8 6.4-.5 1.2-.5 2.5-1.2 3.6a3.5 3.5 0 0 1-6.5-1.8M9 8.5a2.5 2.5 0 1 1 4.1 1.9c-1 .8-2.1 1.7-2.1 3.1"
-            fill="none" stroke="#ffc57d" stroke-width="1.45" stroke-linecap="round"/>
-        </g>
-      </svg>
+      <div class="escucha" data-paso="0" data-anim="zoom" aria-hidden="true"><i></i></div>
     </div>
   </section>
 

@@ -88,7 +88,7 @@ error». [→] Y ahora se suma la inteligencia artificial: con unos segundos de 
 
 Y no les pasa solo a los mayores: le puede pasar a cualquiera. Te llaman cuando no lo esperás, te ponen nervioso y tenés que decidir en el momento, mientras del otro lado te siguen hablando.
 
-*[`especialista` · Un teléfono en llamada y su onda de voz, que llega a un oído ámbar rodeado de anillos que laten.]*
+*[`especialista` · Un punto que late, solo.]*
 
 Ahora imaginen que cada vez que atienden un número desconocido, tienen al lado un especialista en detectar estafas que escucha la llamada con ustedes. No se mete en nada más y no se acuerda de nada después. Solo está atento a una cosa: si esto se parece a una estafa. Y si se parece, les avisa.
 

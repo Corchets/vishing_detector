@@ -264,23 +264,28 @@ body.sin-cursor { cursor: none; }
 }
 
 .escucha {
-  display: block;
-  width: 1320px;
+  display: grid;
+  width: 226px;
+  height: 226px;
+  place-items: center;
+  position: relative;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .escucha-activa .escucha-anillos circle {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: escucha-latido 3.8s ease-in-out infinite;
-  }
-
-  .escucha-activa .escucha-anillos circle:last-child { animation-delay: -0.55s; }
+.escucha::before, .escucha::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid #363639;
+  border-radius: 50%;
 }
 
-@keyframes escucha-latido {
-  0%, 100% { transform: scale(1); opacity: 1; }
-  55% { transform: scale(1.075); opacity: 0.57; }
+.escucha::after { inset: 37px; border-color: #5b5b60; }
+
+.escucha i {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--texto);
 }
 
 .lista-izq {

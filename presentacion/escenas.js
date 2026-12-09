@@ -608,20 +608,6 @@ ESCENAS.inmersion = (() => {
 
 const duracionVisual = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0.2 : 1;
 
-ESCENAS.especialista = {
-  paso(tl, p, inicio, el) {
-    tl.fromTo(el.querySelector('.escucha-telefono'), { opacity: 0 },
-      { opacity: 1, duration: 0.72 * duracionVisual, ease: 'power2.out' }, inicio);
-    tl.fromTo(el.querySelector('.escucha-onda'),
-      { opacity: 0, scaleY: duracionVisual === 1 ? 0.24 : 1, transformOrigin: 'center' },
-      { opacity: 1, scaleY: 1, duration: 0.82 * duracionVisual, ease: 'power2.out' }, `${inicio}+=${0.28 * duracionVisual}`);
-    tl.fromTo(el.querySelector('.escucha-presencia'), { opacity: 0 },
-      { opacity: 1, duration: 0.86 * duracionVisual, ease: 'power2.out' }, `${inicio}+=${0.53 * duracionVisual}`);
-  },
-  alEntrar({ el }) { el.classList.add('escucha-activa'); },
-  alSalir({ el }) { el.classList.remove('escucha-activa'); },
-};
-
 ESCENAS.chat = {
   paso(tl, p, inicio, el) {
     const turnos = el.querySelectorAll('.transcripcion-visual-turno');

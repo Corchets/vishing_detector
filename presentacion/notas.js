@@ -115,7 +115,7 @@ const NOTAS = {
  },
  "especialista": {
   "bloque": "3. Cómo te estafan",
-  "pantalla": "Un teléfono en llamada y su onda de voz, que llega a un oído ámbar rodeado de anillos que laten.",
+  "pantalla": "Un punto que late, solo.",
   "pasos": [
    [
     {
