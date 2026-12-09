@@ -110,7 +110,8 @@ Para que esa ayuda sirva, tiene que cumplir tres cosas.
 *[`ia-celular` · «Vishing Detector» y, debajo, «Una inteligencia artificial dentro del celular».]*
 
 Nosotros desarrollamos ese especialista. Se llama Vishing Detector: una inteligencia artificial que funciona dentro
-de tu celular. La conversación nunca sale de ahí, y cuando cortás, se borra.
+de tu celular. La conversación nunca sale de ahí, y cuando cortás, se borra, respetando tu privacidad al
+100 %.
 
 *[`chat` · «Más que un chat.» · «Lee la conversación mientras ocurre.» A la derecha, arriba, un chat: una pregunta y
 una respuesta que se escribe. Debajo, una conversación que llega turno por turno; el último se vuelve ámbar.]*
@@ -123,25 +124,25 @@ quién lo dijo («¿Hola?», «Buenas tardes, ¿hablo con la señora Marta Ruiz?
 procesador, el modelo leyendo la llamada y el aviso.]*
 
 El sistema hace tres cosas. Primero, escucha: *(sin clic, del otro lado del teléfono sale el texto)* un reconocedor de voz
-pasa a texto lo que dice cada uno.
+pasa a texto lo que dice cada uno. Usamos el modelo Parakeet, de NVIDIA.
 
 [→] *(El teléfono se abre en capas: «Todo pasa dentro del teléfono». Enseguida, sin clic, el procesador del iPhone: la
-CPU corre el reconocedor.)*
+CPU corre el reconocedor.)* Y todo esto pasa adentro del teléfono, en su procesador: el ASR corre en la CPU.
 
-[→] Después, lee: *(la GPU corre el modelo)* cada vez que quien llama termina de hablar, el modelo lee toda la
-conversación hasta ese momento y responde con un solo número, entre cero y uno: qué tan probable es que sea una estafa.
+[→] Después, lee: *(la GPU corre el modelo)* en la GPU corre un modelo de lenguaje que, cada vez que quien llama
+termina de hablar, lee toda la conversación hasta ese momento y responde con un solo número, entre cero y uno, que significa qué tan probable es que sea una estafa.
 Con la llamada del principio pasa esto.
 
 [→] *(Aparecen «¿Hola?» y «Buenas tardes, ¿hablo con la señora Marta Ruiz?» en la conversación, sin sonido. El
 medidor marca 0,1.)* 0,1. Que sepan su nombre todavía no dice nada.
 
 [→] *(Aparecen «Sí, ¿quién habla?» y «La llamo del banco. Hubo un problema con su cuenta y necesito confirmar unos
-datos con usted». El medidor pasa el umbral y se resaltan las tres partes de la frase.)* 0,6. En una sola frase aparece el
-patrón de las advertencias: alguien que dice ser del banco, un problema que preocupa y un pedido de datos.
+datos con usted». El medidor pasa el umbral y se resaltan las tres partes de la frase.)* Pero con la frase siguiente, el
+riesgo sube a 0,6: se presenta como el banco, plantea un problema y pide datos. Es el abc de una estafa.
 
 [→] Y por último, avisa: si ese número llega a 0,3, aparece el aviso. *(Sin clic, el aviso pasa a verse grande: anexo
-A.)* Esto es lo que ve la persona: el motivo y qué conviene hacer, que es cortar y
-llamar uno mismo al número oficial. El aviso no corta la llamada: solo sugiere verificar.
+A.)* Esto es lo que ve la persona: el motivo y qué conviene hacer. El aviso no corta la
+llamada: solo lo sugiere.
 
 *[`prompt` · «Parte de la instrucción que lee en cada consulta» y tres fragmentos textuales, de a uno:
 «Una estafa telefónica suele armarse así: quien llama se presenta como alguien de confianza (…), plantea algo que
@@ -151,23 +152,26 @@ tomar sus cuentas» ·
 «Una llamada legítima también puede pedir el nombre, el DNI, (…) avisar un problema u ofrecer un producto. Eso solo no
 la vuelve una estafa».]*
 
-Para saber qué buscar, en cada consulta el modelo lee una instrucción que escribimos a partir de las advertencias
-oficiales. Le explica cómo se arma una estafa: quien llama se presenta como alguien de confianza, plantea algo que
-preocupa o apura, y va llevando a la persona a entregar algo para robarle plata o tomar sus cuentas. [→] Le suma los
-consejos de siempre, como no dictarle un código a quien te llamó, [→] pero además le aclara lo que no alcanza para sospechar: una llamada legítima también puede pedir tu nombre, avisarte de un problema u ofrecerte algo.
+¿Y cómo sabe qué buscar? En cada consulta, el modelo lee una instrucción fija, lo que se llama el system prompt. La
+escribimos nosotros, a partir de las advertencias oficiales. Primero, le explica al modelo cómo se arma una estafa:
+alguien que se hace pasar por alguien de confianza, algo que preocupa o apura, y un pedido para quedarse con tu plata
+o tus datos. [→] Después, le suma los consejos de siempre: a quien te llamó no se le dicta un código. [→] Y por último, le
+aclara lo que no alcanza para sospechar: una llamada legítima también puede pedir tu nombre, avisarte de un problema u
+ofrecerte algo.
 
 *[`agendados` · «Solo números que no tenés agendados.» Tres filas: arriba, «+54 11 •••• 4821», con el detector
 escuchando; debajo, «Mamá» y «Llamás vos al banco», con el detector apagado.]*
 
-El detector se activa solo cuando te llama un número que no tenés agendado. *(Sin clic, aparece el número desconocido,
-con el detector escuchando.)* [→] Si llamás vos al banco, o te llama alguien de tus contactos, no hace nada. Por dos razones: una llamada de un contacto casi nunca es una estafa, así que nos
-ahorramos molestias de avisos falsos; y no tiene sentido gastar batería en llamadas que no lo necesitan.
+Y para no avisar de más, el detector se activa solo cuando te llama un número que no tenés agendado. *(Sin clic,
+aparece el número desconocido, con el detector escuchando.)* [→] Si llamás vos al banco, o te llama alguien de tus
+contactos, no se prende: cuando uno llama, es normal que le pidan datos, y una llamada de un contacto casi nunca es
+una estafa. Analizar esas llamadas solo sumaría falsas alarmas y gastaría recursos, como la batería.
 
 *[`funcion` · «Una función del teléfono, no una app.»]*
 
-Y lo pensamos como una función del teléfono, no como una aplicación: Android e iOS no les dan a las aplicaciones
-acceso al audio de una llamada, y una protección así tiene que venir con el teléfono, no depender de que alguien
-pague por una app.
+Y lo pensamos como una función del teléfono, no como una app: Android e iOS no dejan escuchar el audio de una llamada
+a nada que no venga de fábrica. Por eso una protección así tiene que venir con el teléfono, y no depender de que
+alguien pague por ella.
 
 Llegar a que esto funcione, y que entre en un celular, no fue fácil.
 
@@ -326,7 +330,7 @@ Lo que muestra el teléfono de Marta en el bloque 4 y en el cierre:
 >
 > **Cortá y llamá vos al número oficial.**
 
-En la versión grande del bloque 4, debajo: «El aviso no corta la llamada: solo sugiere verificar».
+En la versión grande del bloque 4, debajo: «El aviso no corta la llamada: solo sugiere qué hacer».
 
 - El motivo es el que escribió el detector con esta llamada (anexo B), sin cambios.
 - «Cortá y llamá vos al número oficial» es una línea fija de diseño, igual para cualquier estafa. El prototipo no la
@@ -419,6 +423,10 @@ le cuesta.
 se juzga según el tipo de llamada en que aparece.
 
 **¿El modelo en la nube se comparó con el que usan ahora?** No: con Gemma 4 E2B, el anterior. Con E4B no se repitió.
+
+**¿Qué reconocedor usan y cómo sabe cuándo termina una frase?** Parakeet, de NVIDIA, que corre en el teléfono. La
+frase se corta después de 0,8 s de silencio, y antes de transcribir un filtro, Silero, descarta lo que no es voz para
+que no transcriba ruido (sección 5.2).
 
 **¿Y aprovechar mejor el hardware?** En el iPhone ya usa la parte gráfica. El paso siguiente sería el chip de
 inteligencia artificial o el motor que trae cada sistema, pero depende de cada procesador y está sobre todo en los
