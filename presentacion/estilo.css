@@ -1712,3 +1712,75 @@ body.sin-cursor { cursor: none; }
 .llamada.uno .linea-chat .quien { margin-bottom: 12px; font-size: 22px; }
 .llamada.uno .linea-chat .texto { font-size: 46px; }
 .llamada.uno .linea-chat.de-marta .quien { color: #c7c7cc; }
+
+/* ---------- Modo ensayo (index.html?ensayo): el guion al lado de cada pantalla ---------- */
+
+body.ensayo #escenario { left: calc((100% - 640px) / 2); }
+
+#ensayo {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 640px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 26px 30px;
+  overflow-y: auto;
+  background: #111113;
+  border-left: 1px solid #2c2c2e;
+  color: #f5f5f7;
+  font: 500 22px/1.42 "Inter", system-ui, sans-serif;
+  z-index: 90;
+}
+
+#ensayo .ens-cabecera {
+  display: flex;
+  justify-content: space-between;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #86868b;
+  font-variant-numeric: tabular-nums;
+}
+
+#ensayo .ens-reloj { color: #f5f5f7; font-size: 20px; }
+#ensayo .ens-bloque { font-size: 16px; color: #86868b; line-height: 1.4; }
+#ensayo .ens-ahora { flex: 1; }
+#ensayo .ens-ahora p { margin: 0 0 16px; }
+#ensayo .ens-texto { font-size: 27px; line-height: 1.38; }
+
+#ensayo .ens-orador {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--c);
+}
+
+#ensayo .ens-nota { color: #8e8e93; font-style: italic; font-size: 20px; }
+#ensayo .ens-aviso { color: #ff453a; font-size: 18px; }
+
+#ensayo .ens-proximo {
+  padding-top: 18px;
+  border-top: 1px solid #2c2c2e;
+  font-size: 19px;
+  color: #c7c7cc;
+}
+
+#ensayo .ens-titulo, #ensayo .ens-marca {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #86868b;
+}
+
+#ensayo .ens-pie { font-size: 14px; color: #636366; }
+#ensayo .ens-pie a { color: #86868b; }
+

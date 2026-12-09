@@ -25,6 +25,17 @@ Mientras suena la llamada, `→` no hace nada: así un clic de más no la corta.
 
 La dirección guarda la escena y el paso (`index.html#inmersion/3`): al recargar, vuelve ahí.
 
+## Para ensayar
+
+- **Modo ensayo:** `index.html?ensayo` muestra, al lado de cada pantalla, quién habla, qué dice en ese paso y qué
+  hace el próximo clic, con un reloj que arranca con la primera tecla. Se abre con
+  `open -a "Google Chrome" "file://$PWD/presentacion/index.html?ensayo"`.
+- **Hoja por orador:** `guion.html` muestra el guion entero o el de cada uno (Mateo, Luciano, Ignacio, Evaristo),
+  con cada clic marcado y la última frase del anterior. Imprimir guarda el PDF de cada uno.
+- **De dónde sale el texto:** de `GUION-DEFENSA.md`, en la raíz. `notas.py` lo lee y arma `notas.js`; si el guion
+  cambia, se vuelve a correr `python3 presentacion/notas.py`. En el guion, `[→]` es un clic dentro de la escena: si
+  la cantidad de pasos no coincide con la de la presentación, el modo ensayo lo avisa en rojo.
+
 ## Las voces
 
 `audio/llamada/01.mp3` a `13.mp3`, una línea por archivo, en el orden del guion. Las actuales son

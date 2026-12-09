@@ -8,7 +8,8 @@ let ESCALA = 1;
 const escenario = document.getElementById('escenario');
 
 function ajustarEscala() {
-  ESCALA = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+  // En el modo ensayo, el panel del guion ocupa la derecha (ensayo.js).
+  ESCALA = Math.min((window.innerWidth - (window.ANCHO_PANEL || 0)) / 1920, window.innerHeight / 1080);
   escenario.style.transform = `scale(${ESCALA})`;
 }
 ajustarEscala();

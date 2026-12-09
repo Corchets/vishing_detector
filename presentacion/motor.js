@@ -85,6 +85,7 @@ function actualizar() {
   const esc = escenas[estado.i];
   history.replaceState(null, '', `#${esc.id}/${estado.paso}`);
   hud.textContent = `${estado.i + 1}/${escenas.length} · ${esc.id} · paso ${estado.paso + 1}/${esc.pasos}`;
+  if (typeof Ensayo !== 'undefined' && Ensayo) Ensayo.mostrar(esc.id, estado.paso, escenas, estado.i);
 }
 
 let temporizadorCursor = null;
