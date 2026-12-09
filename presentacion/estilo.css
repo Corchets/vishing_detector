@@ -330,11 +330,6 @@ body.sin-cursor { cursor: none; }
 
 #exigencias .requisitos { width: 1608px; }
 #mas-telefonos .frase { font-size: 124px; }
-#mas-telefonos .requisitos { margin-top: 66px; }
-#mas-telefonos .fila-numerada {
-  padding-block: 34px;
-  font-size: 72px;
-}
 
 #ia-celular .dos-columnas, #dentro .dos-columnas {
   grid-template-columns: 1120px 1fr;
@@ -423,7 +418,7 @@ body.sin-cursor { cursor: none; }
 .transcripcion-visual i:last-child { width: 61%; }
 .transcripcion-visual > div:last-child i { background: #d1d1d6; }
 
-#prompt .pagina, #equivoca .pagina, #entrenarlo .pagina {
+#prompt .pagina, #equivoca .pagina, #entrenarlo .pagina, #mas-telefonos .pagina {
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -457,7 +452,7 @@ body.sin-cursor { cursor: none; }
 #otra-mitad .frase { margin-top: 30px; font-size: 152px; }
 
 #equivoca .frase { font-size: 150px; }
-#equivoca .sub, #entrenarlo .sub {
+#equivoca .sub, #entrenarlo .sub, #mas-telefonos .sub {
   max-width: 1530px;
   margin-top: 68px;
   padding-top: 34px;
