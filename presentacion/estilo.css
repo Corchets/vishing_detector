@@ -1580,33 +1580,33 @@ body.sin-cursor { cursor: none; }
   display: grid;
   place-items: center;
   background:
-    radial-gradient(ellipse 62% 32% at center, #5d3219 0%, #2d1c15 44%, transparent 100%),
+    radial-gradient(ellipse 62% 32% at center, #484a54 0%, #292a33 44%, transparent 100%),
     linear-gradient(158deg, #26262a 0%, #111113 28%, #09090a 78%, #151517 100%);
 }
 
 .telefono-defensa-circuito {
   width: 95%;
-  color: var(--ambar);
+  color: #b5b8c0;
 }
 
 .telefono-defensa-pistas { stroke: currentColor; stroke-width: 1.1; opacity: 0.44; }
 
 .telefono-defensa-encapsulado {
-  fill: #1d1714;
-  stroke: #ac7035;
+  fill: #17181c;
+  stroke: #bbbfc9;
   stroke-width: 1.2;
-  filter: drop-shadow(0 5px 21px #ff9f0a45);
+  filter: drop-shadow(0 5px 21px #edf0ff38);
 }
 
-.telefono-defensa-dado { fill: #302018; stroke: #674029; }
-.telefono-defensa-pines { fill: none; stroke: #d39757; stroke-width: 1.7; }
+.telefono-defensa-dado { fill: #222329; stroke: #60636d; }
+.telefono-defensa-pines { fill: none; stroke: #d4d6dd; stroke-width: 1.7; }
 
 .telefono-defensa-onda {
   fill: none;
-  stroke: #ffca83;
+  stroke: var(--texto);
   stroke-linecap: round;
   stroke-width: 3.8;
-  filter: drop-shadow(0 0 7px #ff9f0a99);
+  filter: drop-shadow(0 0 7px #edf0ff75);
 }
 
 .telefono-defensa--llamada .iphone-pantalla {
