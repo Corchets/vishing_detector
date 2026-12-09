@@ -16,7 +16,7 @@ const Ensayo = (() => {
     <div class="ens-bloque"></div>
     <div class="ens-ahora"></div>
     <div class="ens-proximo"><div class="ens-titulo">Próximo clic</div><div class="ens-cuerpo"></div></div>
-    <div class="ens-pie">→ avanza · ← retrocede · S corta la llamada · <a href="guion.html" target="_blank">hoja por orador</a></div>`;
+    <div class="ens-pie">→ avanza · ← retrocede · S corta la llamada · E cierra el guion · <a href="guion.html" target="_blank">hoja por orador</a></div>`;
   document.body.appendChild(panel);
   const $ = (sel) => panel.querySelector(sel);
 

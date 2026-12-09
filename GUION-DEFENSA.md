@@ -6,7 +6,8 @@ Versión del 2026-12-09. Unos 20 minutos, con los cuatro hablando.
 - *[`escena` · …]* es lo que se ve en ese momento: el `id` de la escena en la presentación y lo que muestra. Se
   llega a cada escena con un clic. La presentación se ajusta al guion.
 - `[→]` es un clic dentro de la escena: se aprieta justo ahí, mientras se habla.
-- *(Entre paréntesis y en cursiva)*: lo que pasa en pantalla sin que nadie hable.
+- *(Entre paréntesis y en cursiva)*: lo que pasa en pantalla sin que nadie hable. Si dice «sin clic», pasa solo: no
+  hay que apretar nada.
 - Cada bloque dice en el título quién lo dice. Para ensayar, la presentación tiene un modo con este texto al lado de
   cada pantalla y una hoja por orador (`presentacion/README.md`).
 
@@ -117,13 +118,15 @@ una respuesta que se escribe. Debajo, una conversación que llega turno por turn
 Cuando pensamos en inteligencia artificial, casi todos pensamos en un chat: le preguntás algo y te contesta. Pero el
 mismo tipo de modelo puede hacer algo más útil acá: leer la conversación mientras ocurre y darse cuenta de hacia dónde va.
 
-*[`inmersion` · Arriba, «Escucha → Lee → Avisa». El teléfono, la voz que se vuelve texto, el teléfono que se abre,
-el procesador, el modelo leyendo la llamada y el aviso.]*
+*[`inmersion` · Arriba, «Escucha → Lee → Avisa». El teléfono: de un lado entra la voz y del otro sale el texto, con
+quién lo dijo («¿Hola?», «Buenas tardes, ¿hablo con la señora Marta Ruiz?»). Después, el teléfono que se abre, el
+procesador, el modelo leyendo la llamada y el aviso.]*
 
-El sistema hace tres cosas. Primero, escucha: [→] un reconocedor de voz pasa a texto lo que dice cada uno.
+El sistema hace tres cosas. Primero, escucha: *(sin clic, del otro lado del teléfono sale el texto)* un reconocedor de voz
+pasa a texto lo que dice cada uno.
 
-[→] *(El teléfono se abre en capas: «Todo pasa dentro del teléfono».)* [→] *(El procesador del iPhone: la CPU corre
-el reconocedor.)*
+[→] *(El teléfono se abre en capas: «Todo pasa dentro del teléfono». Enseguida, sin clic, el procesador del iPhone: la
+CPU corre el reconocedor.)*
 
 [→] Después, lee: *(la GPU corre el modelo)* cada vez que quien llama termina de hablar, el modelo lee toda la
 conversación hasta ese momento y responde con un solo número, entre cero y uno: qué tan probable es que sea una estafa.
@@ -136,9 +139,8 @@ medidor marca 0,1.)* 0,1. Que sepan su nombre todavía no dice nada.
 datos con usted». El medidor pasa el umbral y se resaltan las tres partes de la frase.)* 0,6. En una sola frase aparece el
 patrón de las advertencias: alguien que dice ser del banco, un problema que preocupa y un pedido de datos.
 
-[→] Y por último, avisa: si ese número llega a 0,3, aparece el aviso.
-
-[→] *(El aviso, grande: anexo A.)* Esto es lo que ve la persona: el motivo y qué conviene hacer, que es cortar y
+[→] Y por último, avisa: si ese número llega a 0,3, aparece el aviso. *(Sin clic, el aviso pasa a verse grande: anexo
+A.)* Esto es lo que ve la persona: el motivo y qué conviene hacer, que es cortar y
 llamar uno mismo al número oficial. El aviso no corta la llamada: solo sugiere verificar.
 
 *[`prompt` · «Parte de la instrucción que lee en cada consulta» y tres fragmentos textuales, de a uno:
@@ -157,8 +159,8 @@ consejos de siempre, como no dictarle un código a quien te llamó, [→] pero a
 *[`agendados` · «Solo números que no tenés agendados.» Tres filas: arriba, «+54 11 •••• 4821», con el detector
 escuchando; debajo, «Mamá» y «Llamás vos al banco», con el detector apagado.]*
 
-El detector se activa solo cuando te llama un número que no tenés agendado. [→] *(Aparece el número desconocido, con
-el detector escuchando.)* Si llamás vos al banco, o te llama alguien de tus contactos, [→] no hace nada. Por dos razones: una llamada de un contacto casi nunca es una estafa, así que nos
+El detector se activa solo cuando te llama un número que no tenés agendado. *(Sin clic, aparece el número desconocido,
+con el detector escuchando.)* [→] Si llamás vos al banco, o te llama alguien de tus contactos, no hace nada. Por dos razones: una llamada de un contacto casi nunca es una estafa, así que nos
 ahorramos molestias de avisos falsos; y no tiene sentido gastar batería en llamadas que no lo necesitan.
 
 *[`funcion` · «Una función del teléfono, no una app.»]*
@@ -237,10 +239,10 @@ pago. Eso es lo que aporta la inteligencia artificial: no se queda con una palab
 
 ## 6. Desafíos y próximos pasos · Evaristo
 
-*[`equivoca` · «Dónde se equivoca» · «Empresas que llaman a sus clientes: ofrecen algo, piden confirmar datos.»
-Después: «En las llamadas reales de la empresa de telecomunicaciones, avisó en la mitad.»]*
+*[`equivoca` · «Dónde se equivoca» y, sin clic, «Empresas que llaman a sus clientes: ofrecen algo, piden confirmar
+datos.» Después: «En las llamadas reales de la empresa de telecomunicaciones, avisó en la mitad.»]*
 
-Cuando miramos en qué llamadas legítimas avisa de más, [→] aparecen sobre todo las de empresas que llaman a sus
+Cuando miramos en qué llamadas legítimas avisa de más, aparecen sobre todo las de empresas que llaman a sus
 clientes para ofrecerles algo o pedirles que confirmen datos, [→] como las llamadas reales de la empresa de
 telecomunicaciones: ahí avisó en la mitad. Por la forma, el detector las confunde con una estafa. Ese es el desafío que queda: avisar menos en esas llamadas sin dejar
 pasar las estafas.
@@ -304,8 +306,7 @@ queda unos segundos para que se lea.]*
 
 *[Corta. Negro.]*
 
-**Mateo:** Ese aviso no decide por nadie. Le devuelve a la persona lo que estas llamadas le quitan: un momento para
-dudar.
+**Mateo:** Ese aviso no decide por nosotros. Nos devuelve lo que estas llamadas nos quitan: un momento para dudar.
 
 *[`gracias` · «Vishing Detector» · «Muchas gracias.»]*
 

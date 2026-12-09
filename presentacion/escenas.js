@@ -246,7 +246,9 @@ ESCENAS.cierre = escenaLlamada({ conAviso: true });
 
 // ---------- La inmersión: de la llamada al procesador y al modelo ----------
 
-// En los pasos 6 y 7 (p5 y p6) aparecen las primeras frases de la llamada en la conversación que lee el modelo.
+// Los pasos del HTML van de p0 a p8; tres siguen solos al anterior (data-sigue en index.html), así que la escena
+// tiene seis clics. En p5 y p6 (los clics 4 y 5) aparecen las primeras frases de la llamada en la conversación que
+// lee el modelo.
 // Entran seguidas y en silencio, porque el orador habla encima. Con `index.html?voces` además suenan, y cada una
 // entra cuando empieza a sonar: ahí los tiempos se arman con estas duraciones, en segundos. Si se cambian los audios
 // 01 a 04, se actualizan acá (con `?voces`, la consola avisa si no coinciden).
@@ -329,12 +331,16 @@ ESCENAS.inmersion = (() => {
       s.trasera = el.querySelector('.capa-trasera');
       s.chip = el.querySelector('.chip');
       s.lineasTr = [...el.querySelectorAll('.transcripcion .linea-tr')];
+      // En «Escucha» el texto sale escrito palabra por palabra, del lado del teléfono opuesto al que entra la voz.
+      s.palabrasTr = s.lineasTr.map((linea) =>
+        new SplitText(linea.querySelector('.texto'), { type: 'words', wordsClass: 'palabra' }).words);
       s.vistaChip = el.querySelector('.vista-chip');
       s.die = el.querySelector('.die');
       s.vistaModelo = el.querySelector('.vista-modelo');
       s.avisoGrande = el.querySelector('.aviso-grande');
       s.movimientoReducido = matchMedia('(prefers-reduced-motion: reduce)').matches;
       s.pies = {
+        entra: el.querySelector('.p-entra'), sale: el.querySelector('.p-sale'),
         asr: el.querySelector('.p-asr'), dentro: el.querySelector('.p-dentro'),
         chip: el.querySelector('.p-chip'), slm: el.querySelector('.p-slm'),
       };
@@ -345,12 +351,14 @@ ESCENAS.inmersion = (() => {
       s.frente.appendChild(s.tel);
       s.avisoTel = s.tel.querySelector('.aviso');
 
-      // Ondas de voz.
-      for (let i = 0; i < 46; i++) {
+      // La voz que entra: barras finas que laten en el lugar, cada una con su alto. El latido llega cada vez un poco
+      // más tarde hacia la derecha, así que las crestas viajan hacia el teléfono; el paso desparejo las vuelve
+      // tramos de distinto largo, como palabras.
+      const azarVoz = azarFijo(23);
+      for (let i = 0; i < 71; i++) {
         const b = document.createElement('b');
-        b.style.setProperty('--alto', (0.2 + Math.random() * 0.8).toFixed(2));
-        b.style.animationDelay = `${(-Math.random() * 1.1).toFixed(2)}s`;
-        b.style.animationDuration = `${(0.8 + Math.random() * 0.6).toFixed(2)}s`;
+        b.style.setProperty('--alto', (0.3 + 0.7 * azarVoz()).toFixed(2));
+        b.style.animationDelay = `${(i * 0.05 + 0.35 * Math.sin(i * 0.23) - 10).toFixed(3)}s`;
         s.ondas.appendChild(b);
       }
 
@@ -516,15 +524,25 @@ ESCENAS.inmersion = (() => {
         luz(0);
         tl.fromTo(s.esc3d, { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 1.2, ease: 'expo.out' }, inicio);
         tl.to(s.ondas, { opacity: 1, duration: 1 }, `${inicio}+=0.4`);
-        tl.to(s.pies.asr, { opacity: 1, duration: 0.8 }, `${inicio}+=0.6`);
+        tl.to(s.pies.entra, { opacity: 1, duration: 0.8 }, `${inicio}+=0.6`);
       }
       if (p === 1) {
-        tl.to(s.ondas, { opacity: 0.3, duration: 0.6 }, inicio);
-        tl.fromTo(s.lineasTr, { opacity: 0, y: 30, filter: 'blur(10px)' },
-          { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.9, ease: 'expo.out', stagger: 0.45 }, inicio);
+        // La voz sigue entrando por un lado y por el otro sale el texto: cada palabra asoma desde el borde del
+        // teléfono, con quién la dijo. Al final, quién lo escribe.
+        tl.to(s.pies.sale, { opacity: 1, duration: 0.5 }, inicio);
+        let t = 0.3;
+        s.lineasTr.forEach((linea, k) => {
+          const palabras = s.palabrasTr[k];
+          tl.fromTo(linea, { opacity: 0 }, { opacity: 1, duration: 0.3 }, `${inicio}+=${t}`);
+          tl.fromTo(palabras, { opacity: 0, x: -34, filter: 'blur(8px)' },
+            { opacity: 1, x: 0, filter: 'blur(0px)', duration: 0.45, ease: 'power2.out', stagger: 0.11 },
+            `${inicio}+=${t + 0.15}`);
+          t += 0.15 + palabras.length * 0.11 + 0.45;
+        });
+        tl.to(s.pies.asr, { opacity: 1, duration: 0.6 }, `${inicio}+=${t}`);
       }
       if (p === 2) {
-        tl.to([s.ondas, ...s.lineasTr, s.pies.asr], { opacity: 0, duration: 0.4 }, inicio);
+        tl.to([s.ondas, ...s.lineasTr, s.pies.entra, s.pies.sale, s.pies.asr], { opacity: 0, duration: 0.4 }, inicio);
         const pose = { duration: movimiento ? 1.45 : 0.01, ease: 'power3.inOut' };
         const abrir = `${inicio}+=0.25`;
         tl.to([s.placa, s.trasera], { autoAlpha: 1, duration: 0.52 }, abrir);

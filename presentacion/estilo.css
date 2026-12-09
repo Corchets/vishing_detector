@@ -940,30 +940,36 @@ body.sin-cursor { cursor: none; }
   inset: 0;
 }
 
+/* La voz que entra: barras finas que laten; las crestas viajan hacia el teléfono y pasan por detrás de su borde. */
 .ondas {
   position: absolute;
-  left: 190px;
-  top: 440px;
-  width: 470px;
-  height: 200px;
+  left: 150px;
+  top: 436px;
+  width: 640px;
+  height: 240px;
   display: flex;
   align-items: center;
-  gap: 7px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%);
+  mask-image: linear-gradient(90deg, transparent, #000 22%);
 }
 
 .ondas b {
-  flex: 1;
+  flex: none;
+  width: 4px;
+  margin-right: 5px;
   height: 100%;
-  border-radius: 6px;
+  border-radius: 2px;
   background: linear-gradient(180deg, #fff, #9a9aa0);
-  transform-origin: 50% 50%;
-  animation: onda 1.1s ease-in-out infinite;
+  animation: late-voz 1.3s ease-in-out infinite;
 }
 
-@keyframes onda {
-  0%, 100% { transform: scaleY(0.08); }
+@keyframes late-voz {
+  0%, 100% { transform: scaleY(0.05); }
   50% { transform: scaleY(var(--alto, 0.7)); }
 }
+
+.escena:not(.activa) .ondas b { animation-play-state: paused; }
 
 .escena-3d {
   position: absolute;
@@ -1097,12 +1103,16 @@ body.sin-cursor { cursor: none; }
 .transcripcion {
   position: absolute;
   left: 1226px;
-  top: 262px;
+  top: 452px;
   width: 590px;
   display: flex;
   flex-direction: column;
   gap: 36px;
 }
+
+/* En «Escucha» son solo dos frases: van más grandes que en la conversación que lee el modelo. */
+.transcripcion .texto { font-size: 44px; }
+.transcripcion .palabra { display: inline-block; }
 
 .linea-tr .quien {
   font-size: 25px;
@@ -1139,14 +1149,29 @@ body.sin-cursor { cursor: none; }
 }
 
 /* El reconocedor se nombra debajo de la voz, que es lo que convierte en texto. */
-#inmersion .p-asr {
-  left: 150px;
+/* «Escucha»: a la izquierda del teléfono entra la voz; a la derecha sale el texto, y debajo, quién lo escribe. */
+#inmersion .p-entra,
+#inmersion .p-sale {
   right: auto;
-  top: 676px;
   bottom: auto;
-  width: 550px;
+  top: 372px;
+  text-align: left;
+  font-weight: 600;
+  color: var(--texto-2);
+}
+
+#inmersion .p-entra { left: 252px; }
+#inmersion .p-sale { left: 1226px; }
+
+#inmersion .p-asr {
+  left: 1226px;
+  right: auto;
+  top: 772px;
+  bottom: auto;
+  width: 590px;
+  text-align: left;
+  font-size: 30px;
   line-height: 1.25;
-  text-wrap: balance;
 }
 
 #inmersion .p-dentro,
@@ -1456,7 +1481,7 @@ body.sin-cursor { cursor: none; }
 .riesgo .n2 { color: var(--rojo); }
 
 @media (prefers-reduced-motion: reduce) {
-  #inmersion .ondas b { animation-play-state: paused; transform: scaleY(var(--alto)); }
+  #inmersion .ondas b { animation: none; transform: scaleY(var(--alto)); }
 }
 
 /* Aviso grande */

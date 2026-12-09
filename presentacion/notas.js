@@ -179,15 +179,16 @@ const NOTAS = {
  },
  "inmersion": {
   "bloque": "4. La idea",
-  "pantalla": "Arriba, «Escucha → Lee → Avisa». El teléfono, la voz que se vuelve texto, el teléfono que se abre, el procesador, el modelo leyendo la llamada y el aviso.",
+  "pantalla": "Arriba, «Escucha → Lee → Avisa». El teléfono: de un lado entra la voz y del otro sale el texto, con quién lo dijo («¿Hola?», «Buenas tardes, ¿hablo con la señora Marta Ruiz?»). Después, el teléfono que se abre, el procesador, el modelo leyendo la llamada y el aviso.",
   "pasos": [
    [
     {
      "o": "Luciano",
      "t": "El sistema hace tres cosas. Primero, escucha:"
-    }
-   ],
-   [
+    },
+    {
+     "n": "sin clic, del otro lado del teléfono sale el texto"
+    },
     {
      "o": "Luciano",
      "t": "un reconocedor de voz pasa a texto lo que dice cada uno."
@@ -195,12 +196,7 @@ const NOTAS = {
    ],
    [
     {
-     "n": "El teléfono se abre en capas: «Todo pasa dentro del teléfono»."
-    }
-   ],
-   [
-    {
-     "n": "El procesador del iPhone: la CPU corre el reconocedor."
+     "n": "El teléfono se abre en capas: «Todo pasa dentro del teléfono». Enseguida, sin clic, el procesador del iPhone: la CPU corre el reconocedor."
     }
    ],
    [
@@ -238,11 +234,9 @@ const NOTAS = {
     {
      "o": "Luciano",
      "t": "Y por último, avisa: si ese número llega a 0,3, aparece el aviso."
-    }
-   ],
-   [
+    },
     {
-     "n": "El aviso, grande: anexo A."
+     "n": "Sin clic, el aviso pasa a verse grande: anexo A."
     },
     {
      "o": "Luciano",
@@ -283,21 +277,15 @@ const NOTAS = {
     {
      "o": "Luciano",
      "t": "El detector se activa solo cuando te llama un número que no tenés agendado."
-    }
-   ],
-   [
-    {
-     "n": "Aparece el número desconocido, con el detector escuchando."
     },
     {
-     "o": "Luciano",
-     "t": "Si llamás vos al banco, o te llama alguien de tus contactos,"
+     "n": "Sin clic, aparece el número desconocido, con el detector escuchando."
     }
    ],
    [
     {
      "o": "Luciano",
-     "t": "no hace nada. Por dos razones: una llamada de un contacto casi nunca es una estafa, así que nos ahorramos molestias de avisos falsos; y no tiene sentido gastar batería en llamadas que no lo necesitan."
+     "t": "Si llamás vos al banco, o te llama alguien de tus contactos, no hace nada. Por dos razones: una llamada de un contacto casi nunca es una estafa, así que nos ahorramos molestias de avisos falsos; y no tiene sentido gastar batería en llamadas que no lo necesitan."
     }
    ]
   ]
@@ -458,18 +446,12 @@ const NOTAS = {
  },
  "equivoca": {
   "bloque": "6. Desafíos y próximos pasos",
-  "pantalla": "«Dónde se equivoca» · «Empresas que llaman a sus clientes: ofrecen algo, piden confirmar datos.» Después: «En las llamadas reales de la empresa de telecomunicaciones, avisó en la mitad.»",
+  "pantalla": "«Dónde se equivoca» y, sin clic, «Empresas que llaman a sus clientes: ofrecen algo, piden confirmar datos.» Después: «En las llamadas reales de la empresa de telecomunicaciones, avisó en la mitad.»",
   "pasos": [
    [
     {
      "o": "Evaristo",
-     "t": "Cuando miramos en qué llamadas legítimas avisa de más,"
-    }
-   ],
-   [
-    {
-     "o": "Evaristo",
-     "t": "aparecen sobre todo las de empresas que llaman a sus clientes para ofrecerles algo o pedirles que confirmen datos,"
+     "t": "Cuando miramos en qué llamadas legítimas avisa de más, aparecen sobre todo las de empresas que llaman a sus clientes para ofrecerles algo o pedirles que confirmen datos,"
     }
    ],
    [
@@ -597,7 +579,7 @@ const NOTAS = {
     },
     {
      "o": "Mateo",
-     "t": "Ese aviso no decide por nadie. Le devuelve a la persona lo que estas llamadas le quitan: un momento para dudar."
+     "t": "Ese aviso no decide por nosotros. Nos devuelve lo que estas llamadas nos quitan: un momento para dudar."
     }
    ]
   ]

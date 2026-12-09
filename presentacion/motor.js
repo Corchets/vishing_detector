@@ -26,7 +26,7 @@ function irPaso(p, direccion) {
     esc.tl.seek(`p${p}`, false);
   }
   estado.paso = p;
-  if (esc.def.alPaso) esc.def.alPaso(p, direccion, esc);
+  if (esc.def.alPaso) esc.def.alPaso(esc.tramos[p][0], direccion, esc); // el primer paso del HTML de ese clic
   actualizar();
 }
 
@@ -52,7 +52,7 @@ function irEscena(i, p, direccion) {
     gsap.set(nueva.el, { autoAlpha: 1 });
   }
   if (nueva.def.alEntrar) nueva.def.alEntrar(nueva);
-  if (nueva.def.alPaso) nueva.def.alPaso(p, direccion, nueva);
+  if (nueva.def.alPaso) nueva.def.alPaso(nueva.tramos[p][0], direccion, nueva);
   actualizar();
 }
 
@@ -139,6 +139,12 @@ document.addEventListener('keydown', (e) => {
     if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen();
   }
   else if (k === 'h' || k === 'H') hud.classList.toggle('visible');
+  else if (k === 'e' || k === 'E') {
+    // Abre o cierra el modo ensayo (el guion al lado), en la misma pantalla y el mismo paso.
+    const url = new URL(location.href);
+    if (url.searchParams.has('ensayo')) url.searchParams.delete('ensayo'); else url.searchParams.set('ensayo', '1');
+    location.href = url.toString();
+  }
   else if (k === 'b' || k === 'B' || k === '.') negro.classList.toggle('activo');
   else if (k === 's' || k === 'S') { const esc = escenas[estado.i]; if (esc.def.saltar) esc.def.saltar(); }
   else if (k === 'Home') irEscena(0, 0, 'adelante');

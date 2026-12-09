@@ -19,6 +19,7 @@ No necesita internet ni servidor. Al abrir, una tecla cualquiera habilita el son
 | `S` | Corta la llamada que está sonando, sin avanzar |
 | `B` o `.` | Pantalla negra (el botón de pantalla negra del clicker) |
 | `H` | Muestra escena y paso, para ensayar |
+| `E` | Abre o cierra el modo ensayo: el guion al lado de la pantalla |
 | `F` | Pantalla completa |
 
 Mientras suena la llamada, `→` no hace nada: así un clic de más no la corta. Dos avances
@@ -31,7 +32,7 @@ La dirección guarda la escena y el paso (`index.html#inmersion/3`): al recargar
 
 ## Para ensayar
 
-- **Modo ensayo:** `index.html?ensayo` muestra, al lado de cada pantalla, quién habla, qué dice en ese paso y qué
+- **Modo ensayo:** la tecla `E` (o `index.html?ensayo`) muestra, al lado de cada pantalla, quién habla, qué dice en ese paso y qué
   hace el próximo clic, con un reloj que arranca con la primera tecla. Se abre con
   `open -a "Google Chrome" "file://$PWD/presentacion/index.html?ensayo"`.
 - **Hoja por orador:** `guion.html` muestra el guion entero o el de cada uno (Mateo, Luciano, Ignacio, Evaristo),
@@ -47,7 +48,7 @@ provisorias, hechas con las voces de macOS (Grandma y Reed, en español de Méxi
 ElevenLabs, alcanza con reemplazar los archivos con el mismo nombre: los subtítulos se sincronizan solos con la
 duración de cada uno.
 
-En la inmersión (pasos 6 y 7), las líneas 01 a 04 aparecen en la conversación que lee el modelo, en silencio: ahí
+En la inmersión (clics 4 y 5), las líneas 01 a 04 aparecen en la conversación que lee el modelo, en silencio: ahí
 habla el orador, y la llamada ya se escuchó en la apertura y vuelve en el cierre. Con `index.html?voces` además
 suenan, cada una al aparecer, y `→` espera a que terminen; es la versión para comparar. En ese modo los tiempos salen
 de `DURACION_VOZ`, en `escenas.js`: si se reemplazan esos cuatro audios, se actualizan ahí sus duraciones
@@ -92,7 +93,8 @@ En la apertura suena la frase entera (3,3 s) y en el cierre se corta antes, cuan
 ## Archivos
 
 - `index.html`: las escenas, en orden. Lo que aparece en cada paso se marca con `data-paso="n"`; lo que se va,
-  con `data-sale="n"`.
+  con `data-sale="n"`. `data-sigue="n:s"` en la sección hace que el paso `n` no espere un clic: sigue solo al
+  anterior, `s` segundos después.
 - `escenas.js`: las escenas con comportamiento propio: la llamada, la inmersión en el teléfono y los gráficos.
 - `motor.js`: escala, pasos y teclas. `iphone.js`: el iPhone en HTML. `sonido.js`: timbre, tonos y voces.
 - `vendor/`: GSAP 3.15.1 con SplitText y CustomEase (gratuitos desde 2025). `fuentes/`: Inter (licencia OFL).

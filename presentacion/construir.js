@@ -53,8 +53,26 @@ function construirEscena(el) {
 
   if (def.preparar) def.preparar(el, tl);
 
+  // data-sigue="1:1.6 8:1.2" en la sección: esos pasos no esperan un clic. Siguen solos al anterior después de esa
+  // pausa, en segundos, y forman con él un solo clic. `tramos` dice qué pasos del HTML reproduce cada clic: las
+  // etiquetas a0, p0, a1, p1… son de los clics; las t0, t1… son de los pasos del HTML.
+  const sigue = {};
+  (el.dataset.sigue || '').split(/\s+/).filter(Boolean).forEach((par) => {
+    const [p, pausa] = par.split(':');
+    sigue[+p] = parseFloat(pausa) || 0;
+  });
+  const tramos = [];
+
   for (let p = 0; p <= ultimo; p++) {
-    const inicio = `a${p}`;
+    if (p > 0 && p in sigue) {
+      tl.to({}, { duration: sigue[p] });
+      tramos[tramos.length - 1].push(p);
+    } else {
+      if (tramos.length) tl.addLabel(`p${tramos.length - 1}`, tl.duration());
+      tl.addLabel(`a${tramos.length}`, tl.duration());
+      tramos.push([p]);
+    }
+    const inicio = `t${p}`;
     tl.addLabel(inicio, tl.duration());
     const salen = salidas.filter((n) => +n.dataset.sale === p);
     salen.forEach((n) => tl.to(n, { opacity: 0, y: -30, filter: 'blur(12px)', duration: 0.5, ease: 'power2.in' }, inicio));
@@ -63,8 +81,8 @@ function construirEscena(el) {
       revelar(tl, n, `${inicio}+=${desfase + parseFloat(n.dataset.retraso || 0)}`);
     });
     if (def.paso) def.paso(tl, p, inicio, el);
-    tl.addLabel(`p${p}`, tl.duration());
   }
-  return { el, id: el.id, tl, pasos: ultimo + 1, def };
+  tl.addLabel(`p${tramos.length - 1}`, tl.duration());
+  return { el, id: el.id, tl, pasos: tramos.length, tramos, def };
 }
 
