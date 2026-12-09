@@ -747,10 +747,35 @@ ESCENAS.falsas = {
   },
 };
 
+ESCENAS['ia-celular'] = ESCENAS.dentro = {
+  preparar(el) {
+    const tel = crearIphone({ estado: 'detector' });
+    const chip = document.getElementById('telefono-defensa-chip');
+    tel.classList.add('telefono-defensa', 'telefono-defensa--detector');
+    tel.querySelector('.fondo').appendChild(chip.content.cloneNode(true));
+    el.querySelector('.telefono-defensa-soporte').appendChild(tel);
+  },
+  paso(tl, p, inicio, el) {
+    if (p !== 0) return;
+    const soporte = el.querySelector('.telefono-defensa-soporte');
+    const movimiento = duracionVisual === 1;
+    tl.fromTo(soporte,
+      { opacity: 0, y: movimiento ? 24 : 0, scale: movimiento ? 0.94 : 1 },
+      { opacity: 1, y: 0, scale: 1, duration: 0.84 * duracionVisual, ease: 'expo.out' },
+      `${inicio}+=${soporte.dataset.retraso || 0}`);
+  },
+};
+
 ESCENAS.segundo = {
   preparar(el) {
     const tel = crearIphone({ quien: '+54 11 •••• 4821', estado: 'en-llamada' });
+    tel.classList.add('telefono-defensa', 'telefono-defensa--llamada');
     fijarReloj(tel, 64);
-    el.querySelector('.tel-segundo').appendChild(tel);
+    tel.querySelector('.estado-llamada').insertAdjacentHTML('beforeend', `
+      <svg class="telefono-defensa-escucha" viewBox="0 0 34 16" aria-hidden="true">
+        <path class="telefono-defensa-onda" d="M3 7v2 M10 5v6 M17 2v12 M24 5v6 M31 7v2"/>
+      </svg>`);
+    el.querySelector('.telefono-defensa-soporte').appendChild(tel);
   },
+  paso: ESCENAS.dentro.paso,
 };

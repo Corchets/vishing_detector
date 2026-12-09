@@ -328,52 +328,6 @@ body.sin-cursor { cursor: none; }
   letter-spacing: -0.035em;
 }
 
-.visual-celular {
-  display: grid;
-  place-items: center;
-}
-
-.esquema-celular {
-  display: grid;
-  place-items: center;
-  position: relative;
-  width: 332px;
-  height: 664px;
-  border: 2px solid #77777d;
-  border-radius: 64px;
-  background: linear-gradient(150deg, #151517, #040404 56%);
-  box-shadow: inset 0 0 0 10px #070708, inset 0 0 0 11px #303033;
-}
-
-.esquema-celular::before {
-  content: "";
-  position: absolute;
-  top: 24px;
-  width: 90px;
-  height: 16px;
-  border-radius: 12px;
-  background: #333337;
-}
-
-.esquema-celular i {
-  display: grid;
-  width: 124px;
-  height: 124px;
-  place-items: center;
-  border: 1px solid #8a8a8e;
-  border-radius: 16px;
-  background: #18181b;
-  box-shadow: 0 0 0 18px #ffffff07, 0 0 0 37px #ffffff04;
-}
-
-.esquema-celular i::after {
-  content: "";
-  width: 44px;
-  height: 44px;
-  border: 1px solid #c7c7cc;
-  border-radius: 7px;
-}
-
 #chat .dos-columnas { grid-template-columns: 900px 1fr; gap: 80px; }
 #chat .frase { font-size: 152px; text-wrap: balance; }
 #chat .sub { max-width: 820px; font-size: 64px; color: #c7c7cc; text-wrap: balance; }
@@ -581,7 +535,6 @@ body.sin-cursor { cursor: none; }
   border-top: 1px solid var(--gris-oscuro);
 }
 
-#dentro .esquema-celular { border-color: #b5b5ba; }
 #funcion .frase { font-size: 116px; line-height: 1.16; }
 #entrenarlo .frase { font-size: 180px; }
 #bases .frase { font-size: 148px; font-weight: 620; }
@@ -1676,38 +1629,132 @@ body.sin-cursor { cursor: none; }
   gap: 80px;
 }
 
-#segundo .tel-segundo { justify-self: center; font-size: 15px; }
-#segundo .tel-segundo .iphone {
-  width: 532px;
-  height: 900px;
-  filter: grayscale(1);
+.telefono-defensa-soporte { justify-self: center; }
+
+.iphone.telefono-defensa { font-size: 15px; }
+
+.telefono-defensa .iphone-marco {
+  border-radius: 4.1em;
+  background:
+    linear-gradient(155deg, transparent 76%, #ddd6cb 95%, #66605a),
+    linear-gradient(118deg, #dfdbd3, #706a63 24%, #a39c91 45%, #514c48 72%, #a7a094);
+  box-shadow: inset 0 0 0 1px #e9e2d46b, inset 0 0 0.25em #191714, 0 1.2em 4em #000b;
 }
 
-#segundo .barra-estado {
-  top: 24px;
-  left: 35px;
-  right: 35px;
-  font-size: 44px;
+.telefono-defensa .iphone-bisel {
+  inset: 0.32em;
+  border-radius: 3.82em;
+  box-shadow: inset 0 0 0 1px #100f0e;
 }
 
-#segundo .barra-estado svg { height: 23px; margin-left: 8px; }
-#segundo .isla { top: 25px; }
-#segundo .cabecera { top: 122px; }
-#segundo .quien-llama { font-size: 52px; }
-#segundo .estado-llamada { font-size: 44px; }
+.telefono-defensa .iphone-pantalla { inset: 0.45em; border-radius: 3.38em; }
 
-#segundo .grilla {
-  top: 272px;
-  inset-inline: 28px;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 24px 8px;
+.telefono-defensa .isla {
+  display: grid;
+  justify-items: end;
+  align-items: center;
+  box-shadow: inset 0 1px 2px #17171b;
 }
 
-#segundo .btn { gap: 7px; font-size: 44px; }
-#segundo .circ { width: 66px; height: 66px; }
-#segundo .circ svg { width: 30px; height: 30px; }
-#segundo .cortar { bottom: 42px; margin-left: -40px; }
-#segundo .circ.grande { width: 80px; height: 80px; }
+.telefono-defensa .isla::after {
+  content: "";
+  width: 0.57em;
+  height: 0.57em;
+  margin-right: 0.62em;
+  border-radius: 50%;
+  background: radial-gradient(circle at 42% 36%, #4a5268 0%, #161b26 28%, #07080b 65%);
+}
+
+.telefono-defensa .reflejo {
+  background: linear-gradient(118deg, #fffcf916, #fffcf904 26%, transparent 44%);
+}
+
+.telefono-defensa .iphone-pantalla::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0.59em;
+  translate: -50% 0;
+  width: 8em;
+  height: 0.27em;
+  border-radius: 1em;
+  background: #e6e6eb91;
+}
+
+.telefono-defensa--detector .barra-estado,
+.telefono-defensa--detector .cabecera { display: none; }
+
+.telefono-defensa--detector .fondo {
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(ellipse 62% 32% at center, #5d3219 0%, #2d1c15 44%, transparent 100%),
+    linear-gradient(158deg, #26262a 0%, #111113 28%, #09090a 78%, #151517 100%);
+}
+
+.telefono-defensa-circuito {
+  width: 95%;
+  color: var(--ambar);
+}
+
+.telefono-defensa-pistas { stroke: currentColor; stroke-width: 1.1; opacity: 0.44; }
+
+.telefono-defensa-encapsulado {
+  fill: #1d1714;
+  stroke: #ac7035;
+  stroke-width: 1.2;
+  filter: drop-shadow(0 5px 21px #ff9f0a45);
+}
+
+.telefono-defensa-dado { fill: #302018; stroke: #674029; }
+.telefono-defensa-pines { fill: none; stroke: #d39757; stroke-width: 1.7; }
+
+.telefono-defensa-onda {
+  fill: none;
+  stroke: #ffca83;
+  stroke-linecap: round;
+  stroke-width: 3.8;
+  filter: drop-shadow(0 0 7px #ff9f0a99);
+}
+
+.telefono-defensa--llamada .iphone-pantalla {
+  font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+}
+
+.telefono-defensa--llamada .fondo {
+  background: radial-gradient(ellipse 115% 65% at 22% 0%, #39414b, #242830 52%, transparent 100%), #14161a;
+}
+
+.telefono-defensa--llamada .barra-estado { top: 1.35em; }
+.telefono-defensa--llamada .quien-llama { font-size: 1.98em; font-weight: 520; }
+.telefono-defensa--llamada .estado-llamada {
+  margin-top: 0.54em;
+  color: #c7c7cc;
+  font-size: 1.12em;
+  font-variant-numeric: tabular-nums;
+}
+
+.telefono-defensa-escucha {
+  display: block;
+  width: 2.1em;
+  height: 1em;
+  margin: 1.12em auto 0;
+  opacity: 0.86;
+}
+
+.telefono-defensa--llamada .grilla { top: 22.2em; row-gap: 1.65em; }
+.telefono-defensa--llamada .btn { gap: 0.57em; font-size: 0.94em; }
+.telefono-defensa--llamada .circ {
+  width: 5em;
+  height: 5em;
+  background: #ffffff21;
+  box-shadow: inset 0 1px #ffffff12;
+}
+
+.telefono-defensa--llamada .circ svg { width: 2em; height: 2em; }
+.telefono-defensa--llamada .cortar { bottom: 3.7em; translate: -50% 0; margin-left: 0; }
+.telefono-defensa--llamada .circ.grande { width: 5.25em; height: 5.25em; background: #514b4c; }
+
 #segundo .sub { color: #c7c7cc; font-size: 50px; }
 #segundo .frase { font-size: 232px; font-variant-numeric: tabular-nums; }
 
