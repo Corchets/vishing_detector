@@ -455,6 +455,7 @@ ESCENAS.inmersion = (() => {
         tl.to(s.vistaChip, { autoAlpha: 1, duration: 0.55 }, `${inicio}+=0.63`);
         tl.to(s.chipRotulo, { autoAlpha: 1, duration: 0.58 }, `${inicio}+=1.04`);
         tl.to(s.pies.chip, { opacity: 1, duration: 0.55 }, `${inicio}+=1.15`);
+        tl.to(s.die, { '--foco': 1, duration: 0.6 }, `${inicio}+=1.26`);
         tl.to(s.cpu, { '--luz': 1, duration: 0.6 }, `${inicio}+=1.26`);
         tl.to(s.llCpu, { autoAlpha: 1, duration: 0.55 }, `${inicio}+=1.35`);
       }

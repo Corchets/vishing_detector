@@ -1048,6 +1048,7 @@ body.sin-cursor { cursor: none; }
 }
 
 .die {
+  --foco: 0;
   position: absolute;
   left: 907px;
   top: 190px;
@@ -1079,10 +1080,11 @@ body.sin-cursor { cursor: none; }
   position: absolute;
   border-radius: 9px;
   overflow: hidden;
+  filter: brightness(calc(1 - .44 * var(--foco) * (1 - var(--luz))));
   border: 1px solid #68686d;
   background: linear-gradient(144deg, #29292d, #111113 76%, #252529);
-  box-shadow: inset 0 0 0 1px rgb(251 251 255 / calc(var(--luz) * .82)),
-    0 0 26px rgb(251 251 255 / calc(var(--luz) * .27)), 0 3px 8px #0009;
+  box-shadow: inset 0 0 0 3px rgb(251 251 255 / calc(var(--luz) * .92)),
+    0 2px 24px rgb(255 249 234 / calc(var(--luz) * .43)), 0 3px 8px #0009;
 }
 
 .die .bloque::before {
@@ -1090,7 +1092,7 @@ body.sin-cursor { cursor: none; }
   position: absolute;
   inset: 0;
   opacity: var(--luz);
-  background: linear-gradient(137deg, #f5f5f738, #c7c7cc12 58%, #b3b3b82b);
+  background: linear-gradient(137deg, #f5f5f759, #c7c7cc22 58%, #b3b3b840);
 }
 
 .die .bloque > span {
@@ -1100,9 +1102,9 @@ body.sin-cursor { cursor: none; }
   align-items: baseline;
   justify-content: space-between;
   gap: 4px;
-  font-size: 19px;
-  font-weight: 650;
-  color: #d9d9dd;
+  font-size: calc(19px + 9px * var(--luz));
+  font-weight: calc(650 + 90 * var(--luz));
+  color: color-mix(in srgb, #d9d9dd, var(--texto) calc(var(--luz) * 100%));
 }
 
 .die .bloque small {
@@ -1115,7 +1117,7 @@ body.sin-cursor { cursor: none; }
   position: absolute;
   overflow: hidden;
   border-radius: 3px;
-  border: 1px solid rgb(216 216 224 / calc(.29 + var(--luz) * .51));
+  border: 1px solid rgb(216 216 224 / calc(.29 + var(--luz) * .66));
   background:
     repeating-linear-gradient(90deg, #fff0 0 4px, #fff2 4px 5px, #fff0 5px 7px),
     repeating-linear-gradient(0deg, #fff0 0 5px, #fff1 5px 6px, #fff0 6px 9px),
@@ -1136,7 +1138,7 @@ body.sin-cursor { cursor: none; }
   position: absolute;
   inset: 0;
   opacity: var(--luz);
-  background: linear-gradient(144deg, #f5f5f779, #c7c7cc21 60%, #f5f5f769);
+  background: linear-gradient(144deg, #f5f5f79e, #c7c7cc42 60%, #f5f5f789);
 }
 
 .llamador {
