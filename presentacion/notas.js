@@ -115,7 +115,7 @@ const NOTAS = {
  },
  "especialista": {
   "bloque": "3. Cómo te estafan",
-  "pantalla": "Un punto que late, solo.",
+  "pantalla": "Un teléfono en llamada y su onda de voz, que llega a un oído ámbar rodeado de anillos que laten.",
   "pasos": [
    [
     {
@@ -167,7 +167,7 @@ const NOTAS = {
  },
  "chat": {
   "bloque": "4. La idea",
-  "pantalla": "«Más que un chat.» · «Lee la conversación mientras ocurre.»",
+  "pantalla": "«Más que un chat.» · «Lee la conversación mientras ocurre.» A la derecha, una transcripción «En vivo»: entran los turnos de dos voces y un resaltado ámbar sigue la lectura.",
   "pasos": [
    [
     {
@@ -332,7 +332,7 @@ const NOTAS = {
  },
  "corpus": {
   "bloque": "5. Cómo llegamos y qué logramos",
-  "pantalla": "«Cientos de conversaciones escritas para probar», en mosaico: «Para desarrollar y ajustar» y, con candado, «Guardadas hasta el final».",
+  "pantalla": "«Cientos de conversaciones escritas para probar», y las fichas entran en diagonal hasta armar dos mosaicos: «Para desarrollar y ajustar» y, con candado, «Guardadas hasta el final».",
   "pasos": [
    [
     {
@@ -500,7 +500,7 @@ const NOTAS = {
  },
  "tamanos": {
   "bloque": "6. Desafíos y próximos pasos",
-  "pantalla": "Dos círculos: «Nuestro modelo: 8 mil millones de parámetros» y, mucho más grande, «Los más grandes: cientos de miles de millones».",
+  "pantalla": "Dos esferas de puntos: una blanca y chica, «Nuestro modelo: 8 mil millones de parámetros», y otra gris, mucho más grande, «Los más grandes: cientos de miles de millones».",
   "pasos": [
    [
     {

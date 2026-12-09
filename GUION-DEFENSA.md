@@ -88,7 +88,7 @@ error». [→] Y ahora se suma la inteligencia artificial: con unos segundos de 
 
 Y no les pasa solo a los mayores: le puede pasar a cualquiera. Te llaman cuando no lo esperás, te ponen nervioso y tenés que decidir en el momento, mientras del otro lado te siguen hablando.
 
-*[`especialista` · Un punto que late, solo.]*
+*[`especialista` · Un teléfono en llamada y su onda de voz, que llega a un oído ámbar rodeado de anillos que laten.]*
 
 Ahora imaginen que cada vez que atienden un número desconocido, tienen al lado un especialista en detectar estafas que escucha la llamada con ustedes. No se mete en nada más y no se acuerda de nada después. Solo está atento a una cosa: si esto se parece a una estafa. Y si se parece, les avisa.
 
@@ -109,7 +109,8 @@ Para que esa ayuda sirva, tiene que cumplir tres cosas.
 Nosotros desarrollamos ese especialista. Se llama Vishing Detector: una inteligencia artificial que funciona dentro
 de tu celular. La conversación nunca sale de ahí, y cuando cortás, se borra.
 
-*[`chat` · «Más que un chat.» · «Lee la conversación mientras ocurre.»]*
+*[`chat` · «Más que un chat.» · «Lee la conversación mientras ocurre.» A la derecha, una transcripción «En vivo»:
+entran los turnos de dos voces y un resaltado ámbar sigue la lectura.]*
 
 Cuando pensamos en inteligencia artificial, casi todos pensamos en un chat: le preguntás algo y te contesta. Pero el
 mismo tipo de modelo puede hacer algo más útil acá: leer la conversación mientras ocurre y darse cuenta de hacia dónde va.
@@ -174,8 +175,8 @@ Llegar a que esto funcione, y que entre en un celular, no fue fácil.
 
 Para probarlo, primero necesitábamos llamadas, y no encontramos llamadas públicas de estafas en español.
 
-*[`corpus` · «Cientos de conversaciones escritas para probar», en mosaico: «Para desarrollar y ajustar» y, con
-candado, «Guardadas hasta el final».]*
+*[`corpus` · «Cientos de conversaciones escritas para probar», y las fichas entran en diagonal hasta armar dos
+mosaicos: «Para desarrollar y ajustar» y, con candado, «Guardadas hasta el final».]*
 
 Así que tomamos las distintas modalidades que advierten los organismos oficiales y, con ayuda de la inteligencia artificial,
 escribimos cientos de conversaciones. Estafas, y también llamadas legítimas difíciles de diferenciar: muchas hablan de
@@ -250,8 +251,8 @@ teléfono. Eso nos limita a modelos abiertos y lo bastante chicos para entrar en
 Ahí las opciones se reducen mucho. Hubiera sido mucho más fácil usar uno de los modelos más grandes por internet, pero
 [→] la llamada viajaría a un servidor ajeno, sin buena conexión no funcionaría y cada consulta tendría un costo.
 
-*[`tamanos` · Dos círculos: «Nuestro modelo: 8 mil millones de parámetros» y, mucho más grande, «Los más grandes:
-cientos de miles de millones».]*
+*[`tamanos` · Dos esferas de puntos: una blanca y chica, «Nuestro modelo: 8 mil millones de parámetros», y otra gris,
+mucho más grande, «Los más grandes: cientos de miles de millones».]*
 
 Una de las principales diferencias con los modelos más grandes es la cantidad de parámetros. Los parámetros son,
 básicamente, lo que el modelo aprendió: cuantos más tiene, más matices entiende, pero más memoria y procesamiento
