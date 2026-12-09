@@ -30,7 +30,7 @@ const NOTAS = {
    [
     {
      "o": "Mateo",
-     "t": "Soy Mateo Antenucci y, junto con Ignacio Albarracín, Luciano Grosso y Evaristo Villalobo, nos propusimos algo concreto: que el propio teléfono se dé cuenta si una llamada puede ser una estafa, y avise antes de que sea tarde."
+     "t": "Soy Mateo Antenucci. Junto con Ignacio Albarracín, Luciano Grosso y Evaristo Villalobo nos propusimos algo concreto: que el propio teléfono detecte si una llamada puede ser una estafa, y avise antes de que sea tarde."
     }
    ]
   ]
@@ -42,7 +42,7 @@ const NOTAS = {
    [
     {
      "o": "Mateo",
-     "t": "Lo que escucharon tiene nombre: vishing. Viene del inglés: voice y phishing, el engaño para robar datos. Estas estafas por teléfono utilizan técnicas para manipular a una persona y llevarla a hacer algo que no haría."
+     "t": "Lo que escucharon tiene nombre: vishing. Viene del inglés: voice y phishing, el engaño para robar datos. Son estafas por teléfono que manipulan a una persona para que haga algo que no haría."
     }
    ]
   ]
@@ -54,19 +54,19 @@ const NOTAS = {
    [
     {
      "o": "Mateo",
-     "t": "Algunos te hablan con mucha amabilidad y te arman un cuento creíble."
+     "t": "Algunos te hablan con amabilidad y te arman un cuento creíble."
     }
    ],
    [
     {
      "o": "Mateo",
-     "t": "Otros buscan asustarte: un problema con tu cuenta, un familiar en peligro."
+     "t": "Otros te asustan: un problema con tu cuenta, un familiar en peligro."
     }
    ],
    [
     {
      "o": "Mateo",
-     "t": "Te apuran y te piden que no cortes, para que actúes antes de pensar. A veces hasta tienen datos tuyos, y eso lo vuelve todavía más creíble. Todo con un mismo objetivo: que entregues algo. Un código que te llegó por mensaje, los datos de tu tarjeta, una transferencia."
+     "t": "Te apuran y te piden que no cortes, para que actúes antes de pensar. A veces hasta tienen datos tuyos, y eso te hace confiar. Todo con un mismo objetivo: que entregues algo. Un código que te llegó por mensaje, los datos de tu tarjeta, una transferencia."
     }
    ]
   ]
@@ -78,7 +78,7 @@ const NOTAS = {
    [
     {
      "o": "Mateo",
-     "t": "Hay muchas versiones, y los organismos oficiales y los propios bancos advierten sobre ellas: el familiar que tuvo un accidente,"
+     "t": "Hay muchas versiones, y los bancos y los organismos oficiales advierten sobre ellas: el familiar que tuvo un accidente,"
     }
    ],
    [
@@ -120,7 +120,7 @@ const NOTAS = {
    [
     {
      "o": "Mateo",
-     "t": "Ahora imaginen que cada vez que atienden un número desconocido, tienen al lado un especialista en detectar estafas que escucha la llamada con ustedes. No se mete en nada más y no se acuerda de nada después. Solo está atento a una cosa: si esto se parece a una estafa. Y si se parece, les avisa."
+     "t": "Ahora imaginen que, cada vez que atienden un número desconocido, tienen al lado a un especialista en estafas que escucha la llamada con ustedes. No se mete en nada más y no se acuerda de nada después. Solo está atento a una cosa: si esto se parece a una estafa. Y si se parece, les avisa."
     }
    ]
   ]
@@ -142,13 +142,13 @@ const NOTAS = {
    [
     {
      "o": "Mateo",
-     "t": "No avisar por cualquier cosa: que alguien diga «código» o «banco» no vuelve estafa a la llamada. Si el aviso salta siempre, se deja de escuchar."
+     "t": "No avisar por cualquier cosa: que alguien diga «código» o «banco» no convierte la llamada en una estafa. Si el aviso salta siempre, uno deja de hacerle caso."
     }
    ],
    [
     {
      "o": "Mateo",
-     "t": "Y no contarle nada a nadie: la conversación es de lo más privado que tenemos, y no queremos que salga del teléfono."
+     "t": "Y no contarle nada a nadie: una conversación es de lo más privado que tenemos, y no tiene que salir del teléfono."
     }
    ]
   ]
@@ -160,7 +160,7 @@ const NOTAS = {
    [
     {
      "o": "Luciano",
-     "t": "Nosotros desarrollamos ese especialista. Se llama Vishing Detector: una inteligencia artificial que funciona dentro de tu celular. La conversación nunca sale de ahí, y cuando cortás, se borra, respetando tu privacidad al 100 %."
+     "t": "Nosotros desarrollamos ese especialista. Se llama Vishing Detector: una inteligencia artificial que funciona dentro de tu celular. Cuando cortás, la conversación se borra."
     }
    ]
   ]
@@ -172,14 +172,14 @@ const NOTAS = {
    [
     {
      "o": "Luciano",
-     "t": "Cuando pensamos en inteligencia artificial, casi todos pensamos en un chat: le preguntás algo y te contesta. Pero el mismo tipo de modelo puede hacer algo más útil acá: leer la conversación mientras ocurre y darse cuenta de hacia dónde va."
+     "t": "Cuando pensamos en inteligencia artificial, casi todos pensamos en un chat: le preguntás algo y te contesta. Pero ese mismo tipo de modelo puede leer una conversación mientras ocurre y ver hacia dónde va."
     }
    ]
   ]
  },
  "inmersion": {
   "bloque": "4. La idea",
-  "pantalla": "Arriba, «Escucha → Lee → Avisa». El teléfono: de un lado entra la voz y del otro sale el texto, con quién lo dijo («¿Hola?», «Buenas tardes, ¿hablo con la señora Marta Ruiz?»). Después, el teléfono que se abre, el procesador, el modelo leyendo la llamada y el aviso.",
+  "pantalla": "Arriba, «Escucha → Lee → Avisa». El teléfono: de un lado entra la voz y del otro sale el texto, con quién lo dijo («¿Hola?», «Buenas tardes, ¿hablo con la señora Marta Ruiz?»). Después, el teléfono que se abre, el procesador, el modelo leyendo la llamada y el aviso. En esta escena cada clic mueve la pantalla entre uno y seis segundos: se aprieta y se habla encima.",
   "pasos": [
    [
     {
@@ -187,42 +187,38 @@ const NOTAS = {
      "t": "El sistema hace tres cosas. Primero, escucha:"
     },
     {
-     "n": "sin clic, del otro lado del teléfono sale el texto"
+     "n": "sin clic, del otro lado del teléfono sale el texto y, al final, el nombre del reconocedor"
     },
     {
      "o": "Luciano",
-     "t": "un reconocedor de voz pasa a texto lo que dice cada uno. Usamos el modelo Parakeet, de NVIDIA."
+     "t": "un reconocedor de voz pasa a texto lo que dice cada uno. Usamos Parakeet, de NVIDIA."
     }
    ],
    [
     {
-     "n": "El teléfono se abre en capas: «Todo pasa dentro del teléfono». Enseguida, sin clic, el procesador del iPhone: la CPU corre el reconocedor."
+     "n": "El teléfono se abre en capas: «Todo pasa dentro del teléfono». Enseguida, sin clic, va al procesador del iPhone y se enciende la CPU."
     },
     {
      "o": "Luciano",
-     "t": "Y todo esto pasa adentro del teléfono, en su procesador: el ASR corre en la CPU."
+     "t": "Todo esto pasa adentro del teléfono, en su procesador: el reconocedor corre en la CPU."
     }
    ],
    [
     {
-     "o": "Luciano",
-     "t": "Después, lee:"
-    },
-    {
-     "n": "la GPU corre el modelo"
+     "n": "Se enciende la GPU."
     },
     {
      "o": "Luciano",
-     "t": "en la GPU corre un modelo de lenguaje que, cada vez que quien llama termina de hablar, lee toda la conversación hasta ese momento y responde con un solo número, entre cero y uno, que significa qué tan probable es que sea una estafa. Con la llamada del principio pasa esto."
+     "t": "Después, lee. En la GPU corre un modelo de lenguaje."
     }
    ],
    [
     {
-     "n": "Aparecen «¿Hola?» y «Buenas tardes, ¿hablo con la señora Marta Ruiz?» en la conversación, sin sonido. El medidor marca 0,1."
+     "n": "Entra al modelo. Aparecen «¿Hola?» y «Buenas tardes, ¿hablo con la señora Marta Ruiz?», sin sonido, y a los cuatro segundos el medidor marca 0,1."
     },
     {
      "o": "Luciano",
-     "t": "0,1. Que sepan su nombre todavía no dice nada."
+     "t": "Cada vez que quien llama termina de hablar, lee toda la conversación hasta ese momento y responde con un solo número, entre cero y uno: qué tan probable es que sea una estafa. Con el saludo de la llamada del principio, 0,1: que sepan su nombre todavía no dice nada."
     }
    ],
    [
@@ -231,13 +227,13 @@ const NOTAS = {
     },
     {
      "o": "Luciano",
-     "t": "Pero con la frase siguiente, el riesgo sube a 0,6: se presenta como el banco, plantea un problema y pide datos. Es el abc de una estafa."
+     "t": "Pero con la frase siguiente sube a 0,6: se presenta como el banco, plantea un problema y pide datos. Es el abc de una estafa."
     }
    ],
    [
     {
      "o": "Luciano",
-     "t": "Y por último, avisa: si ese número llega a 0,3, aparece el aviso."
+     "t": "Y por último, avisa: cuando ese número llega a 0,3, aparece el aviso."
     },
     {
      "n": "Sin clic, el aviso pasa a verse grande: anexo A."
@@ -256,19 +252,19 @@ const NOTAS = {
    [
     {
      "o": "Luciano",
-     "t": "¿Y cómo sabe qué buscar? En cada consulta, el modelo lee una instrucción fija, lo que se llama el system prompt. La escribimos nosotros, a partir de las advertencias oficiales. Primero, le explica al modelo cómo se arma una estafa: alguien que se hace pasar por alguien de confianza, algo que preocupa o apura, y un pedido para quedarse con tu plata o tus datos."
+     "t": "¿Y cómo sabe qué buscar? En cada consulta, el modelo lee una instrucción fija, el system prompt, que escribimos a partir de las advertencias oficiales. Primero le explica ese abc: cómo se arma una estafa."
     }
    ],
    [
     {
      "o": "Luciano",
-     "t": "Después, le suma los consejos de siempre: a quien te llamó no se le dicta un código."
+     "t": "Después le suma los consejos de siempre: a quien te llamó no se le dicta un código."
     }
    ],
    [
     {
      "o": "Luciano",
-     "t": "Y por último, le aclara lo que no alcanza para sospechar: una llamada legítima también puede pedir tu nombre, avisarte de un problema u ofrecerte algo."
+     "t": "Y por último le aclara lo que no alcanza para sospechar: una llamada legítima también puede pedir tu nombre, avisarte de un problema u ofrecerte algo."
     }
    ]
   ]
@@ -289,7 +285,7 @@ const NOTAS = {
    [
     {
      "o": "Luciano",
-     "t": "Si llamás vos al banco, o te llama alguien de tus contactos, no se prende: cuando uno llama, es normal que le pidan datos, y una llamada de un contacto casi nunca es una estafa. Analizar esas llamadas solo sumaría falsas alarmas y gastaría recursos, como la batería."
+     "t": "Si llamás vos al banco o te llama un contacto, no se prende: cuando uno llama, es normal que le pidan datos, y un contacto casi nunca es una estafa. Analizar esas llamadas solo sumaría falsas alarmas y gastaría batería."
     }
    ]
   ]
@@ -301,11 +297,11 @@ const NOTAS = {
    [
     {
      "o": "Luciano",
-     "t": "Y lo pensamos como una función del teléfono, no como una app: Android e iOS no dejan escuchar el audio de una llamada a nada que no venga de fábrica. Por eso una protección así tiene que venir con el teléfono, y no depender de que alguien pague por ella."
+     "t": "Y lo pensamos como una función del teléfono, no como una app: Android e iOS solo le dan el audio de una llamada a lo que viene de fábrica. Por eso una protección así tiene que venir con el teléfono, y no depender de que alguien la pague."
     },
     {
      "o": "Luciano",
-     "t": "Llegar a que esto funcione, y que entre en un celular, no fue fácil."
+     "t": "Lograr que funcione, y que entre en un celular, no fue fácil."
     }
    ]
   ]
@@ -317,7 +313,7 @@ const NOTAS = {
    [
     {
      "o": "Ignacio",
-     "t": "Para probarlo, primero necesitábamos llamadas, y no encontramos llamadas públicas de estafas en español."
+     "t": "Para probarlo, primero necesitábamos llamadas. Y de estafas en español no encontramos ninguna pública."
     }
    ]
   ]
@@ -329,31 +325,32 @@ const NOTAS = {
    [
     {
      "o": "Ignacio",
-     "t": "Así que tomamos las distintas modalidades que advierten los organismos oficiales y, con ayuda de la inteligencia artificial, escribimos cientos de conversaciones. Estafas, y también llamadas legítimas difíciles de diferenciar: muchas hablan de un banco, de un pago o de un código, pero en un contexto normal."
+     "t": "Así que tomamos las modalidades que advierten los organismos oficiales y, con ayuda de la inteligencia artificial, escribimos cientos de conversaciones: estafas, y también llamadas legítimas difíciles de distinguir."
     }
    ],
    [
     {
      "o": "Ignacio",
-     "t": "Una parte quedó guardada sin usar hasta el final, para probar el sistema con llamadas que nunca había visto."
+     "t": "Una parte quedó guardada hasta el final, para probar el sistema con llamadas que nunca había visto."
     }
    ]
   ]
  },
  "reales": {
   "bloque": "5. Cómo llegamos y qué logramos",
-  "pantalla": "«Y llamadas reales.» · «Estafas de Corea» · «Llamadas en inglés de una empresa de telecomunicaciones» · «Traducidas al español.»",
+  "pantalla": "«Y llamadas reales.» y, sin clic, «Estafas de Corea» · «Llamadas en inglés de una empresa de telecomunicaciones» · «Traducidas al español.»",
   "pasos": [
    [
     {
      "o": "Ignacio",
-     "t": "Y como no queríamos quedarnos solo con las que escribimos nosotros, también lo probamos con algunas llamadas reales,"
-    }
-   ],
-   [
+     "t": "Y para no quedarnos solo con las nuestras, también lo probamos con algunas llamadas reales:"
+    },
+    {
+     "n": "sin clic, aparecen las dos fuentes y «Traducidas al español»"
+    },
     {
      "o": "Ignacio",
-     "t": "traducidas al español: estafas de Corea y llamadas en inglés de una empresa de telecomunicaciones."
+     "t": "estafas de Corea y llamadas en inglés de una empresa de telecomunicaciones, todas traducidas al español."
     }
    ]
   ]
@@ -371,7 +368,7 @@ const NOTAS = {
    [
     {
      "o": "Ignacio",
-     "t": "Primero, ir más allá de las palabras. Empezamos con un detector por palabras clave, que levanta sospecha cuando aparecen términos como «código» o «transferencia». Era mucho más rápido y liviano, pero la estafa no está en una palabra, sino en hacia dónde va la conversación. Para eso hacía falta un modelo de lenguaje."
+     "t": "Primero, ir más allá de las palabras. Empezamos con un detector de palabras clave, que sospecha cuando aparece «código» o «transferencia». Era rápido y liviano, pero la estafa no está en una palabra: hacía falta un modelo de lenguaje."
     }
    ],
    [
@@ -383,13 +380,13 @@ const NOTAS = {
    [
     {
      "o": "Ignacio",
-     "t": "Tercero, cambiar la pregunta. Al principio le pedíamos que buscara si a la persona ya le habían pedido algo peligroso. Ahora le pedimos que mire qué busca el que llama: la intención oculta. Con ese cambio, muchas más estafas recibieron el aviso antes del pedido."
+     "t": "Tercero, cambiar la pregunta. Al principio le preguntábamos si a la persona ya le habían pedido algo peligroso. Ahora, qué busca el que llama: su intención. Con ese cambio, muchas más estafas recibieron el aviso antes del pedido."
     }
    ],
    [
     {
      "o": "Ignacio",
-     "t": "Y cuarto, pedirle menos. Antes consultaba en cada frase, y en cada una escribía el riesgo y el motivo, pero en el teléfono no llegaba a tiempo. Ahora consulta solo cuando termina de hablar quien llama, y contesta solo un número. El motivo lo escribe únicamente cuando avisa."
+     "t": "Y cuarto, pedirle menos. Antes consultaba en cada frase y escribía el riesgo y el motivo: en el teléfono no llegaba a tiempo. Ahora consulta solo cuando habla quien llama y contesta un número; el motivo lo escribe únicamente cuando avisa."
     }
    ]
   ]
@@ -401,7 +398,7 @@ const NOTAS = {
    [
     {
      "o": "Ignacio",
-     "t": "Así, en un iPhone 15 Pro Max, junto con el reconocedor de voz, responde en alrededor de un segundo cada vez que quien llama termina de hablar."
+     "t": "Así, en un iPhone 15 Pro Max y con el reconocedor de voz andando, responde en alrededor de un segundo."
     }
    ]
   ]
@@ -455,13 +452,13 @@ const NOTAS = {
    [
     {
      "o": "Evaristo",
-     "t": "Cuando miramos en qué llamadas legítimas avisa de más, aparecen sobre todo las de empresas que llaman a sus clientes para ofrecerles algo o pedirles que confirmen datos,"
+     "t": "¿Y dónde avisa de más? Sobre todo en llamadas de empresas a sus clientes, para ofrecerles algo o pedirles que confirmen datos,"
     }
    ],
    [
     {
      "o": "Evaristo",
-     "t": "como las llamadas reales de la empresa de telecomunicaciones: ahí avisó en la mitad. Por la forma, el detector las confunde con una estafa. Ese es el desafío que queda: avisar menos en esas llamadas sin dejar pasar las estafas."
+     "t": "como las llamadas reales de la empresa de telecomunicaciones: ahí avisó en la mitad. Por la forma, se parecen a una estafa. Ese es el desafío que queda: avisar menos en esas llamadas sin dejar pasar las estafas."
     }
    ]
   ]
@@ -473,7 +470,7 @@ const NOTAS = {
    [
     {
      "o": "Evaristo",
-     "t": "Parte de la dificultad está en el modelo. Desde el principio decidimos que, por privacidad, todo pase dentro del teléfono. Eso nos limita a modelos abiertos y lo bastante chicos para entrar en un celular. Ahí las opciones se reducen mucho. Hubiera sido mucho más fácil usar uno de los modelos más grandes por internet, pero"
+     "t": "Parte de la dificultad está en el modelo. Que todo pase dentro del teléfono nos limita a modelos abiertos y lo bastante chicos para entrar en un celular, y ahí hay pocas opciones. Era más fácil usar por internet uno de los modelos grandes, pero"
     }
    ],
    [
@@ -491,7 +488,7 @@ const NOTAS = {
    [
     {
      "o": "Evaristo",
-     "t": "Una de las principales diferencias con los modelos más grandes es la cantidad de parámetros. Los parámetros son, básicamente, lo que el modelo aprendió: cuantos más tiene, más matices entiende, pero más memoria y procesamiento necesita. El nuestro tiene ocho mil millones;"
+     "t": "La gran diferencia con esos modelos es la cantidad de parámetros, que son lo que el modelo aprendió: cuantos más tiene, más matices entiende, pero más memoria y procesamiento necesita. El nuestro tiene ocho mil millones;"
     }
    ],
    [
@@ -509,7 +506,7 @@ const NOTAS = {
    [
     {
      "o": "Evaristo",
-     "t": "La tecnología avanza rápido, y no sería raro que aparezcan modelos más chicos y más capaces. Pero para no depender de eso, proponemos dos pasos."
+     "t": "La tecnología avanza rápido, y es probable que aparezcan modelos más chicos y más capaces. Pero para no depender de eso, proponemos dos pasos."
     }
    ]
   ]
@@ -527,7 +524,7 @@ const NOTAS = {
    [
     {
      "o": "Evaristo",
-     "t": "Sin embargo, conseguir esa cantidad de llamadas reales en español, de forma pública, no es nada fácil."
+     "t": "El problema, como contó Ignacio, es que esas llamadas reales en español hoy no son públicas."
     }
    ]
   ]
@@ -539,13 +536,13 @@ const NOTAS = {
    [
     {
      "o": "Evaristo",
-     "t": "El segundo es que llegue a la mayor cantidad de gente. Hoy necesita un celular de gama alta."
+     "t": "El segundo es que llegue a más gente. Hoy necesita un celular de gama alta."
     }
    ],
    [
     {
      "o": "Evaristo",
-     "t": "Para bajar ese requisito, el mismo entrenamiento se puede hacer con un modelo aún más chico: si aprende de las respuestas de uno más grande, podría acercarse a él en esta única tarea y entrar en teléfonos más baratos."
+     "t": "Para bajar ese requisito, se puede entrenar un modelo todavía más chico con las respuestas de uno más grande: en esta única tarea podría acercársele, y entraría en teléfonos más baratos."
     }
    ]
   ]
@@ -557,23 +554,25 @@ const NOTAS = {
    [
     {
      "o": "Evaristo",
-     "t": "Todavía hay mucho por hacer, pero con esto sentamos las bases: demostramos que un modelo que entra en un teléfono puede avisar a tiempo en la mayoría de las estafas, en español y sin que la conversación salga de ahí."
+     "t": "Queda mucho por hacer, pero con esto sentamos las bases: demostramos que un modelo que entra en un teléfono puede avisar a tiempo en la mayoría de las estafas, en español y sin que la conversación salga de ahí."
     },
     {
      "o": "Mateo",
      "t": "Volvamos a esa llamada. Esta vez, con el detector."
+    },
+    {
+     "n": "Se dice con «Sentamos las bases» todavía en pantalla. El clic que sigue pasa al cierre y la llamada arranca sola."
     }
    ]
   ]
  },
  "cierre": {
   "bloque": "7. Cierre",
-  "pantalla": "Suena el teléfono. Los mismos dos teléfonos y los subtítulos; debajo del de Marta se lee «Detector escuchando». Se repiten las frases 1 a 4 de la apertura. Poco más de un segundo después de la frase 4, que es lo que tarda el detector, aparece el aviso en el teléfono de Marta, con un sonido, el rótulo pasa a «Posible estafa» y queda unos segundos para que se lea.",
+  "pantalla": "Negro, un segundo y medio, y suena el teléfono. Los mismos dos teléfonos y los subtítulos; debajo del de Marta se lee «Detector escuchando». Se repiten las frases 1 a 4 de la apertura. Poco más de un segundo después de la frase 4, que es lo que tarda el detector, aparece el aviso en el teléfono de Marta, con un sonido, el rótulo pasa a «Posible estafa» y queda unos segundos para que se lea.",
   "pasos": [
-   [],
    [
     {
-     "n": "Arranca la llamada. El aviso aparece solo. No se toca nada hasta que corta."
+     "n": "Sin clic: la llamada arranca sola al llegar a esta pantalla y el aviso aparece solo. No se toca nada hasta que corta."
     },
     {
      "n": "Audio · Marta: «…Mire, mejor llamo yo al banco.»"
