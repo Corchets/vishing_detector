@@ -244,7 +244,7 @@ const NOTAS = {
     },
     {
      "o": "Luciano",
-     "t": "Esto es lo que ve la persona: el motivo y qué conviene hacer. El aviso no corta la llamada: solo sugiere qué hacer."
+     "t": "Esto es lo que ve la persona: el motivo y qué conviene hacer. El aviso no corta la llamada: solo lo sugiere."
     }
    ]
   ]

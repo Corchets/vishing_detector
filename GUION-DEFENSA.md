@@ -142,7 +142,7 @@ presenta como el banco, plantea un problema y pide datos. Es el abc de una estaf
 
 [→] Y por último, avisa: si ese número llega a 0,3, aparece el aviso. *(Sin clic, el aviso pasa a verse grande: anexo
 A.)* Esto es lo que ve la persona: el motivo y qué conviene hacer. El aviso no corta la
-llamada: solo sugiere qué hacer.
+llamada: solo lo sugiere.
 
 *[`prompt` · «Parte de la instrucción que lee en cada consulta» y tres fragmentos textuales, de a uno:
 «Una estafa telefónica suele armarse así: quien llama se presenta como alguien de confianza (…), plantea algo que
@@ -326,7 +326,7 @@ Lo que muestra el teléfono de Marta en el bloque 4 y en el cierre:
 >
 > **Cortá y llamá vos al número oficial.**
 
-En la versión grande del bloque 4, debajo: «El aviso no corta la llamada: solo sugiere verificar».
+En la versión grande del bloque 4, debajo: «El aviso no corta la llamada: solo sugiere qué hacer».
 
 - El motivo es el que escribió el detector con esta llamada (anexo B), sin cambios.
 - «Cortá y llamá vos al número oficial» es una línea fija de diseño, igual para cualquier estafa. El prototipo no la
