@@ -200,7 +200,7 @@ const NOTAS = {
     },
     {
      "o": "Luciano",
-     "t": "Todo esto pasa adentro del teléfono, en su procesador: el reconocedor corre en la CPU."
+     "t": "Ese reconocedor, el ASR, corre en la CPU del teléfono."
     }
    ],
    [

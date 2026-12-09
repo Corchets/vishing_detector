@@ -136,7 +136,7 @@ El sistema hace tres cosas. Primero, escucha: *(sin clic, del otro lado del tel�
 nombre del reconocedor)* un reconocedor de voz pasa a texto lo que dice cada uno. Usamos Parakeet, de NVIDIA.
 
 [→] *(El teléfono se abre en capas: «Todo pasa dentro del teléfono». Enseguida, sin clic, va al procesador del iPhone
-y se enciende la CPU.)* Todo esto pasa adentro del teléfono, en su procesador: el reconocedor corre en la CPU.
+y se enciende la CPU.)* Ese reconocedor, el ASR, corre en la CPU del teléfono.
 
 [→] *(Se enciende la GPU.)* Después, lee. En la GPU corre un modelo de lenguaje.
 
