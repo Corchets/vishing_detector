@@ -110,8 +110,8 @@ Para que esa ayuda sirva, tiene que cumplir tres cosas.
 *[`ia-celular` · «Vishing Detector» y, debajo, «Una inteligencia artificial dentro del celular».]*
 
 Nosotros desarrollamos ese especialista. Se llama Vishing Detector: una inteligencia artificial que funciona dentro
-de tu celular. La conversación no se manda a ningún servidor, ni siquiera a nosotros, y cuando cortás, se borra,
-respetando tu privacidad al 100 %.
+de tu celular. La conversación nunca sale de ahí, y cuando cortás, se borra, respetando tu privacidad al
+100 %.
 
 *[`chat` · «Más que un chat.» · «Lee la conversación mientras ocurre.» A la derecha, arriba, un chat: una pregunta y
 una respuesta que se escribe. Debajo, una conversación que llega turno por turno; el último se vuelve ámbar.]*
@@ -123,8 +123,8 @@ mismo tipo de modelo puede hacer algo más útil acá: leer la conversación mie
 quién lo dijo («¿Hola?», «Buenas tardes, ¿hablo con la señora Marta Ruiz?»). Después, el teléfono que se abre, el
 procesador, el modelo leyendo la llamada y el aviso.]*
 
-El sistema hace tres cosas. Primero, escucha: *(sin clic, del otro lado del teléfono sale el texto)* un reconocedor de voz,
-lo que se conoce como ASR, pasa a texto lo que dice cada uno. Usamos Parakeet, de NVIDIA.
+El sistema hace tres cosas. Primero, escucha: *(sin clic, del otro lado del teléfono sale el texto)* un reconocedor de voz
+pasa a texto lo que dice cada uno. Usamos Parakeet, de NVIDIA.
 
 [→] *(El teléfono se abre en capas: «Todo pasa dentro del teléfono». Enseguida, sin clic, el procesador del iPhone: la
 CPU corre el reconocedor.)* Y todo esto pasa adentro del teléfono, en su procesador: el ASR corre en la CPU.
@@ -141,8 +141,8 @@ datos con usted». El medidor pasa el umbral y se resaltan las tres partes de la
 presenta como el banco, plantea un problema y pide datos. Es el abc de una estafa.
 
 [→] Y por último, avisa: si ese número llega a 0,3, aparece el aviso. *(Sin clic, el aviso pasa a verse grande: anexo
-A.)* Esto es lo que ve la persona: el motivo y qué conviene hacer, que es cortar y
-llamar uno mismo al número oficial. El aviso no corta la llamada: solo sugiere verificar.
+A.)* Esto es lo que ve la persona: el motivo y qué conviene hacer. El aviso no corta la
+llamada: solo sugiere qué hacer.
 
 *[`prompt` · «Parte de la instrucción que lee en cada consulta» y tres fragmentos textuales, de a uno:
 «Una estafa telefónica suele armarse así: quien llama se presenta como alguien de confianza (…), plantea algo que
@@ -163,7 +163,7 @@ escuchando; debajo, «Mamá» y «Llamás vos al banco», con el detector apagad
 Y para no avisar de más, el detector se activa solo cuando te llama un número que no tenés agendado. *(Sin clic,
 aparece el número desconocido, con el detector escuchando.)* [→] Si llamás vos al banco, o te llama alguien de tus
 contactos, no hace nada: cuando llamás vos, es normal que te pidan datos, y una llamada de un contacto casi nunca es
-una estafa. Analizar esas llamadas solo sumaría falsas alarmas y gastaría batería.
+una estafa. Analizar esas llamadas solo sumaría falsas alarmas y gastaría recursos, como la batería.
 
 *[`funcion` · «Una función del teléfono, no una app.»]*
 
