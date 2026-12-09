@@ -9,12 +9,12 @@ Página web a pantalla completa para la defensa del 2026-12-11. El texto que se 
 open -a "Google Chrome" presentacion/index.html
 ```
 
-No necesita internet ni servidor. Al abrir, una tecla cualquiera habilita el sonido; `F` pone pantalla completa.
+No necesita internet ni servidor. Al abrir, una tecla cualquiera o un clic habilita el sonido; `F` pone pantalla completa.
 
 | Tecla | Qué hace |
 |---|---|
-| `→`, espacio, `PageDown`, clicker | Avanza un paso |
-| `←`, `PageUp` | Retrocede un paso, sin animar |
+| `→`, espacio, `PageDown`, clicker, clic del mouse | Avanza un paso |
+| `←`, `PageUp`, clic derecho | Retrocede un paso, sin animar |
 | `1` a `7` | Salta al comienzo de ese bloque del guion |
 | `S` | Corta la llamada que está sonando, sin avanzar |
 | `B` o `.` | Pantalla negra (el botón de pantalla negra del clicker) |
@@ -22,7 +22,7 @@ No necesita internet ni servidor. Al abrir, una tecla cualquiera habilita el son
 | `E` | Abre o cierra el modo ensayo: el guion al lado de la pantalla |
 | `F` | Pantalla completa |
 
-Mientras suena la llamada, `→` no hace nada: así un clic de más no la corta. Dos avances
+Mientras suena la llamada, `→` y el clic no hacen nada: así un clic de más no la corta. Dos avances
 en menos de 0,3 s cuentan como uno, por si el clicker manda un doble clic.
 
 Para ensayar sin escuchar la llamada entera: mientras suena, al mover el mouse aparece abajo a la derecha el botón
@@ -33,7 +33,7 @@ La dirección guarda la escena y el paso (`index.html#inmersion/3`): al recargar
 ## Para ensayar
 
 - **Modo ensayo:** la tecla `E` (o `index.html?ensayo`) muestra, al lado de cada pantalla, quién habla, qué dice en ese paso y qué
-  hace el próximo clic, con un reloj que arranca con la primera tecla. Se abre con
+  hace el próximo clic, con un reloj que arranca con la primera tecla o el primer clic. Se abre con
   `open -a "Google Chrome" "file://$PWD/presentacion/index.html?ensayo"`.
 - **Hoja por orador:** `guion.html` muestra el guion entero o el de cada uno (Mateo, Luciano, Ignacio, Evaristo),
   con cada clic marcado y la última frase del anterior. Imprimir guarda el PDF de cada uno.

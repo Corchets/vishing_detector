@@ -16,12 +16,14 @@ const Ensayo = (() => {
     <div class="ens-bloque"></div>
     <div class="ens-ahora"></div>
     <div class="ens-proximo"><div class="ens-titulo">Próximo clic</div><div class="ens-cuerpo"></div></div>
-    <div class="ens-pie">→ avanza · ← retrocede · S corta la llamada · E cierra el guion · <a href="guion.html" target="_blank">hoja por orador</a></div>`;
+    <div class="ens-pie">→ o clic avanza · ← o clic derecho retrocede · S corta la llamada · E cierra el guion · <a href="guion.html" target="_blank">hoja por orador</a></div>`;
   document.body.appendChild(panel);
   const $ = (sel) => panel.querySelector(sel);
 
   let inicio = null;
-  document.addEventListener('keydown', () => { if (!inicio) inicio = performance.now(); });
+  const arrancarReloj = () => { if (!inicio) inicio = performance.now(); };
+  document.addEventListener('keydown', arrancarReloj);
+  document.addEventListener('click', arrancarReloj);
   setInterval(() => {
     if (!inicio) return;
     const s = Math.floor((performance.now() - inicio) / 1000);
