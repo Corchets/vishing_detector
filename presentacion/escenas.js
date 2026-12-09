@@ -572,8 +572,14 @@ ESCENAS.corpus = {
   },
   paso(tl, p, inicio, el) {
     if (p === 0) {
-      tl.fromTo(el.querySelectorAll('.fichas-corpus'), { clipPath: 'inset(0 0 100% 0)', opacity: 0 },
-        { clipPath: 'inset(0 0 0% 0)', opacity: 1, duration: 0.98 * duracionVisual, ease: 'power3.out' }, `${inicio}+=0.22`);
+      const desplazar = duracionVisual === 1;
+      el.querySelectorAll('.fichas-corpus').forEach((grupo, indice) => {
+        tl.fromTo(grupo.children, { opacity: 0, x: desplazar ? -8 : 0, y: desplazar ? 14 : 0 },
+          {
+            opacity: 1, x: 0, y: 0, duration: 0.38 * duracionVisual, ease: 'power2.out',
+            stagger: (i) => (Math.floor(i / 12) * 0.05 + (i % 12) * 0.042) * duracionVisual,
+          }, `${inicio}+=${0.27 + indice * 0.18 * duracionVisual}`);
+      });
     }
     if (p === 1) {
       const [desarrollo, reserva] = el.querySelectorAll('.grupo-corpus');
@@ -581,6 +587,47 @@ ESCENAS.corpus = {
       tl.to(reserva, { x: 36, duration: 0.72 * duracionVisual, ease: 'power3.inOut' }, inicio);
       tl.to(reserva.querySelector('.fichas-corpus'), { opacity: 0.68, duration: 0.44 * duracionVisual }, `${inicio}+=0.23`);
     }
+  },
+};
+
+ESCENAS.tamanos = {
+  preparar(el) {
+    const anguloDorado = Math.PI * (3 - Math.sqrt(5));
+    const giro = -Math.PI / 6;
+    const cosGiro = Math.cos(giro);
+    const senGiro = Math.sin(giro);
+
+    for (const esfera of el.querySelectorAll('.circulo')) {
+      const grande = esfera.classList.contains('grande');
+      const cantidad = grande ? 4200 : 96;
+      const puntos = [];
+      // Proyección ortográfica del hemisferio visible de una esfera de Fibonacci.
+      for (let i = 0; i < cantidad; i++) {
+        const z = 1 - 2 * (i + 0.5) / cantidad;
+        const radioParalelo = Math.sqrt(1 - z * z);
+        const x = Math.cos(i * anguloDorado) * radioParalelo;
+        const y = Math.sin(i * anguloDorado) * radioParalelo;
+        const profundidad = z * cosGiro - x * senGiro;
+        if (profundidad <= 0) continue;
+
+        const px = 500 + 495 * (x * cosGiro + z * senGiro);
+        const py = 500 + 495 * y;
+        const radio = (grande ? 4.2 : 16) * (0.35 + 0.65 * profundidad);
+        const r = radio.toFixed(1);
+        const diametro = (2 * radio).toFixed(1);
+        puntos.push(`M${(px - radio).toFixed(1)} ${py.toFixed(1)}a${r} ${r} 0 1 0 ${diametro} 0a${r} ${r} 0 1 0 -${diametro} 0z`);
+      }
+      esfera.querySelector('path').setAttribute('d', puntos.join(''));
+    }
+  },
+  paso(tl, p, inicio, el) {
+    const esfera = el.querySelector(`.circulo[data-paso="${p}"]`);
+    const desplazar = duracionVisual === 1;
+    const chico = p === 0;
+    tl.fromTo(esfera,
+      { opacity: 0, scale: desplazar ? (chico ? 0.78 : 0.96) : 1, y: desplazar ? 16 : 0 },
+      { opacity: 1, scale: 1, y: 0, duration: (chico ? 0.76 : 1.04) * duracionVisual, ease: 'power3.out' },
+      `${inicio}+=${chico ? 0.16 : 0}`);
   },
 };
 
