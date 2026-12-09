@@ -160,7 +160,7 @@ const NOTAS = {
    [
     {
      "o": "Luciano",
-     "t": "Nosotros desarrollamos ese especialista. Se llama Vishing Detector: una inteligencia artificial que funciona dentro de tu celular. La conversación nunca sale de ahí, y cuando cortás, se borra."
+     "t": "Nosotros desarrollamos ese especialista. Se llama Vishing Detector: una inteligencia artificial que funciona dentro de tu celular. La conversación no se manda a ningún servidor, ni siquiera a nosotros, y cuando cortás, se borra. Para algo tan privado como una llamada, tenía que ser así."
     }
    ]
   ]
@@ -191,12 +191,16 @@ const NOTAS = {
     },
     {
      "o": "Luciano",
-     "t": "un reconocedor de voz pasa a texto lo que dice cada uno."
+     "t": "un reconocedor de voz, Parakeet, de NVIDIA, pasa a texto lo que dice cada uno."
     }
    ],
    [
     {
      "n": "El teléfono se abre en capas: «Todo pasa dentro del teléfono». Enseguida, sin clic, el procesador del iPhone: la CPU corre el reconocedor."
+    },
+    {
+     "o": "Luciano",
+     "t": "Y todo esto pasa adentro del teléfono, en su procesador, el del iPhone 15 Pro Max: el reconocedor corre en la CPU."
     }
    ],
    [
@@ -209,7 +213,7 @@ const NOTAS = {
     },
     {
      "o": "Luciano",
-     "t": "cada vez que quien llama termina de hablar, el modelo lee toda la conversación hasta ese momento y responde con un solo número, entre cero y uno: qué tan probable es que sea una estafa. Con la llamada del principio pasa esto."
+     "t": "en la GPU corre un modelo de lenguaje que, cada vez que quien llama termina de hablar, lee toda la conversación hasta ese momento y responde con un solo número, entre cero y uno: qué tan probable es que sea una estafa. Con la llamada del principio pasa esto."
     }
    ],
    [
@@ -227,7 +231,7 @@ const NOTAS = {
     },
     {
      "o": "Luciano",
-     "t": "0,6. En una sola frase aparece el patrón de las advertencias: alguien que dice ser del banco, un problema que preocupa y un pedido de datos."
+     "t": "0,6. En una sola frase aparecen las tres señales de las que advierten los bancos: alguien que dice ser del banco, un problema que preocupa y un pedido de datos."
     }
    ],
    [
@@ -252,7 +256,7 @@ const NOTAS = {
    [
     {
      "o": "Luciano",
-     "t": "Para saber qué buscar, en cada consulta el modelo lee una instrucción que escribimos a partir de las advertencias oficiales. Le explica cómo se arma una estafa: quien llama se presenta como alguien de confianza, plantea algo que preocupa o apura, y va llevando a la persona a entregar algo para robarle plata o tomar sus cuentas."
+     "t": "Para saber qué buscar, en cada consulta el modelo lee una instrucción fija, lo que se llama el prompt del sistema. La escribimos a partir de las advertencias oficiales. Le explica cómo se arma una estafa: quien llama se presenta como alguien de confianza, plantea algo que preocupa o apura, y va llevando a la persona a entregar algo para robarle plata o tomar sus cuentas."
     }
    ],
    [
@@ -276,7 +280,7 @@ const NOTAS = {
    [
     {
      "o": "Luciano",
-     "t": "El detector se activa solo cuando te llama un número que no tenés agendado."
+     "t": "Y para no avisar de más, el detector se activa solo cuando te llama un número que no tenés agendado."
     },
     {
      "n": "Sin clic, aparece el número desconocido, con el detector escuchando."
@@ -285,7 +289,7 @@ const NOTAS = {
    [
     {
      "o": "Luciano",
-     "t": "Si llamás vos al banco, o te llama alguien de tus contactos, no hace nada. Por dos razones: una llamada de un contacto casi nunca es una estafa, así que nos ahorramos molestias de avisos falsos; y no tiene sentido gastar batería en llamadas que no lo necesitan."
+     "t": "Si llamás vos al banco, o te llama alguien de tus contactos, no hace nada: cuando llamás vos, es normal que te pidan datos, y una llamada de un contacto casi nunca es una estafa. Analizar esas llamadas solo sumaría falsas alarmas y gastaría batería."
     }
    ]
   ]
@@ -297,7 +301,7 @@ const NOTAS = {
    [
     {
      "o": "Luciano",
-     "t": "Y lo pensamos como una función del teléfono, no como una aplicación: Android e iOS no les dan a las aplicaciones acceso al audio de una llamada, y una protección así tiene que venir con el teléfono, no depender de que alguien pague por una app."
+     "t": "Y lo pensamos como una función del teléfono, no como una app: Android e iOS no dejan escuchar el audio de una llamada a nada que no venga de fábrica. Por eso una protección así tiene que venir con el teléfono, y no depender de que alguien pague por ella."
     },
     {
      "o": "Luciano",
