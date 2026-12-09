@@ -256,7 +256,7 @@ const NOTAS = {
    [
     {
      "o": "Luciano",
-     "t": "¿Y cómo sabe qué buscar? En cada consulta, el modelo lee una instrucción fija, lo que se llama el system prompt. La escribimos nosotros, a partir de las advertencias oficiales. Primero, le explica cómo se arma una estafa: alguien que se hace pasar por alguien de confianza, algo que preocupa o apura, y un pedido para quedarse con tu plata o tus cuentas."
+     "t": "¿Y cómo sabe qué buscar? En cada consulta, el modelo lee una instrucción fija, lo que se llama el system prompt. La escribimos nosotros, a partir de las advertencias oficiales. Primero, le explica al modelo cómo se arma una estafa: alguien que se hace pasar por alguien de confianza, algo que preocupa o apura, y un pedido para quedarse con tu plata o tus datos."
     }
    ],
    [

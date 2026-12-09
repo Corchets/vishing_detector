@@ -153,9 +153,9 @@ tomar sus cuentas» ·
 la vuelve una estafa».]*
 
 ¿Y cómo sabe qué buscar? En cada consulta, el modelo lee una instrucción fija, lo que se llama el system prompt. La
-escribimos nosotros, a partir de las advertencias oficiales. Primero, le explica cómo se arma una estafa: alguien que
-se hace pasar por alguien de confianza, algo que preocupa o apura, y un pedido para quedarse con tu plata o tus
-cuentas. [→] Después, le suma los consejos de siempre: a quien te llamó no se le dicta un código. [→] Y por último, le
+escribimos nosotros, a partir de las advertencias oficiales. Primero, le explica al modelo cómo se arma una estafa:
+alguien que se hace pasar por alguien de confianza, algo que preocupa o apura, y un pedido para quedarse con tu plata
+o tus datos. [→] Después, le suma los consejos de siempre: a quien te llamó no se le dicta un código. [→] Y por último, le
 aclara lo que no alcanza para sospechar: una llamada legítima también puede pedir tu nombre, avisarte de un problema u
 ofrecerte algo.
 
