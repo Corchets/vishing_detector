@@ -9,14 +9,14 @@ Versión del 2026-12-08. Unos 20 minutos, con los cuatro hablando.
 
 | # | Bloque | Quién | Tiempo |
 |---|---|---|---|
-| 1 | Apertura: la llamada | Audio y Mateo | 1:05 |
+| 1 | Apertura: la llamada | Audio y Mateo | 1:10 |
 | 2 | Presentación del equipo | Mateo | 0:20 |
-| 3 | Cómo te estafan | B | 2:50 |
-| 4 | La idea | C | 3:20 |
-| 5 | Cómo llegamos y qué logramos | D | 3:50 |
-| 6 | Desafíos y próximos pasos | B | 3:45 |
+| 3 | Cómo te estafan | B | 2:35 |
+| 4 | La idea | C | 3:30 |
+| 5 | Cómo llegamos y qué logramos | D | 3:30 |
+| 6 | Desafíos y próximos pasos | B | 3:30 |
 | 7 | Cierre | Audio y Mateo | 0:45 |
-| | **Total** | | **unos 16 minutos de voz y audio; con pausas, animaciones y cambios de orador, 18 a 19** |
+| | **Total** | | **unos 15 minutos y medio de voz y audio; con pausas, animaciones y cambios de orador, unos 18** |
 
 ---
 
@@ -43,7 +43,7 @@ quien habla. Subtítulos grandes.]*
 
 *[Tono de llamada cortada. Negro, dos segundos.]*
 
-**Mateo:** Una llamada como esta recibió mi abuela. Y eso que desconfiaba.
+**Mateo:** Una llamada como esta recibió mi abuela. Y en la Argentina se denuncian estafas así todos los días.
 
 ---
 
@@ -52,25 +52,22 @@ quien habla. Subtítulos grandes.]*
 *[`portada` · «Vishing Detector», «Detección local e incremental de vishing para llamadas en español», los cuatro
 nombres, el tutor y la UNSTA.]*
 
-**Mateo:** Soy Mateo Antenucci y, junto con Ignacio Albarracín, Luciano Grosso y Evaristo Villalobo, nos propusimos
-algo concreto: que el propio teléfono se dé cuenta de si una llamada puede ser una estafa, y avise antes de que sea
+**Mateo:** Soy Mateo Antenucci y, junto con Ignacio Albarracín, Luciano Grosso y Evaristo Villalobo, nos propusimos algo concreto: que el propio teléfono se dé cuenta si una llamada puede ser una estafa, y avise antes de que sea
 tarde.
 
 ---
 
 ## 3. Cómo te estafan
 
-*[`vishing` · «Vishing», grande. Debajo aparece «voice + phishing». Después, «Ingeniería social».]*
+*[`vishing` · «Vishing», grande. Debajo aparece «voice + phishing».]*
 
-Lo que escucharon tiene nombre: *vishing*. Viene del inglés: *voice*, voz, y *phishing*, el engaño para robar datos. Es
-la estafa por teléfono, y funciona con ingeniería social: técnicas para manipular a una persona y llevarla a hacer algo
-que no haría. Estas llamadas no se improvisan: están preparadas y siguen modalidades conocidas.
+Lo que escucharon tiene nombre: *vishing*. Viene del inglés: *voice* y *phishing*, el engaño para robar datos. Estas estafas por teléfono utilizan técnicas para manipular a una persona y llevarla a hacer algo que no haría.
 
 *[`tacticas` · «Amabilidad.» · «Miedo.» · «Apuro.», de a una.]*
 
 Algunos te hablan con mucha amabilidad y te arman un cuento creíble. Otros buscan asustarte: un problema con tu
 cuenta, un familiar en peligro. Te apuran y te piden que no cortes, para que actúes antes de pensar. A veces hasta
-tienen datos tuyos, y eso vuelve el cuento todavía más creíble. Todo con un mismo objetivo: que entregues algo. Un
+tienen datos tuyos, y eso lo vuelve todavía más creíble. Todo con un mismo objetivo: que entregues algo. Un
 código que te llegó por mensaje, los datos de tu tarjeta, una transferencia.
 
 *[`modalidades` · Tres frases, una por vez: «Abuela, soy yo, tuve un accidente» · «Le hablo de soporte técnico» ·
@@ -83,23 +80,18 @@ ahora se suma la inteligencia artificial: con unos segundos de audio se puede im
 
 *[`cualquiera` · «Le puede pasar a cualquiera.»]*
 
-Y no les pasa solo a los abuelos: le puede pasar a cualquiera. Te llaman cuando no lo esperás, te ponen nervioso y
-tenés que decidir en el momento, mientras del otro lado te siguen hablando. A las personas mayores les puede costar
-más, pero nadie está a salvo.
+Y no les pasa solo a los abuelos: le puede pasar a cualquiera. Te llaman cuando no lo esperás, te ponen nervioso y tenés que decidir en el momento, mientras del otro lado te siguen hablando.
 
 *[`especialista` · Un punto que late, solo.]*
 
-Ahora imaginen que cada vez que atienden un número que no conocen, tienen al lado un especialista en detectar estafas
-que escucha la llamada con ustedes. No se mete en nada más y no se acuerda de nada después. Solo está atento a una
-cosa: si esto se parece a una estafa. Y si se parece, les avisa.
+Ahora imaginen que cada vez que atienden un número desconocido, tienen al lado un especialista en detectar estafas que escucha la llamada con ustedes. No se mete en nada más y no se acuerda de nada después. Solo está atento a una cosa: si esto se parece a una estafa. Y si se parece, les avisa.
 
 *[`exigencias` · «01 A tiempo.» · «02 Sin avisar de más.» · «03 Sin que nada salga del teléfono.», de a uno.]*
 
 Para que esa ayuda sirva, tiene que cumplir tres cosas.
 
 1. Avisar a tiempo: antes de que digas el código, no después.
-2. No avisar por cualquier cosa: que alguien diga «código» o «banco» no vuelve estafa a la llamada. Si el aviso salta
-   siempre, se deja de escuchar.
+2. No avisar por cualquier cosa: que alguien diga «código» o «banco» no vuelve estafa a la llamada. Si el aviso salta siempre, se deja de escuchar.
 3. Y no contarle nada a nadie: la conversación es de lo más privado que tenemos, y no queremos que salga del teléfono.
 
 ---
@@ -114,8 +106,7 @@ de tu celular. La conversación nunca sale de ahí, y cuando cortás, se borra.
 *[`chat` · «Más que un chat.» · «Lee la conversación mientras ocurre.»]*
 
 Cuando pensamos en inteligencia artificial, casi todos pensamos en un chat: le preguntás algo y te contesta. Pero el
-mismo tipo de modelo puede hacer algo más útil acá: leer la conversación mientras ocurre y darse cuenta de hacia dónde
-va. Justo lo que a nosotros, nerviosos y apurados, se nos puede escapar.
+mismo tipo de modelo puede hacer algo más útil acá: leer la conversación mientras ocurre y darse cuenta de hacia dónde va.
 
 *[`inmersion` · Pasos 1 y 2: arriba, «Escucha → Lee → Avisa». La voz entra al teléfono y se vuelve texto.]*
 
@@ -145,8 +136,7 @@ Y por último, avisa: si ese número llega a 0,3, aparece el aviso.
 
 *[Paso 9: el aviso, grande (anexo A).]*
 
-Esto es lo que ve la persona: el motivo, escrito por el propio modelo, y qué conviene hacer, que es cortar y llamar
-uno mismo al número oficial. El aviso no corta la llamada: solo sugiere verificar.
+Esto es lo que ve la persona: el motivo y qué conviene hacer, que es cortar y llamar uno mismo al número oficial. El aviso no corta la llamada: solo sugiere verificar.
 
 *[`prompt` · «Parte de la instrucción que lee en cada consulta» y tres fragmentos textuales, de a uno:
 «Una estafa telefónica suele armarse así: quien llama se presenta como alguien de confianza (…), plantea algo que
@@ -159,15 +149,20 @@ la vuelve una estafa».]*
 Para saber qué buscar, en cada consulta el modelo lee una instrucción que escribimos a partir de las advertencias
 oficiales. Le explica cómo se arma una estafa: quien llama se presenta como alguien de confianza, plantea algo que
 preocupa o apura, y va llevando a la persona a entregar algo para robarle plata o tomar sus cuentas. Le suma los
-consejos de siempre, como no dictarle un código a quien te llamó. Y le aclara lo que no alcanza para sospechar: una
-llamada legítima también puede pedir tu nombre o tu DNI, avisarte de un problema u ofrecerte algo.
+consejos de siempre, como no dictarle un código a quien te llamó, pero además le aclara lo que no alcanza para sospechar: una llamada legítima también puede pedir tu nombre, avisarte de un problema u ofrecerte algo.
 
 *[`agendados` · «Solo números que no tenés agendados.» Tres filas: «Mamá» y «Llamás vos al banco», con el detector
 apagado; «+54 11 •••• 4821», con el detector escuchando.]*
 
 El detector se activa solo cuando te llama un número que no tenés agendado. Si llamás vos al banco, o te llama alguien
 de tus contactos, no hace nada. Por dos razones: una llamada de un contacto casi nunca es una estafa, así que nos
-ahorramos muchas falsas alarmas; y no tiene sentido gastar batería en llamadas que no lo necesitan.
+ahorramos molestias de avisos falsos; y no tiene sentido gastar batería en llamadas que no lo necesitan.
+
+*[`funcion` · «Una función del teléfono, no una app.»]*
+
+Y lo pensamos como una función del teléfono, no como una aplicación: Android e iOS no les dan a las aplicaciones
+acceso al audio de una llamada, y una protección así tiene que venir con el teléfono, no depender de que alguien
+pague por una app.
 
 Llegar a que esto funcione, y que entre en un celular, no fue fácil.
 
@@ -177,28 +172,21 @@ Llegar a que esto funcione, y que entre en un celular, no fue fácil.
 
 *[`funciona` · «¿Funciona?»]*
 
-Para saber si esto funciona necesitábamos llamadas, y no encontramos llamadas públicas de estafas en español.
+Para probarlo, primero necesitábamos llamadas, y no encontramos llamadas públicas de estafas en español.
 
 *[`corpus` · «Cientos de conversaciones escritas para probar», en mosaico: «Para desarrollar y ajustar» y, con
 candado, «Guardadas hasta el final».]*
 
-Así que tomamos las modalidades que advierten los organismos oficiales y, con ayuda de la inteligencia artificial,
+Así que tomamos las distintas modalidades que advierten los organismos oficiales y, con ayuda de la inteligencia artificial,
 escribimos cientos de conversaciones. Estafas, y también llamadas legítimas difíciles de diferenciar: muchas hablan de
 un banco, de un pago o de un código, pero en un contexto normal. Una parte quedó guardada sin usar hasta el final,
 para probar el sistema con llamadas que nunca había visto.
 
-*[`reales` · «Y llamadas reales.» · «Estafas de Corea» · «Llamadas de una empresa de telecomunicaciones a sus
-clientes» · «Traducidas al español.»]*
+*[`reales` · «Y llamadas reales.» · «Estafas de Corea» · «Llamadas en inglés de una empresa de telecomunicaciones» ·
+«Traducidas al español.»]*
 
-Y como no queríamos quedarnos solo con las que escribimos nosotros, también lo probamos con llamadas reales,
-traducidas al español: estafas de Corea y llamadas de una empresa de telecomunicaciones a sus clientes.
-
-*[`cuando` · «No solo si avisa. Cuándo.» Línea de tiempo de la llamada del principio: «Empieza la llamada» ·
-«Aviso, frase 4» · «Pedido del código, frase 10» · «Entrega, frase 11».]*
-
-Y no medimos solo si avisa, sino cuándo. Un aviso sirve si llega antes de que te pidan el código, o por lo menos
-antes de que lo digas. Después, ya es tarde. En la llamada del principio, el aviso llegó en la frase 4; el código se
-lo pidieron en la 10.
+Y como no queríamos quedarnos solo con las que escribimos nosotros, también lo probamos con algunas llamadas reales,
+traducidas al español: estafas de Corea y llamadas en inglés de una empresa de telecomunicaciones.
 
 *[`camino` · «3 meses · más de 70 experimentos» y cuatro hitos, de a uno: «01 Más allá de las palabras» ·
 «02 Diez modelos comparados: Gemma 4, de Google» · «03 Otra pregunta: qué busca el que llama» · «04 Pedirle menos:
@@ -215,11 +203,10 @@ Segundo, elegir el modelo. Comparamos diez, de distintas familias y tamaños, y 
 que mejor funcionó entre los que entran en un teléfono.
 
 Tercero, cambiar la pregunta. Al principio le pedíamos que buscara si a la persona ya le habían pedido algo
-peligroso. Ahora le pedimos que mire qué busca el que llama. Con ese cambio, muchas más estafas recibieron el aviso
-antes del pedido.
+peligroso. Ahora le pedimos que mire qué busca el que llama: la intención oculta. Con ese cambio, muchas más estafas recibieron el aviso antes del pedido.
 
-Y cuarto, pedirle menos. Antes lo consultábamos en cada frase, y en cada consulta escribía el riesgo y el motivo: en el
-teléfono no llegaba a tiempo. Ahora lo consultamos solo cuando termina de hablar quien llama, y contesta solo un
+Y cuarto, pedirle menos. Antes consultaba en cada frase, y en cada una escribía el riesgo y el motivo, pero en el
+teléfono no llegaba a tiempo. Ahora consulta solo cuando termina de hablar quien llama, y contesta solo un
 número. El motivo lo escribe únicamente cuando avisa.
 
 *[`segundo` · «≈ 1 s» · «por respuesta, en el teléfono, junto con el reconocedor de voz».]*
@@ -248,56 +235,50 @@ pago. Eso es lo que aporta la inteligencia artificial: no se queda con una palab
 ## 6. Desafíos y próximos pasos
 
 *[`equivoca` · «Dónde se equivoca» · «Llamadas de empresas: te llaman sin que lo esperes, te ofrecen algo, te piden
-confirmar datos.»]*
+confirmar datos.» Después: «Llamadas reales de la empresa: aviso en la mitad.»]*
 
 Cuando miramos en qué llamadas legítimas avisa de más, aparecen sobre todo las de empresas que te ofrecen algo o te
-piden confirmar datos. Por la forma, el detector las confunde con una estafa. Ese es el desafío que queda: avisar
-menos en esas llamadas sin dejar pasar las estafas.
+piden confirmar datos. Por la forma, el detector las confunde con una estafa. Con las llamadas reales de la empresa de
+telecomunicaciones pasó lo mismo: avisó en la mitad. Ese es el desafío que queda: avisar menos en esas llamadas sin
+dejar pasar las estafas.
 
 *[`dentro` · «Todo dentro del teléfono.» Después: «Sin servidor ajeno · Sin depender de internet · Sin costo por
 consulta».]*
 
 Parte de la dificultad está en el modelo. Desde el principio decidimos que, por privacidad, todo pase dentro del
-teléfono. Eso nos limita a modelos abiertos, que se pueden descargar, y lo bastante chicos para entrar en un celular.
+teléfono. Eso nos limita a modelos abiertos y lo bastante chicos para entrar en un celular.
 Ahí las opciones se reducen mucho. Hubiera sido mucho más fácil usar uno de los modelos más grandes por internet, pero
-la llamada viajaría a un servidor ajeno, sin conexión no funcionaría y cada consulta tendría un costo.
+la llamada viajaría a un servidor ajeno, sin buena conexión no funcionaría y cada consulta tendría un costo.
 
 *[`tamanos` · Dos círculos: «Nuestro modelo: 8 mil millones de parámetros» y, mucho más grande, «Los más grandes:
 cientos de miles de millones».]*
 
 Una de las principales diferencias con los modelos más grandes es la cantidad de parámetros. Los parámetros son,
 básicamente, lo que el modelo aprendió: cuantos más tiene, más matices entiende, pero más memoria y procesamiento
-necesita. El nuestro tiene ocho mil millones; los más grandes, cientos de miles de millones. Y se nota: cuando
-todavía usábamos un Gemma más chico, probamos uno grande en la nube con las mismas instrucciones: avisó antes y tuvo
-la mitad de falsas alarmas. Ese es el precio de la privacidad, y aun así lo elegimos.
-
-*[`funcion` · «Una función del teléfono, no una app.»]*
-
-Además, lo pensamos como una función del teléfono, no como una aplicación, por dos razones. Android e iOS no les dan a
-las aplicaciones acceso al audio de una llamada. Y una protección así tiene que venir con el teléfono, no depender de
-que alguien pague por una app.
+necesita. El nuestro tiene ocho mil millones; los más grandes, cientos de miles de millones. Y se nota: probamos uno grande en la nube con las mismas instrucciones y, comparado con
+nuestra versión anterior, avisó antes y con la mitad de falsas alarmas. Ese es el precio de la privacidad, y aun así lo elegimos.
 
 *[`sigue` · «Lo que sigue.»]*
 
 La tecnología avanza rápido, y no sería raro que aparezcan modelos más chicos y más capaces. Pero para no depender de
 eso, proponemos dos pasos.
 
-*[`entrenarlo` · «Primer paso» · «Entrenarlo.» · «Con miles de llamadas reales en español, que hoy tienen los bancos y
-las telefónicas.»]*
+*[`entrenarlo` · «Primer paso» · «Entrenarlo.» · «Con miles de llamadas reales en español, que hoy no son
+públicas.»]*
 
 El primero es entrenarlo. Hoy el modelo trabaja solo con instrucciones. Entrenarlo es mostrarle miles de llamadas ya
-marcadas como estafa o como legítima, para que ajuste lo que sabe y aprenda a distinguirlas, por ejemplo, una llamada
-comercial de una estafa. Gemma se puede entrenar así, pero hacen falta muchas llamadas reales en español, y no se
-consiguen públicamente: las suelen tener los bancos y las telefónicas.
+marcadas como estafa o como legítima, para que aprenda a distinguirlas. Sin embargo, conseguir esa cantidad de llamadas reales en español, de forma pública, no es nada
+fácil.
 
-*[`mas-telefonos` · «Segundo paso» · «Que llegue a más teléfonos.» · «01 Un modelo más chico que aprende del nuestro»
-· «02 Comprimirlo más».]*
+*[`mas-telefonos` · «Segundo paso» · «Que llegue a más gente.» · «01 Aprovechar mejor el hardware» · «02 Un modelo
+más chico».]*
 
-El segundo es que llegue a teléfonos más baratos, para que lo tenga más gente. Hoy necesita uno de gama alta. Para
-bajar ese requisito, el mismo entrenamiento se puede hacer con un modelo más chico: si aprende de las respuestas del nuestro, podría
-acercarse a él en esta única tarea. Y se lo puede comprimir más, guardando cada parámetro con menos precisión: el
-nuestro ya está comprimido, y Google publicó una versión para celulares de este mismo modelo, todavía más liviana.
-Habría que medir cuánto se pierde en cada caso.
+El segundo es que llegue a la mayor cantidad de gente. Hoy necesita un celular de gama alta, y hay dos caminos para
+intentar bajar ese requisito. Uno es aprovechar mejor el hardware: en el teléfono de gama media que probamos, el modelo corrió
+solo en el procesador principal, y en el iPhone la parte gráfica lo hizo dos veces y media más rápido. Usar esa parte,
+o el chip de inteligencia artificial que traen algunos teléfonos, no cambia el modelo ni las instrucciones. El
+otro es hacer el mismo entrenamiento con un modelo aún más chico: si aprende de las respuestas de un modelo más
+grande, podría acercarse a él en esta única tarea.
 
 *[`bases` · «Sentamos las bases.»]*
 
@@ -377,6 +358,7 @@ Para responder si el jurado pregunta de dónde sale algo que se dijo. Las seccio
 
 | Lo que se dice | Dato | Fuente |
 |---|---|---|
+| En la Argentina se denuncian estafas así todos los días | La UFECI recibió 34.468 reportes en 2024, unos 94 por día; 5.509 fueron ataques a cuentas de WhatsApp, que en general empiezan con un llamado | [UFECI, informe 2024](https://www.mpf.gob.ar/ufeci/files/2025/06/UFECI_informe_anual_2024-1.pdf), secciones 4.2 y 4.3 |
 | Vishing, la estafa por teléfono | *Voice phishing* | Resumen y sección 3.1 |
 | Las modalidades y quién las advierte | BCRA, Ministerio Público Fiscal, Gobierno de la Nación, Banco Galicia | Sección 3.2 |
 | Cuando cortás, la conversación se borra | La transcripción se descarta al terminar la llamada; el audio no se graba | Tabla 4.3 |
@@ -393,15 +375,17 @@ Para responder si el jurado pregunta de dónde sale algo que se dijo. Las seccio
 | Una de cada cuatro legítimas con aviso | 14 de 56 | Tabla 9.3 |
 | Muchas pedían datos o hablaban de una tarjeta, un código o un pago | 26 pedían datos y 16 nombraban algo sensible sin pedirlo; en 30 de esas 42 no avisó | Secciones 9.1 y 9.2 |
 | Sobre todo, llamadas de empresas | El punto débil que señala el informe | Resumen y sección 10.5 |
+| Llamadas reales de la empresa: avisó en la mitad | 17 de 33 | Sección 9.3 |
 | Contras de un modelo por internet | La transcripción sale del teléfono, depende de la red, cada consulta cuesta | Tabla 4.5 |
 | Ocho mil millones de parámetros | Gemma 4 E4B: 8000 millones en total, unos 4500 millones efectivos | Sección 5.3 |
 | Cientos de miles de millones | DeepSeek-V3: 671 mil millones | Su informe técnico |
-| Uno grande en la nube: antes y con la mitad de falsas alarmas | Gemini 3.8 Flash contra Gemma 4 E2B, con el mismo prompt: 10 contra 21 de 75 legítimas | Sección 8.10 |
+| Uno grande en la nube: antes y con la mitad de falsas alarmas que nuestra versión anterior | Gemini 3.8 Flash contra Gemma 4 E2B, con el mismo prompt: 10 contra 21 de 75 legítimas | Sección 8.10 |
 | Hoy necesita uno de gama alta | En el Samsung Galaxy A56, ni E2B respondió a tiempo (2,85 s de mediana) | Secciones 8.8 y 11.5 |
-| Gemma se puede entrenar | Ajuste fino con QLoRA, propuesto y sin probar; Unsloth documenta LoRA para Gemma 4 E2B y E4B y la exportación al formato del teléfono | Sección 11.2; [Unsloth](https://unsloth.ai/docs/models/gemma-4/train) |
-| Un modelo más chico que aprende del nuestro | El mismo ajuste fino en un modelo más chico, con las respuestas de E4B como ejemplos | Sección 11.5 |
-| El nuestro ya está comprimido | Q4_K_M: unos 4 bits por valor, en lugar de 16 | Sección 5.3 |
-| Una versión para celulares, más liviana | Gemma 4 E4B: unos 4,5 GB en Q4_0 y 2,5 GB en la versión móvil, publicada el 2026-06-05 para LiteRT-LM | [Gemma 4](https://gemma.ai/models/gemma-4/), [blog de Google](https://blog.google/innovation-and-ai/technology/developers-tools/quantization-aware-training-gemma-4/) |
+| Entrenarlo | Ajuste fino con QLoRA, propuesto y sin probar; Unsloth documenta LoRA para Gemma 4 E2B y E4B y la exportación al formato del teléfono | Sección 11.2; [Unsloth](https://unsloth.ai/docs/models/gemma-4/train) |
+| En el de gama media, solo en el procesador principal | En el A56, el modelo corrió solo en la CPU | Sección 11.5 |
+| La parte gráfica, dos veces y media más rápido | En el iPhone, la GPU aceleró la consulta unas 2,5 veces respecto de la CPU | Secciones 5.4 y 11.5 |
+| La parte gráfica o el chip de IA no cambian el modelo | LiteRT-LM, el motor de Google, usa la GPU y la NPU en Android y ofrece Gemma 4 E4B | Sección 11.5 |
+| Un modelo más chico que aprende de uno más grande | El mismo ajuste fino en un modelo más chico, con las respuestas de E4B o del modelo remoto como ejemplos | Sección 11.5 |
 | El aviso, unos tres segundos después de la frase 4 | Primer aviso de una llamada en el iPhone: de 2,6 a 3 s | Sección 9.5 |
 
 ## Anexo D. Preguntas probables del jurado
@@ -432,6 +416,10 @@ le cuesta.
 se juzga según el tipo de llamada en que aparece.
 
 **¿El modelo en la nube se comparó con el que usan ahora?** No: con Gemma 4 E2B, el anterior. Con E4B no se repitió.
+
+**¿Y comprimirlo más?** Es otra opción, pero no sabemos si funciona. Ya usa unos 4 bits por valor en lugar de 16, y
+comprimirlo más puede hacerlo avisar peor, sobre todo porque muchas respuestas quedan cerca del umbral (sección 11.5).
+Google publicó en junio de 2026 una versión de E4B para celulares, con partes a 2 bits, que habría que medir.
 
 **¿Por qué no lo entrenaron?** No había llamadas reales en español para entrenar y probar por separado. Con
 conversaciones generadas, el modelo podría aprender el estilo de quien las generó en lugar de la estafa (sección 11.2).
