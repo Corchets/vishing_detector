@@ -224,7 +224,7 @@ lo que le pedían, y muchas veces antes de que se lo pidieran.
 
 Pero avisar en las estafas es solo la mitad del trabajo. La otra mitad es no avisar de más.
 
-*[`falsas` · «Llamadas legítimas con aviso: 1 de cada 4».]*
+*[`falsas` · «1 de cada 4» · «llamadas legítimas recibieron aviso.» Al lado, cuatro casillas y una encendida.]*
 
 Las legítimas que escribimos eran difíciles a propósito, y el detector avisó de más en una de cada cuatro. En las
 otras tres no se confundió, aunque muchas pedían datos personales o hablaban de una tarjeta, de un código o de un
