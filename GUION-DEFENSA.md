@@ -124,11 +124,10 @@ quién lo dijo («¿Hola?», «Buenas tardes, ¿hablo con la señora Marta Ruiz?
 procesador, el modelo leyendo la llamada y el aviso.]*
 
 El sistema hace tres cosas. Primero, escucha: *(sin clic, del otro lado del teléfono sale el texto)* un reconocedor de voz,
-Parakeet, de NVIDIA, pasa a texto lo que dice cada uno.
+lo que se conoce como ASR, pasa a texto lo que dice cada uno. Usamos Parakeet, de NVIDIA.
 
 [→] *(El teléfono se abre en capas: «Todo pasa dentro del teléfono». Enseguida, sin clic, el procesador del iPhone: la
-CPU corre el reconocedor.)* Y todo esto pasa adentro del teléfono, en su procesador: el reconocedor corre en la
-CPU.
+CPU corre el reconocedor.)* Y todo esto pasa adentro del teléfono, en su procesador: el ASR corre en la CPU.
 
 [→] Después, lee: *(la GPU corre el modelo)* en la GPU corre un modelo de lenguaje que, cada vez que quien llama
 termina de hablar, lee toda la conversación hasta ese momento y responde con un solo número, entre cero y uno: qué tan probable es que sea una estafa.
