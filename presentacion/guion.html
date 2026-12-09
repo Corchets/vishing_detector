@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Guion por orador · Vishing Detector</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  @font-face { font-family: "Inter"; src: url("fuentes/inter.woff2") format("woff2"); font-weight: 100 900; }
+  :root { --texto: #1d1d1f; --gris: #6e6e73; --linea: #e5e5ea; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fff; color: var(--texto); font: 500 19px/1.5 "Inter", system-ui, sans-serif; }
+  header {
+    position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center;
+    padding: 16px 32px; background: rgba(255, 255, 255, .94); border-bottom: 1px solid var(--linea);
+  }
+  header h1 { margin: 0 12px 0 0; font-size: 20px; font-weight: 700; }
+  header a.orador {
+    padding: 6px 14px; border: 1px solid var(--linea); border-radius: 999px;
+    color: var(--texto); text-decoration: none; font-size: 16px; font-weight: 600;
+  }
+  header a.orador.activo { background: var(--c, #1d1d1f); border-color: var(--c, #1d1d1f); color: #fff; }
+  header .ayuda { margin-left: auto; font-size: 14px; color: var(--gris); }
+  main { max-width: 860px; margin: 0 auto; padding: 24px 32px 80px; }
+  h2 { margin: 44px 0 6px; font-size: 15px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--gris); }
+  .escena { padding: 18px 0 8px; border-top: 1px solid var(--linea); }
+  .pantalla { margin-bottom: 10px; font-size: 14px; color: var(--gris); }
+  .pantalla code { font: 600 13px/1 ui-monospace, monospace; color: var(--texto); }
+  .paso { display: grid; grid-template-columns: 48px 1fr; gap: 0 10px; margin: 8px 0; }
+  .marca { padding-top: 3px; font: 700 13px/1.4 ui-monospace, monospace; color: var(--gris); }
+  .paso p { margin: 0 0 8px; }
+  .texto .quien { display: block; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--c); }
+  .ajeno { color: var(--gris); font-size: 16px; }
+  .nota { color: var(--gris); font-style: italic; font-size: 16px; }
+  .pie-anterior {
+    margin: 18px 0 4px; padding: 10px 14px; border-left: 3px solid var(--linea);
+    color: var(--gris); font-size: 15px;
+  }
+  @media print {
+    header { position: static; }
+    header a.orador:not(.activo), header .ayuda { display: none; }
+    .escena { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Guion por orador</h1>
+  <nav id="oradores"></nav>
+  <span class="ayuda">[→] = clic dentro de la escena · Imprimir guarda el PDF de cada uno</span>
+</header>
+<main id="guion"></main>
+<script src="notas.js"></script>
+<script>
+  const COLORES = { Mateo: '#c26a00', Luciano: '#0071a4', Ignacio: '#1a7f37', Evaristo: '#8e44ad' };
+  const elegido = new URLSearchParams(location.search).get('orador') || 'Todos';
+  const escapar = (t) => t.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+
+  document.getElementById('oradores').innerHTML = ['Todos', ...Object.keys(COLORES)].map((o) =>
+    `<a class="orador ${o === elegido ? 'activo' : ''}" style="--c:${COLORES[o] || '#1d1d1f'}"
+       href="?orador=${encodeURIComponent(o)}">${o}</a>`).join(' ');
+  document.title = `${elegido === 'Todos' ? 'Guion completo' : `Guion de ${elegido}`} · Vishing Detector`;
+
+  const habla = (id) => NOTAS[id].pasos.some((p) => p.some((s) => s.o === elegido));
+  const ultimaFrase = (t) => { const f = t.match(/[^.!?…]+[.!?…»]+/g); return f ? f[f.length - 1].trim() : t; };
+
+  let html = '';
+  let bloque = null;
+  let ultimoAjeno = null;
+  let anteriorVisible = false;
+  for (const id of ORDEN_NOTAS) {
+    const escena = NOTAS[id];
+    const visible = elegido === 'Todos' || habla(id);
+    if (visible) {
+      if (escena.bloque !== bloque) { html += `<h2>${escapar(escena.bloque)}</h2>`; bloque = escena.bloque; }
+      if (elegido !== 'Todos' && !anteriorVisible && ultimoAjeno) {
+        html += `<div class="pie-anterior">Entrás después de ${ultimoAjeno.o}: «…${escapar(ultimaFrase(ultimoAjeno.t))}»</div>`;
+      }
+      html += `<div class="escena"><div class="pantalla">Pantalla <code>${id}</code> · ${escapar(escena.pantalla)}</div>`;
+      escena.pasos.forEach((paso, i) => {
+        const marca = i === 0 ? 'clic' : '[→]';
+        let previo = null;
+        const cuerpo = paso.map((s) => {
+          if (s.n) return `<p class="nota">${escapar(s.n)}</p>`;
+          const propio = elegido === 'Todos' || s.o === elegido;
+          const quien = s.o !== previo ? `<span class="quien" style="--c:${COLORES[s.o] || '#1d1d1f'}">${s.o}</span>` : '';
+          previo = s.o;
+          return `<p class="texto ${propio ? '' : 'ajeno'}">${quien}${escapar(s.t)}</p>`;
+        }).join('') || '<p class="nota">Nadie habla.</p>';
+        html += `<div class="paso"><div class="marca">${marca}</div><div>${cuerpo}</div></div>`;
+      });
+      html += '</div>';
+    }
+    for (const paso of escena.pasos) for (const s of paso) if (s.t && s.o !== elegido) ultimoAjeno = s;
+    anteriorVisible = visible;
+  }
+  document.getElementById('guion').innerHTML = html;
+</script>
+</body>
+</html>

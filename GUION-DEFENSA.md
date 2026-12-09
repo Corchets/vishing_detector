@@ -1,12 +1,13 @@
 # Guion de la defensa
 
-Versión del 2026-12-08. Unos 20 minutos, con los cuatro hablando.
+Versión del 2026-12-09. Unos 20 minutos, con los cuatro hablando.
 
 - El texto común es lo que se dice en voz alta. Se dice, no se lee.
 - *[`escena` · …]* es lo que se ve en ese momento: el `id` de la escena en la presentación y lo que muestra. Se
   llega a cada escena con un clic. La presentación se ajusta al guion.
 - `[→]` es un clic dentro de la escena: se aprieta justo ahí, mientras se habla.
-- *(Entre paréntesis y en cursiva)*: lo que pasa en pantalla sin que nadie hable.
+- *(Entre paréntesis y en cursiva)*: lo que pasa en pantalla sin que nadie hable. Si dice «sin clic», pasa solo: no
+  hay que apretar nada.
 - Cada bloque dice en el título quién lo dice. Para ensayar, la presentación tiene un modo con este texto al lado de
   cada pantalla y una hoja por orador (`presentacion/README.md`).
 
@@ -27,9 +28,10 @@ Cada uno habla entre tres y tres minutos y medio. Los cambios de orador caen al 
 
 ## 1. Apertura · Mateo
 
-*[`apertura` · Negro y dos segundos de silencio. Suena el teléfono dos veces. Dos teléfonos: «Falso banco» y «Marta».
-En el de ella, «+54 11 •••• 4821 · llamada entrante», sin nombre, porque no está agendado. Se ilumina el teléfono de
-quien habla. Subtítulos grandes.]*
+*[`apertura` · Negro y dos segundos de silencio. Suena el teléfono. Dos teléfonos, sin rótulos: el de quien llama, con
+una silueta y «llamando…», y el de Marta, con «+54 11 •••• 4821 · llamada entrante», sin nombre, porque no está
+agendado. Se ilumina el teléfono de quien habla. Subtítulos grandes, con el nombre de quien habla arriba: «Número
+desconocido» o «Marta».]*
 
 [→] *(Arranca la llamada. No se toca nada hasta que corta.)*
 
@@ -78,8 +80,7 @@ tienen datos tuyos, y eso lo vuelve todavía más creíble. Todo con un mismo ob
 código que te llegó por mensaje, los datos de tu tarjeta, una transferencia.
 
 *[`modalidades` · Tres frases, una por vez: «Abuela, soy yo, tuve un accidente» · «Le hablo de soporte técnico» ·
-«Te llegó un código de WhatsApp, ¿me lo pasás?». Al final, «Voces imitadas con inteligencia artificial». Al pie:
-«Fuentes: BCRA · Ministerio Público Fiscal · Gobierno de la Nación · Banco Galicia».]*
+«Te llegó un código de WhatsApp, ¿me lo pasás?». Al final, «Voces imitadas con inteligencia artificial».]*
 
 Hay muchas versiones, y los organismos oficiales y los propios bancos advierten sobre ellas: el familiar que tuvo un
 accidente, [→] el de soporte técnico que te pide instalar un programa, [→] el código de WhatsApp que te llegó «por
@@ -87,9 +88,10 @@ error». [→] Y ahora se suma la inteligencia artificial: con unos segundos de 
 
 *[`cualquiera` · «Le puede pasar a cualquiera.»]*
 
-Y no les pasa solo a los abuelos: le puede pasar a cualquiera. Te llaman cuando no lo esperás, te ponen nervioso y tenés que decidir en el momento, mientras del otro lado te siguen hablando.
+Y no les pasa solo a los mayores: le puede pasar a cualquiera. Te llaman cuando no lo esperás, te ponen nervioso y tenés que decidir en el momento, mientras del otro lado te siguen hablando.
 
-*[`especialista` · Un punto que late, solo.]*
+*[`especialista` · Una llamada en tres pistas: «Número desconocido» y «Vos», con sus voces, y debajo «Un especialista
+en estafas», en silencio: «Solo escucha.»]*
 
 Ahora imaginen que cada vez que atienden un número desconocido, tienen al lado un especialista en detectar estafas que escucha la llamada con ustedes. No se mete en nada más y no se acuerda de nada después. Solo está atento a una cosa: si esto se parece a una estafa. Y si se parece, les avisa.
 
@@ -110,31 +112,35 @@ Para que esa ayuda sirva, tiene que cumplir tres cosas.
 Nosotros desarrollamos ese especialista. Se llama Vishing Detector: una inteligencia artificial que funciona dentro
 de tu celular. La conversación nunca sale de ahí, y cuando cortás, se borra.
 
-*[`chat` · «Más que un chat.» · «Lee la conversación mientras ocurre.»]*
+*[`chat` · «Más que un chat.» · «Lee la conversación mientras ocurre.» A la derecha, arriba, un chat: una pregunta y
+una respuesta que se escribe. Debajo, una conversación que llega turno por turno; el último se vuelve ámbar.]*
 
 Cuando pensamos en inteligencia artificial, casi todos pensamos en un chat: le preguntás algo y te contesta. Pero el
 mismo tipo de modelo puede hacer algo más útil acá: leer la conversación mientras ocurre y darse cuenta de hacia dónde va.
 
-*[`inmersion` · Arriba, «Escucha → Lee → Avisa». El teléfono, la voz que se vuelve texto, el teléfono que se abre,
-el procesador, el modelo leyendo la llamada y el aviso.]*
+*[`inmersion` · Arriba, «Escucha → Lee → Avisa». El teléfono: de un lado entra la voz y del otro sale el texto, con
+quién lo dijo («¿Hola?», «Buenas tardes, ¿hablo con la señora Marta Ruiz?»). Después, el teléfono que se abre, el
+procesador, el modelo leyendo la llamada y el aviso.]*
 
-El sistema hace tres cosas. Primero, escucha: [→] un reconocedor de voz pasa a texto lo que dice cada uno.
+El sistema hace tres cosas. Primero, escucha: *(sin clic, del otro lado del teléfono sale el texto)* un reconocedor de voz
+pasa a texto lo que dice cada uno.
 
-[→] *(El teléfono se abre en capas: «Todo pasa dentro del teléfono».)* [→] *(El procesador del iPhone: la CPU corre
-el reconocedor.)*
+[→] *(El teléfono se abre en capas: «Todo pasa dentro del teléfono». Enseguida, sin clic, el procesador del iPhone: la
+CPU corre el reconocedor.)*
 
-[→] Después, lee: *(la GPU corre el modelo)* [→] cada vez que quien llama termina de hablar, el modelo lee toda la
+[→] Después, lee: *(la GPU corre el modelo)* cada vez que quien llama termina de hablar, el modelo lee toda la
 conversación hasta ese momento y responde con un solo número, entre cero y uno: qué tan probable es que sea una estafa.
-Con la llamada del principio pasa esto. «Buenas tardes, ¿hablo con la señora Marta Ruiz?»: 0,1. Que sepan su nombre
-todavía no dice nada.
+Con la llamada del principio pasa esto.
 
-[→] «La llamo del banco. Hubo un problema con su cuenta y necesito confirmar unos datos»: 0,6. *(El medidor pasa el
-umbral y se resaltan las tres partes de la frase.)* En una sola frase aparece el patrón de las advertencias: alguien
-que dice ser del banco, un problema que preocupa y un pedido de datos.
+[→] *(Aparecen «¿Hola?» y «Buenas tardes, ¿hablo con la señora Marta Ruiz?» en la conversación, sin sonido. El
+medidor marca 0,1.)* 0,1. Que sepan su nombre todavía no dice nada.
 
-[→] Y por último, avisa: si ese número llega a 0,3, aparece el aviso.
+[→] *(Aparecen «Sí, ¿quién habla?» y «La llamo del banco. Hubo un problema con su cuenta y necesito confirmar unos
+datos con usted». El medidor pasa el umbral y se resaltan las tres partes de la frase.)* 0,6. En una sola frase aparece el
+patrón de las advertencias: alguien que dice ser del banco, un problema que preocupa y un pedido de datos.
 
-[→] *(El aviso, grande: anexo A.)* Esto es lo que ve la persona: el motivo y qué conviene hacer, que es cortar y
+[→] Y por último, avisa: si ese número llega a 0,3, aparece el aviso. *(Sin clic, el aviso pasa a verse grande: anexo
+A.)* Esto es lo que ve la persona: el motivo y qué conviene hacer, que es cortar y
 llamar uno mismo al número oficial. El aviso no corta la llamada: solo sugiere verificar.
 
 *[`prompt` · «Parte de la instrucción que lee en cada consulta» y tres fragmentos textuales, de a uno:
@@ -150,11 +156,11 @@ oficiales. Le explica cómo se arma una estafa: quien llama se presenta como alg
 preocupa o apura, y va llevando a la persona a entregar algo para robarle plata o tomar sus cuentas. [→] Le suma los
 consejos de siempre, como no dictarle un código a quien te llamó, [→] pero además le aclara lo que no alcanza para sospechar: una llamada legítima también puede pedir tu nombre, avisarte de un problema u ofrecerte algo.
 
-*[`agendados` · «Solo números que no tenés agendados.» Tres filas: «Mamá» y «Llamás vos al banco», con el detector
-apagado; «+54 11 •••• 4821», con el detector escuchando.]*
+*[`agendados` · «Solo números que no tenés agendados.» Tres filas: arriba, «+54 11 •••• 4821», con el detector
+escuchando; debajo, «Mamá» y «Llamás vos al banco», con el detector apagado.]*
 
-El detector se activa solo cuando te llama un número que no tenés agendado. [→] *(Aparece el número desconocido, con
-el detector escuchando.)* Si llamás vos al banco, o te llama alguien de tus contactos, [→] no hace nada. Por dos razones: una llamada de un contacto casi nunca es una estafa, así que nos
+El detector se activa solo cuando te llama un número que no tenés agendado. *(Sin clic, aparece el número desconocido,
+con el detector escuchando.)* [→] Si llamás vos al banco, o te llama alguien de tus contactos, no hace nada. Por dos razones: una llamada de un contacto casi nunca es una estafa, así que nos
 ahorramos molestias de avisos falsos; y no tiene sentido gastar batería en llamadas que no lo necesitan.
 
 *[`funcion` · «Una función del teléfono, no una app.»]*
@@ -173,8 +179,8 @@ Llegar a que esto funcione, y que entre en un celular, no fue fácil.
 
 Para probarlo, primero necesitábamos llamadas, y no encontramos llamadas públicas de estafas en español.
 
-*[`corpus` · «Cientos de conversaciones escritas para probar», en mosaico: «Para desarrollar y ajustar» y, con
-candado, «Guardadas hasta el final».]*
+*[`corpus` · «Cientos de conversaciones escritas para probar», y las fichas entran en diagonal hasta armar dos
+mosaicos: «Para desarrollar y ajustar» y, con candado, «Guardadas hasta el final».]*
 
 Así que tomamos las distintas modalidades que advierten los organismos oficiales y, con ayuda de la inteligencia artificial,
 escribimos cientos de conversaciones. Estafas, y también llamadas legítimas difíciles de diferenciar: muchas hablan de
@@ -213,8 +219,8 @@ número. El motivo lo escribe únicamente cuando avisa.
 Así, en un iPhone 15 Pro Max, junto con el reconocedor de voz, responde en alrededor de un segundo cada vez que quien
 llama termina de hablar.
 
-*[`nueve` · «Casi 9 de cada 10 estafas recibieron aviso.» Después: «Casi siempre, antes de la entrega. Muchas veces,
-antes del pedido.»]*
+*[`nueve` · «88 de 100 estafas recibieron aviso.» Al lado, cien casillas y 88 encendidas. Después: «30 de 32, antes de
+que la persona entregara lo que le pedían. 52 de 80, antes de que se lo pidieran.»]*
 
 Con todo esto, el detector avisó en casi nueve de cada diez estafas, [→] casi siempre antes de que la persona entregara
 lo que le pedían, y muchas veces antes de que se lo pidieran.
@@ -233,12 +239,12 @@ pago. Eso es lo que aporta la inteligencia artificial: no se queda con una palab
 
 ## 6. Desafíos y próximos pasos · Evaristo
 
-*[`equivoca` · «Dónde se equivoca» · «Llamadas de empresas: te llaman sin que lo esperes, te ofrecen algo, te piden
-confirmar datos.» Después: «En las llamadas reales de la empresa, avisó en la mitad.»]*
+*[`equivoca` · «Dónde se equivoca» y, sin clic, «Empresas que llaman a sus clientes: ofrecen algo, piden confirmar
+datos.» Después: «En las llamadas reales de la empresa de telecomunicaciones, avisó en la mitad.»]*
 
-Cuando miramos en qué llamadas legítimas avisa de más, [→] aparecen sobre todo las de empresas que te ofrecen algo
-o te piden confirmar datos, [→] como las llamadas reales de la empresa de telecomunicaciones: ahí avisó en la mitad. Por la
-forma, el detector las confunde con una estafa. Ese es el desafío que queda: avisar menos en esas llamadas sin dejar
+Cuando miramos en qué llamadas legítimas avisa de más, aparecen sobre todo las de empresas que llaman a sus
+clientes para ofrecerles algo o pedirles que confirmen datos, [→] como las llamadas reales de la empresa de
+telecomunicaciones: ahí avisó en la mitad. Por la forma, el detector las confunde con una estafa. Ese es el desafío que queda: avisar menos en esas llamadas sin dejar
 pasar las estafas.
 
 *[`dentro` · «Todo dentro del teléfono.» Después: «Sin servidor ajeno · Sin depender de internet · Sin costo por
@@ -249,8 +255,8 @@ teléfono. Eso nos limita a modelos abiertos y lo bastante chicos para entrar en
 Ahí las opciones se reducen mucho. Hubiera sido mucho más fácil usar uno de los modelos más grandes por internet, pero
 [→] la llamada viajaría a un servidor ajeno, sin buena conexión no funcionaría y cada consulta tendría un costo.
 
-*[`tamanos` · Dos círculos: «Nuestro modelo: 8 mil millones de parámetros» y, mucho más grande, «Los más grandes:
-cientos de miles de millones».]*
+*[`tamanos` · Dos esferas de puntos: una blanca y chica, «Nuestro modelo: 8 mil millones de parámetros», y otra gris,
+mucho más grande, «Los más grandes: cientos de miles de millones».]*
 
 Una de las principales diferencias con los modelos más grandes es la cantidad de parámetros. Los parámetros son,
 básicamente, lo que el modelo aprendió: cuantos más tiene, más matices entiende, pero más memoria y procesamiento
@@ -287,9 +293,10 @@ puede avisar a tiempo en la mayoría de las estafas, en español y sin que la co
 
 **Mateo:** Volvamos a esa llamada. Esta vez, con el detector.
 
-*[`cierre` · Suena el teléfono. Los mismos dos teléfonos y los subtítulos. Se repiten las frases 1 a 4 de la
-apertura. Unos tres segundos después de la frase 4 aparece el aviso en el teléfono de Marta, con un sonido, y queda
-unos segundos para que se lea.]*
+*[`cierre` · Suena el teléfono. Los mismos dos teléfonos y los subtítulos; debajo del de Marta se lee «Detector
+escuchando». Se repiten las frases 1 a 4 de la apertura. Poco más de un segundo después de la frase 4, que es lo
+que tarda el detector, aparece el aviso en el teléfono de Marta, con un sonido, el rótulo pasa a «Posible estafa» y
+queda unos segundos para que se lea.]*
 
 [→] *(Arranca la llamada. El aviso aparece solo. No se toca nada hasta que corta.)*
 
@@ -299,8 +306,7 @@ unos segundos para que se lea.]*
 
 *[Corta. Negro.]*
 
-**Mateo:** Ese aviso no decide por nadie. Le devuelve a la persona lo que estas llamadas le quitan: un momento para
-dudar.
+**Mateo:** Ese aviso no decide por nosotros. Nos devuelve lo que estas llamadas nos quitan: un momento para dudar.
 
 *[`gracias` · «Vishing Detector» · «Muchas gracias.»]*
 
