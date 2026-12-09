@@ -253,7 +253,7 @@ ESCENAS.cierre = escenaLlamada({ conAviso: true });
 // entra cuando empieza a sonar: ahí los tiempos se arman con estas duraciones, en segundos. Si se cambian los audios
 // 01 a 04, se actualizan acá (con `?voces`, la consola avisa si no coinciden).
 const CON_VOCES = new URLSearchParams(location.search).has('voces');
-const DURACION_VOZ = { '01': 0.84, '02': 3.06, '03': 1.54, '04': 5.36 };
+const DURACION_VOZ = { '01': 0.99, '02': 3.00, '03': 2.43, '04': 5.25 };
 const PAUSA_VOZ = 0.35;
 const ENTRE_FRASES = 0.7; // sin voces: lo que tarda en entrar una frase antes de la siguiente
 
