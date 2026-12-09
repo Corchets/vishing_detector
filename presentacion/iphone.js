@@ -19,7 +19,7 @@ const SENAL = '<svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" r
 const BATERIA = '<svg viewBox="0 0 27 12"><rect x="0.5" y="0.5" width="23" height="11" rx="3.2" fill="none" stroke="rgba(255,255,255,.45)"/><rect x="2" y="2" width="15" height="8" rx="1.8" fill="#fff"/><rect x="24.5" y="4" width="2" height="4" rx="1" fill="rgba(255,255,255,.45)"/></svg>';
 
 const AVISO = {
-  motivo: 'Los bancos no suelen llamar sin previo aviso para pedir datos sensibles o confirmar problemas de cuenta.',
+  motivo: 'Los bancos nunca llaman sin previo aviso para pedir datos o confirmar problemas de cuenta.',
   accion: 'Cortá y llamá vos al número oficial.',
 };
 

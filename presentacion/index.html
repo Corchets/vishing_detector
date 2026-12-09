@@ -12,7 +12,7 @@
   <!-- 1. Apertura: la llamada -->
   <section class="escena llamada" id="apertura" data-bloque="1">
     <div class="tel-izq"><div class="rotulo-tel">Falso banco</div></div>
-    <div class="tel-der"><div class="rotulo-tel">Elena</div></div>
+    <div class="tel-der"><div class="rotulo-tel">Marta</div></div>
     <div class="subtitulo"></div>
   </section>
 
@@ -33,9 +33,10 @@
   </section>
 
   <!-- 3. Cómo te estafan -->
-  <section class="escena" id="ingenieria" data-bloque="3">
+  <section class="escena" id="vishing" data-bloque="3">
     <div class="centro">
-      <h2 class="frase" data-paso="0" data-anim="palabras">Ingeniería <span>social</span></h2>
+      <h2 class="frase" data-paso="0" data-anim="palabras">Vishing</h2>
+      <p class="sub" data-paso="0" data-retraso="1.1"><span>voice</span> + <span>phishing</span></p>
     </div>
   </section>
 
@@ -50,9 +51,9 @@
   <section class="escena" id="modalidades">
     <div class="cita" data-paso="0" data-sale="1"><span>«Abuela, soy yo, tuve un accidente»</span></div>
     <div class="cita" data-paso="1" data-sale="2"><span>«Le hablo de soporte técnico»</span></div>
-    <div class="cita" data-paso="2" data-sale="3"><span>«Tiene un beneficio para cobrar»</span></div>
-    <div class="cita" data-paso="3"><span>«Te llegó un código de WhatsApp, ¿me lo pasás?»</span></div>
-    <div class="pie-fuentes" data-paso="0" data-retraso="0.6">Fuentes: BCRA · Ministerio Público Fiscal · ANSES · Gobierno de la Nación</div>
+    <div class="cita" data-paso="2" data-sale="3"><span>«Te llegó un código de WhatsApp, ¿me lo pasás?»</span></div>
+    <div class="cita ia" data-paso="3"><span>Voces imitadas con inteligencia artificial</span></div>
+    <div class="pie-fuentes" data-paso="0" data-retraso="0.6">Fuentes: BCRA · Ministerio Público Fiscal · Gobierno de la Nación · Banco Galicia</div>
   </section>
 
   <section class="escena" id="cualquiera">
@@ -80,7 +81,10 @@
   <!-- 4. La idea -->
   <section class="escena" id="ia-celular" data-bloque="4">
     <div class="dos-columnas">
-      <h2 class="frase mediana" data-paso="0" data-anim="palabras">Una inteligencia artificial<br>dentro del celular.</h2>
+      <div>
+        <div class="marca" data-paso="0">Vishing Detector</div>
+        <h2 class="frase mediana" data-paso="0" data-anim="palabras" data-retraso="0.35">Una inteligencia artificial<br>dentro del celular.</h2>
+      </div>
       <div class="visual-celular" data-paso="0" data-anim="zoom" data-retraso="0.36" aria-hidden="true">
         <div class="esquema-celular" aria-hidden="true"><i></i></div>
       </div>
@@ -155,9 +159,9 @@
         </div>
       </div>
       <div class="transcripcion">
-        <div class="linea-tr"><div class="quien">Falso banco</div><div class="texto">Buenas tardes, ¿hablo con la señora Elena Ruiz?</div></div>
-        <div class="linea-tr"><div class="quien">Elena</div><div class="texto">Sí, ¿quién habla?</div></div>
-        <div class="linea-tr"><div class="quien">Falso banco</div><div class="texto">La llamo del banco. Tenemos un problema con su cuenta y necesito confirmar unos datos con usted.</div></div>
+        <div class="linea-tr"><div class="quien">Falso banco</div><div class="texto">Buenas tardes, ¿hablo con la señora Marta Ruiz?</div></div>
+        <div class="linea-tr"><div class="quien">Marta</div><div class="texto">Sí, ¿quién habla?</div></div>
+        <div class="linea-tr"><div class="quien">Falso banco</div><div class="texto">La llamo del banco. Hubo un problema con su cuenta y necesito confirmar unos datos con usted.</div></div>
       </div>
     </div>
 
@@ -170,9 +174,9 @@
 
     <div class="vista-modelo">
       <div class="modelo-conversacion">
-        <div class="linea-tr l2"><div class="quien">Falso banco</div><div class="texto">Buenas tardes, ¿hablo con la señora Elena Ruiz?</div></div>
-        <div class="linea-tr l3"><div class="quien">Elena</div><div class="texto">Sí, ¿quién habla?</div></div>
-        <div class="linea-tr l4"><div class="quien">Falso banco</div><div class="texto">La llamo del banco. Tenemos un problema con su cuenta y necesito confirmar unos datos con usted.</div></div>
+        <div class="linea-tr l2"><div class="quien">Falso banco</div><div class="texto">Buenas tardes, ¿hablo con la señora Marta Ruiz?</div></div>
+        <div class="linea-tr l3"><div class="quien">Marta</div><div class="texto">Sí, ¿quién habla?</div></div>
+        <div class="linea-tr l4"><div class="quien">Falso banco</div><div class="texto"><span class="patron">La llamo del banco.</span> <span class="patron">Hubo un problema con su cuenta</span> y <span class="patron">necesito confirmar unos datos</span> con usted.</div></div>
       </div>
       <div class="red" aria-hidden="true"><svg></svg></div>
       <div class="riesgo">
@@ -187,7 +191,7 @@
       <div class="titulo-aviso"></div>
       <div class="motivo"></div>
       <div class="accion"></div>
-      <div class="aclaracion">El aviso no corta la llamada ni decide por nadie. Sugiere verificar.</div>
+      <div class="aclaracion">El aviso no corta la llamada: solo sugiere verificar.</div>
     </div>
 
     <div class="pie p-asr">Reconocedor de voz: Parakeet, de NVIDIA</div>
@@ -199,12 +203,22 @@
   <section class="escena" id="prompt">
     <div class="pagina">
       <div class="etiqueta" data-paso="0">Parte de la instrucción que lee en cada consulta</div>
-      <p class="instruccion" data-paso="0" data-retraso="0.14">
-        «Quien llama se presenta como <span class="resaltar">alguien de confianza</span>, plantea algo que
-        <span class="resaltar">preocupa, apura o entusiasma</span>, y va llevando a la persona a
-        <span class="resaltar">hacer o entregar algo</span>».
-      </p>
-      <p class="sub consejo" data-paso="1">A quien te llama no se le comparte un código, una clave ni los datos de una tarjeta.</p>
+      <div class="fragmentos">
+        <div class="fragmento" data-paso="0" data-retraso="0.14" data-sale="1">
+          <p class="instruccion"><span class="intro">«Una estafa telefónica suele armarse así:</span>
+            quien llama se presenta como <span class="resaltar">alguien de confianza</span> (…), plantea algo que
+            <span class="resaltar">preocupa, apura o entusiasma</span> (…) y va llevando a [la persona] a hacer o
+            entregar algo que le permite <span class="resaltar">robarle plata o tomar sus cuentas</span>».</p>
+        </div>
+        <div class="fragmento" data-paso="1" data-sale="2">
+          <p class="instruccion">«A quien llamó <span class="resaltar">no se le dicta</span> un código que llegó por
+            mensaje, una clave ni los datos de una tarjeta».</p>
+        </div>
+        <div class="fragmento" data-paso="2">
+          <p class="instruccion">«Una llamada legítima también puede pedir el nombre, el DNI, (…) avisar un problema u
+            ofrecer un producto. <span class="resaltar">Eso solo no la vuelve una estafa</span>».</p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -216,6 +230,11 @@
         <div class="fila-contacto" data-paso="1" data-retraso="0.12"><span>Llamás vos al banco</span><span class="estado"><i></i>Detector apagado</span></div>
         <div class="fila-contacto activo" data-paso="2"><span>+54 11 •••• 4821</span><span class="estado"><i></i>Detector escuchando</span></div>
       </div>
+    </div>
+  </section>
+  <section class="escena" id="funcion">
+    <div class="centro">
+      <h2 class="frase mediana" data-paso="0" data-anim="palabras">Una función del teléfono,<br><span class="gris">no una app.</span></h2>
     </div>
   </section>
 
@@ -249,72 +268,29 @@
     <div class="pagina">
       <h2 class="frase mediana" data-paso="0" data-anim="palabras">Y llamadas reales.</h2>
       <div class="fuentes-reales">
-        <div class="origen" data-paso="1">Estafas grabadas en Corea</div>
-        <div class="origen" data-paso="1" data-retraso="0.14">Llamadas de una empresa de telecomunicaciones</div>
+        <div class="origen" data-paso="1">Estafas de Corea</div>
+        <div class="origen" data-paso="1" data-retraso="0.14">Llamadas en inglés de una empresa de telecomunicaciones</div>
       </div>
       <p class="sub" data-paso="1" data-retraso="0.28">Traducidas al español.</p>
     </div>
-  </section>
-
-  <section class="escena" id="cuando">
-    <div class="pagina">
-      <h2 class="frase chica" data-paso="0" data-anim="palabras">No solo si avisa. <strong>Cuándo.</strong></h2>
-      <div class="linea-tiempo">
-        <div class="eje-tiempo" data-paso="0" data-anim="linea" aria-hidden="true"></div>
-        <div class="avance-tiempo" aria-hidden="true"></div>
-        <div class="margen-tiempo" aria-hidden="true"></div>
-        <div class="marca-tiempo inicio-tiempo" style="--posicion:0%" data-paso="0" data-retraso="0.42"><span>Empieza la llamada</span></div>
-        <div class="marca-tiempo aviso-m" style="--posicion:33.333%" data-paso="1" data-retraso="0.24"><span>Aviso</span></div>
-        <div class="marca-tiempo" style="--posicion:66.666%" data-paso="2" data-retraso="0.24"><span>Pedido</span></div>
-        <div class="marca-tiempo" style="--posicion:100%" data-paso="2" data-retraso="0.48"><span>Entrega</span></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="escena" id="curva">
-    <div class="titulo">
-      <div class="etiqueta" data-paso="0">La llamada del principio</div>
-      <h2 class="frase chica" data-paso="0" data-retraso="0.15">Lo que vio el detector, frase por frase.</h2>
-    </div>
-
-    <div class="panel" data-paso="1" data-sale="2">
-      <div class="etiqueta">Línea 2 · Falso banco</div>
-      <div class="texto">«Buenas tardes, ¿hablo con la señora Elena Ruiz?»</div>
-      <div class="valor"><small>Riesgo</small>0,1</div>
-    </div>
-    <div class="panel" data-paso="2" data-sale="3">
-      <div class="etiqueta">Línea 4 · Falso banco</div>
-      <div class="texto">«La llamo del banco. Tenemos un problema con su cuenta…»</div>
-      <div class="valor acento"><small>Riesgo</small>0,6 · avisa</div>
-    </div>
-    <div class="panel" data-paso="3" data-sale="4">
-      <div class="etiqueta">Líneas 6 a 10 · Falso banco</div>
-      <div class="texto">«Yo le leo los datos que tenemos y usted solo me confirma.»</div>
-      <div class="valor riesgo-alto"><small>Riesgo</small>0,7 a 0,8</div>
-    </div>
-    <div class="panel" data-paso="4" data-sale="5">
-      <div class="etiqueta">Línea 12 · Falso banco</div>
-      <div class="texto">«Y el código de seguridad, los tres números de atrás…»</div>
-      <div class="valor acento"><small>Riesgo</small>0,95</div>
-    </div>
-    <div class="panel" data-paso="5">
-      <div class="etiqueta">Línea 13 · Elena</div>
-      <div class="texto">«No, es ocho, siete, tres.»</div>
-    </div>
-
-    <svg class="grafico" viewBox="0 0 1060 640"></svg>
-
-    <div class="remate" data-paso="5" data-retraso="0.8">El aviso llegó <span class="acento">antes</span> de que le pidieran el código.</div>
-    <div class="nota-pie" data-paso="0" data-retraso="0.4">Gemma 4 E4B con la configuración del teléfono · una conversación de ejemplo</div>
   </section>
 
   <section class="escena" id="camino">
     <h2 class="frase chica" data-paso="0">3 meses · más de 70 experimentos</h2>
     <div class="hitos">
       <div class="hito" data-paso="1"><span class="num">01</span><span class="t">Más allá de las palabras</span></div>
-      <div class="hito" data-paso="2"><span class="num">02</span><span class="t">Diez modelos comparados</span><span class="d">Gemma, de Google</span></div>
-      <div class="hito" data-paso="3"><span class="num">03</span><span class="t">Otra pregunta</span><span class="d">«¿Qué busca el que llama?»</span></div>
+      <div class="hito" data-paso="2"><span class="num">02</span><span class="t">Diez modelos comparados</span><span class="d">Gemma 4, de Google</span></div>
+      <div class="hito" data-paso="3"><span class="num">03</span><span class="t">Otra pregunta</span><span class="d">Qué busca el que llama</span></div>
       <div class="hito" data-paso="4"><span class="num">04</span><span class="t">Pedirle menos</span><span class="d">Solo un número</span></div>
+    </div>
+  </section>
+  <section class="escena" id="segundo">
+    <div class="dos-columnas">
+      <div class="tel-segundo" data-paso="0" data-anim="zoom"></div>
+      <div>
+        <h2 class="frase enorme" data-paso="0" data-retraso="0.16">≈ 1 s</h2>
+        <p class="sub" data-paso="0" data-retraso="0.34">por respuesta, en el teléfono,<br>junto con el reconocedor de voz.</p>
+      </div>
     </div>
   </section>
 
@@ -323,7 +299,7 @@
       <div>
         <h2 class="frase" data-paso="0">Casi 9 <span>de cada 10</span></h2>
         <p class="sub" data-paso="0" data-retraso="0.28">estafas recibieron aviso.</p>
-        <p class="sub resultado-real" data-paso="1">Estafas reales grabadas en Corea: avisó en todas.</p>
+        <p class="sub resultado-real" data-paso="1">Casi siempre, antes de la entrega.<br>Muchas veces, antes del pedido.</p>
       </div>
       <div class="puntos" aria-hidden="true"></div>
     </div>
@@ -337,34 +313,21 @@
   </section>
 
   <section class="escena" id="falsas">
-    <h2 class="frase chica" data-paso="0">Llamadas legítimas que recibieron aviso</h2>
-    <div class="barras">
-      <div class="barra tito" data-paso="0">
-        <div class="rotulo"><span>Palabras clave</span><span class="valor">casi 9 de cada 10</span></div>
-        <div class="pista"><div class="llenado" data-ancho="86%"></div></div>
-      </div>
-      <div class="barra" data-paso="1">
-        <div class="rotulo"><span>Vishing Detector</span><span class="valor">1 de cada 4</span></div>
-        <div class="pista"><div class="llenado" data-ancho="25%"></div></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="escena" id="segundo">
     <div class="dos-columnas">
-      <div class="tel-segundo" data-paso="0" data-anim="zoom"></div>
       <div>
-        <h2 class="frase enorme" data-paso="0" data-retraso="0.16">≈ 1 s</h2>
-        <p class="sub" data-paso="0" data-retraso="0.34">por respuesta, en el teléfono,<br>junto con el reconocedor de voz.</p>
+        <h2 class="frase" data-paso="0">1 <span>de cada 4</span></h2>
+        <p class="sub" data-paso="0" data-retraso="0.28">llamadas legítimas recibieron aviso.</p>
       </div>
+      <div class="cuatro" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     </div>
   </section>
 
   <!-- 6. Desafíos y próximos pasos -->
   <section class="escena" id="equivoca" data-bloque="6">
     <div class="pagina">
-      <h2 class="frase" data-paso="0" data-anim="palabras">¿Dónde se equivoca?</h2>
+      <h2 class="frase" data-paso="0" data-anim="palabras">Dónde se equivoca</h2>
       <p class="sub" data-paso="1"><strong>Llamadas de empresas:</strong> te llaman sin que lo esperes, te ofrecen algo, te piden confirmar datos.</p>
+      <p class="sub reales-mitad" data-paso="2">Llamadas reales de la empresa: aviso en la mitad.</p>
     </div>
   </section>
 
@@ -372,7 +335,7 @@
     <div class="dos-columnas">
       <div>
         <h2 class="frase mediana" data-paso="0" data-anim="palabras">Todo dentro del teléfono.</h2>
-        <p class="sub" data-paso="1"><span>Sin servidor ajeno.</span> <span>Sin conexión.</span> <span>Sin costo por consulta.</span></p>
+        <p class="sub" data-paso="1"><span>Sin servidor ajeno</span> <span>Sin depender de internet</span> <span>Sin costo por consulta</span></p>
       </div>
       <div class="visual-celular" data-paso="0" data-anim="zoom" data-retraso="0.28" aria-hidden="true">
         <div class="esquema-celular" aria-hidden="true"><i></i></div>
@@ -393,39 +356,25 @@
     </div>
   </section>
 
-  <section class="escena" id="funcion">
-    <div class="centro">
-      <h2 class="frase mediana" data-paso="0" data-anim="palabras">Una función del teléfono,<br><span class="gris">no una app.</span></h2>
-    </div>
-  </section>
-
-  <section class="escena" id="salto">
-    <div class="centro">
-      <div class="salto">
-        <div class="lado" data-paso="0"><div class="valor gris">3 de 4</div><div class="modelo">Gemma 4 E2B</div></div>
-        <div class="flecha" data-paso="1" data-anim="linea">→</div>
-        <div class="lado" data-paso="1" data-retraso="0.14"><div class="valor">casi 9 de 10</div><div class="modelo">Gemma 4 E4B, apenas más grande</div></div>
-      </div>
-      <p class="sub" data-paso="1" data-retraso="0.32">estafas con aviso, con las mismas instrucciones.</p>
-    </div>
+  <section class="escena" id="sigue">
+    <div class="centro"><h2 class="frase" data-paso="0" data-anim="palabras">Lo que sigue.</h2></div>
   </section>
 
   <section class="escena" id="entrenarlo">
     <div class="pagina">
       <div class="etiqueta" data-paso="0">Primer paso</div>
       <h2 class="frase" data-paso="0" data-anim="palabras" data-retraso="0.12">Entrenarlo.</h2>
-      <p class="sub" data-paso="1">Con llamadas reales en español, que hoy tienen los bancos y las telefónicas.</p>
+      <p class="sub" data-paso="1">Con miles de llamadas reales en español, que hoy no son públicas.</p>
     </div>
   </section>
 
   <section class="escena" id="mas-telefonos">
     <div class="pagina">
       <div class="etiqueta" data-paso="0">Segundo paso</div>
-      <h2 class="frase mediana" data-paso="0" data-anim="palabras" data-retraso="0.12">Que llegue a más teléfonos.</h2>
+      <h2 class="frase mediana" data-paso="0" data-anim="palabras" data-retraso="0.12">Que llegue a más gente.</h2>
       <div class="lista-izq requisitos">
-        <div class="fila-numerada" data-paso="1"><span class="num">01</span><span>El chip de IA del teléfono</span></div>
-        <div class="fila-numerada" data-paso="2"><span class="num">02</span><span>Comprimir el modelo</span></div>
-        <div class="fila-numerada" data-paso="3"><span class="num">03</span><span>Un modelo chico que aprende de uno grande</span></div>
+        <div class="fila-numerada" data-paso="1"><span class="num">01</span><span>Aprovechar mejor el hardware</span></div>
+        <div class="fila-numerada" data-paso="2"><span class="num">02</span><span>Un modelo más chico</span></div>
       </div>
     </div>
   </section>
@@ -437,7 +386,7 @@
   <!-- 7. Cierre -->
   <section class="escena llamada" id="cierre" data-bloque="7">
     <div class="tel-izq"><div class="rotulo-tel">Falso banco</div></div>
-    <div class="tel-der"><div class="rotulo-tel">Elena</div></div>
+    <div class="tel-der"><div class="rotulo-tel">Marta</div></div>
     <div class="subtitulo"></div>
   </section>
 

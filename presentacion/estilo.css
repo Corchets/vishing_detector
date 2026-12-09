@@ -210,16 +210,20 @@ body.sin-cursor { cursor: none; }
 #gracias .marca { font-size: 150px; }
 #gracias .sub { font-size: 47px; color: #c7c7cc; }
 
-#ingenieria .frase {
-  font-size: 190px;
-  letter-spacing: -0.066em;
-  line-height: 0.99;
+#vishing .frase {
+  font-size: 300px;
+  letter-spacing: -0.07em;
+  line-height: 0.95;
 }
 
-#ingenieria .frase > span:not(.palabra) {
-  display: block;
-  color: var(--gris);
+#vishing .sub {
+  margin-top: 46px;
+  font-size: 72px;
+  font-weight: 450;
+  letter-spacing: -0.02em;
 }
+
+#vishing .sub span { color: var(--texto); font-weight: 650; }
 
 .tacticas {
   position: absolute;
@@ -260,6 +264,7 @@ body.sin-cursor { cursor: none; }
 }
 
 .cita span { max-width: 1510px; text-wrap: pretty; }
+.cita.ia span { color: var(--ambar); }
 
 #cualquiera .frase { font-size: 112px; font-weight: 550; }
 #cualquiera strong {
@@ -337,6 +342,12 @@ body.sin-cursor { cursor: none; }
 }
 
 #ia-celular .frase { font-size: 108px; }
+#ia-celular .marca {
+  margin-bottom: 30px;
+  font-size: 64px;
+  font-weight: 720;
+  letter-spacing: -0.035em;
+}
 
 .visual-celular {
   display: grid;
@@ -427,13 +438,16 @@ body.sin-cursor { cursor: none; }
   text-wrap: pretty;
 }
 
-#prompt .consejo {
-  margin-top: 64px;
-  padding-top: 34px;
-  border-top: 1px solid var(--gris-oscuro);
-  font-size: 62px;
+#prompt .fragmentos { display: grid; }
+#prompt .fragmento { grid-area: 1 / 1; }
+
+#prompt .instruccion .intro {
+  display: block;
+  margin-bottom: 26px;
+  font-size: 0.62em;
+  font-weight: 550;
+  letter-spacing: -0.02em;
   color: #c7c7cc;
-  text-wrap: pretty;
 }
 
 #agendados .frase { max-width: 1440px; font-size: 112px; }
@@ -454,6 +468,7 @@ body.sin-cursor { cursor: none; }
 }
 
 #equivoca strong { display: block; color: var(--texto); font-weight: 650; }
+#equivoca .reales-mitad { margin-top: 40px; font-size: 62px; }
 #dentro .frase { font-size: 132px; text-wrap: balance; }
 #dentro .sub {
   display: grid;
@@ -1181,6 +1196,15 @@ body.sin-cursor { cursor: none; }
 .modelo-conversacion .linea-tr .quien { font-size: 17px; margin-bottom: 5px; }
 .modelo-conversacion .linea-tr .texto { font-size: 30px; font-weight: 520; line-height: 1.24; }
 
+.modelo-conversacion .patron {
+  background-image: linear-gradient(rgba(255, 159, 10, 0.34), rgba(255, 159, 10, 0.34));
+  background-repeat: no-repeat;
+  background-size: 0% 100%;
+  border-radius: 4px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
 .red {
   position: absolute;
   left: 674px;
@@ -1440,73 +1464,6 @@ body.sin-cursor { cursor: none; }
 
 #reales .sub { margin-top: 68px; font-size: 56px; }
 
-#cuando .pagina { top: 232px; }
-#cuando h2 { font-size: 112px; font-weight: 550; }
-#cuando h2 strong { font-weight: 760; }
-
-.linea-tiempo {
-  position: absolute;
-  left: 177px;
-  right: 128px;
-  top: 365px;
-}
-
-.eje-tiempo, .avance-tiempo {
-  position: absolute;
-  inset: 0 0 auto;
-  height: 2px;
-  background: #424245;
-}
-
-.avance-tiempo {
-  transform-origin: left;
-  transform: scaleX(0);
-  background: #c7c7cc;
-}
-
-.margen-tiempo {
-  position: absolute;
-  left: 33.333%;
-  top: -4px;
-  width: 33.333%;
-  height: 10px;
-  transform: scaleX(0);
-  transform-origin: left;
-  background: linear-gradient(90deg, var(--rojo), var(--ambar));
-}
-
-.marca-tiempo {
-  position: absolute;
-  top: -13px;
-  left: var(--posicion);
-  width: 0;
-  color: var(--texto);
-}
-
-.marca-tiempo::before {
-  content: "";
-  display: block;
-  position: absolute;
-  left: -1px;
-  width: 2px;
-  height: 28px;
-  background: currentColor;
-}
-
-.marca-tiempo span {
-  display: block;
-  width: 400px;
-  margin: 54px 0 0 -200px;
-  text-align: center;
-  font-size: 46px;
-  font-weight: 610;
-  letter-spacing: -0.02em;
-}
-
-.marca-tiempo.inicio-tiempo { color: var(--gris); }
-.marca-tiempo.aviso-m { color: var(--rojo); }
-.marca-tiempo.aviso-m::before { left: -3px; width: 6px; border-radius: 3px; }
-
 #camino .frase {
   position: absolute;
   left: 156px;
@@ -1580,52 +1537,35 @@ body.sin-cursor { cursor: none; }
   box-shadow: inset 0 0 0 1px #343438;
 }
 
+#falsas .dos-columnas { grid-template-columns: 1fr auto; gap: 125px; }
+
 #falsas .frase {
-  position: absolute;
-  top: 144px;
-  left: 156px;
-  right: 156px;
-  font-size: 96px;
-  text-wrap: balance;
+  font-size: 214px;
+  letter-spacing: -0.065em;
+  line-height: 0.95;
 }
 
-.barras {
-  position: absolute;
-  left: 156px;
-  right: 156px;
-  top: 442px;
+#falsas .frase span {
+  display: block;
+  font-size: 0.51em;
+  letter-spacing: -0.05em;
+  margin-top: 13px;
+}
+
+#falsas .sub { font-size: 58px; color: #c7c7cc; }
+
+.cuatro {
   display: grid;
-  gap: 108px;
+  grid-template-columns: repeat(2, 214px);
+  gap: 22px;
 }
 
-.barra .rotulo {
-  display: flex;
-  justify-content: space-between;
-  gap: 24px;
-  align-items: baseline;
-  font-size: 50px;
-  font-weight: 600;
-  letter-spacing: -0.027em;
-  margin-bottom: 24px;
+.cuatro i {
+  height: 214px;
+  border-radius: 14px;
+  background-color: #171719;
+  box-shadow: inset 0 0 0 1px #343438;
 }
-
-.barra .rotulo .valor { font-size: 63px; font-weight: 710; }
-
-.barra .pista {
-  height: 24px;
-  background: #252529;
-}
-
-.barra .llenado {
-  height: 100%;
-  width: 100%;
-  transform: scaleX(0);
-  transform-origin: left;
-  background: var(--ambar);
-}
-
-.barra.tito .llenado { background: linear-gradient(90deg, var(--ambar), var(--rojo)); }
-.barra.tito .rotulo { color: #c7c7cc; }
 
 #segundo .dos-columnas {
   inset-block: 90px;
@@ -1714,41 +1654,6 @@ body.sin-cursor { cursor: none; }
   text-wrap: balance;
 }
 
-.salto {
-  display: grid;
-  grid-template-columns: 0.8fr 120px 1.2fr;
-  align-items: baseline;
-  width: 1608px;
-}
-
-.salto .lado { text-align: left; }
-
-.salto .valor {
-  font-size: 140px;
-  font-weight: 710;
-  letter-spacing: -0.06em;
-  line-height: 1;
-  white-space: nowrap;
-}
-
-.salto .flecha { font-size: 78px; color: var(--gris); text-align: left; }
-
-.salto .modelo {
-  margin-top: 24px;
-  font-size: 48px;
-  font-weight: 530;
-  color: #c7c7cc;
-}
-
-#salto .sub {
-  align-self: stretch;
-  margin: 72px 156px 0;
-  padding-top: 30px;
-  border-top: 1px solid var(--gris-oscuro);
-  text-align: left;
-  font-size: 54px;
-}
-
 /* ---------- Ayudas de ensayo ---------- */
 
 #hud {
@@ -1811,87 +1716,4 @@ body.sin-cursor { cursor: none; }
 .llamada.uno .linea-chat { margin-bottom: 40px; }
 .llamada.uno .linea-chat .quien { margin-bottom: 12px; font-size: 22px; }
 .llamada.uno .linea-chat .texto { font-size: 46px; }
-.llamada.uno .linea-chat.de-elena .quien { color: #c7c7cc; }
-
-/* ---------- Curva de riesgo, frase por frase (bloque 5) ---------- */
-
-#curva .titulo { position: absolute; left: 128px; right: 128px; top: 105px; }
-#curva .titulo .frase { margin-top: 15px; font-size: 96px; }
-
-#curva .panel {
-  position: absolute;
-  left: 128px;
-  top: 352px;
-  width: 484px;
-  padding-top: 26px;
-  border-top: 1px solid var(--gris-oscuro);
-}
-
-#curva .panel .texto {
-  margin-top: 18px;
-  font-size: 48px;
-  font-weight: 620;
-  line-height: 1.17;
-  letter-spacing: -0.026em;
-  text-wrap: pretty;
-}
-
-#curva .panel .valor {
-  margin-top: 42px;
-  font-size: 82px;
-  font-weight: 710;
-  letter-spacing: -0.055em;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-#curva .panel .valor small {
-  display: block;
-  margin-bottom: 10px;
-  font-size: 24px;
-  font-weight: 560;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--gris);
-}
-
-#curva .riesgo-alto { color: var(--ambar); }
-
-#curva .grafico {
-  position: absolute;
-  left: 712px;
-  top: 218px;
-  width: 1080px;
-  height: 652px;
-  overflow: visible;
-}
-
-#curva .grafico text {
-  fill: var(--gris);
-  font-size: 44px;
-  font-weight: 550;
-  font-variant-numeric: tabular-nums;
-}
-
-#curva .grafico .marca text { font-weight: 670; }
-
-#curva .remate {
-  position: absolute;
-  left: 128px;
-  right: 128px;
-  bottom: 85px;
-  padding-top: 22px;
-  border-top: 1px solid var(--gris-oscuro);
-  font-size: 51px;
-  font-weight: 660;
-  letter-spacing: -0.03em;
-}
-
-#curva .nota-pie {
-  position: absolute;
-  bottom: 42px;
-  left: 128px;
-  font-size: 26px;
-  color: var(--gris);
-}
+.llamada.uno .linea-chat.de-marta .quien { color: #c7c7cc; }

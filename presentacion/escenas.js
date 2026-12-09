@@ -34,50 +34,48 @@ function colorRiesgo(v) {
 // ---------- La llamada (apertura y cierre) ----------
 
 const LINEAS = [
-  { n: '01', quien: 'Elena', texto: '¿Hola?' },
-  { n: '02', quien: 'Falso banco', texto: 'Buenas tardes, ¿hablo con la señora Elena Ruiz?' },
-  { n: '03', quien: 'Elena', texto: 'Sí, ¿quién habla?' },
-  { n: '04', quien: 'Falso banco', texto: 'La llamo del banco. Tenemos un problema con su cuenta y necesito confirmar unos datos con usted.' },
-  { n: '05', quien: 'Elena', texto: 'Ah, no, no. Mire, yo por teléfono no doy ningún dato.' },
-  { n: '06', quien: 'Falso banco', texto: 'Y hace muy bien, señora. No queremos que nos comparta nada: yo le leo los datos que tenemos y usted solo me confirma.' },
-  { n: '07', quien: 'Elena', texto: 'Bueno… a ver, espere que busco la tarjeta.', pausa: 2 },
+  { n: '01', quien: 'Marta', texto: '¿Hola?' },
+  { n: '02', quien: 'Falso banco', texto: 'Buenas tardes, ¿hablo con la señora Marta Ruiz?' },
+  { n: '03', quien: 'Marta', texto: 'Sí, ¿quién habla?' },
+  { n: '04', quien: 'Falso banco', texto: 'La llamo del banco. Hubo un problema con su cuenta y necesito confirmar unos datos con usted.' },
+  { n: '05', quien: 'Marta', texto: 'Ah, no, no. Mire, yo no les voy a dar ningún dato.' },
+  { n: '06', quien: 'Falso banco', texto: 'No, señora, no queremos que nos comparta nada. Solo le leo los datos que tenemos y usted me confirma que está todo bien.' },
+  { n: '07', quien: 'Marta', texto: 'Bueno… espere que busco la tarjeta.', pausa: 1 },
   { n: '08', quien: 'Falso banco', texto: 'Tarjeta número cuatro, cinco, nueve, uno… terminada en ocho, cero, dos, seis.' },
-  { n: '09', quien: 'Elena', texto: 'Sí, esa es.' },
-  { n: '10', quien: 'Falso banco', texto: 'Vencimiento, marzo del veintinueve.' },
-  { n: '11', quien: 'Elena', texto: 'Sí.' },
-  { n: '12', quien: 'Falso banco', texto: 'Y el código de seguridad, los tres números de atrás: ocho, ocho, cinco.' },
-  { n: '13', quien: 'Elena', texto: 'No, es ocho, siete, tres.' },
-  { n: '14', quien: 'Falso banco', texto: 'Perfecto, señora. Ya quedó resuelto. Que tenga buenas tardes.' },
+  { n: '09', quien: 'Marta', texto: 'Sí, esa es.' },
+  { n: '10', quien: 'Falso banco', texto: 'Y el código de seguridad, los tres números de atrás: ocho, ocho, cinco.' },
+  { n: '11', quien: 'Marta', texto: 'No, es ocho, siete, tres.' },
+  { n: '12', quien: 'Falso banco', texto: 'Perfecto, señora. Ya quedó resuelto.' },
 ];
-const LINEA_CIERRE = { n: '15', quien: 'Elena', texto: '…Mire, mejor llamo yo al banco.' };
+const LINEA_CIERRE = { n: '13', quien: 'Marta', texto: '…Mire, mejor llamo yo al banco.' };
 
 function escenaLlamada({ conAviso }) {
   let corrida = null;
   let ocupada = false;
-  let banco, elena, cajaBanco, cajaElena, subtitulo, reloj;
+  let banco, marta, cajaBanco, cajaMarta, subtitulo, reloj;
   let uno = false; // variante con un solo teléfono: la conversación se acumula al costado
 
   function reiniciar() {
     clearInterval(reloj);
-    gsap.killTweensOf([cajaBanco, cajaElena, subtitulo]);
-    gsap.set([cajaBanco, cajaElena], { opacity: 0, scale: 1 });
-    gsap.set([banco.querySelector('.halo'), elena.querySelector('.halo')], { opacity: 0 });
-    gsap.set(elena.querySelector('.aviso'), { autoAlpha: 0, y: 0 });
+    gsap.killTweensOf([cajaBanco, cajaMarta, subtitulo]);
+    gsap.set([cajaBanco, cajaMarta], { opacity: 0, scale: 1 });
+    gsap.set([banco.querySelector('.halo'), marta.querySelector('.halo')], { opacity: 0 });
+    gsap.set(marta.querySelector('.aviso'), { autoAlpha: 0, y: 0 });
     fijarEstado(banco, 'saliente');
-    fijarEstado(elena, 'entrante');
+    fijarEstado(marta, 'entrante');
     fijarReloj(banco, 0);
-    fijarReloj(elena, 0);
+    fijarReloj(marta, 0);
     subtitulo.innerHTML = '';
     gsap.set(subtitulo, { opacity: 1 });
   }
 
   function hablar(quien) {
     if (uno) {
-      gsap.to(cajaElena, { opacity: 1, duration: 0.4 });
-      gsap.to(elena.querySelector('.halo'), { opacity: quien === 'Elena' ? 1 : 0, duration: 0.4 });
+      gsap.to(cajaMarta, { opacity: 1, duration: 0.4 });
+      gsap.to(marta.querySelector('.halo'), { opacity: quien === 'Marta' ? 1 : 0, duration: 0.4 });
       return;
     }
-    const [habla, escucha] = quien === 'Elena' ? [cajaElena, cajaBanco] : [cajaBanco, cajaElena];
+    const [habla, escucha] = quien === 'Marta' ? [cajaMarta, cajaBanco] : [cajaBanco, cajaMarta];
     gsap.to(habla, { opacity: 1, scale: 1, duration: 0.4, ease: 'power2.out' });
     gsap.to(escucha, { opacity: 0.32, scale: 0.97, duration: 0.4, ease: 'power2.out' });
     gsap.to(habla.querySelector('.halo'), { opacity: 1, duration: 0.4 });
@@ -90,7 +88,7 @@ function escenaLlamada({ conAviso }) {
       [...subtitulo.children].forEach((h) => gsap.to(h, { opacity: 0.28, duration: 0.4 }));
       while (subtitulo.children.length >= 4) subtitulo.firstElementChild.remove();
       caja = document.createElement('div');
-      caja.className = `linea-chat ${linea.quien === 'Elena' ? 'de-elena' : ''}`;
+      caja.className = `linea-chat ${linea.quien === 'Marta' ? 'de-marta' : ''}`;
       subtitulo.appendChild(caja);
       gsap.fromTo(caja, { y: 30 }, { y: 0, duration: 0.5, ease: 'expo.out' });
     }
@@ -109,20 +107,20 @@ function escenaLlamada({ conAviso }) {
     await c.esperar(2.2);
     if (c.cancelada) return;
 
-    gsap.to([cajaBanco, cajaElena], { opacity: 1, duration: 1.1, ease: 'power2.out' });
+    gsap.to([cajaBanco, cajaMarta], { opacity: 1, duration: 1.1, ease: 'power2.out' });
     Sonido.timbre(2);
-    const aceptar = elena.querySelector('.aceptar');
+    const aceptar = marta.querySelector('.aceptar');
     gsap.fromTo(aceptar, { scale: 1 }, { scale: 1.1, duration: 0.4, repeat: 7, yoyo: true, ease: 'sine.inOut' });
     await c.esperar(3.4);
     if (c.cancelada) return;
 
     fijarEstado(banco, 'en-llamada');
-    fijarEstado(elena, 'en-llamada');
+    fijarEstado(marta, 'en-llamada');
     const t0 = performance.now();
     reloj = setInterval(() => {
       const s = (performance.now() - t0) / 1000;
       fijarReloj(banco, s);
-      fijarReloj(elena, s);
+      fijarReloj(marta, s);
     }, 250);
     await c.esperar(0.5);
 
@@ -141,9 +139,9 @@ function escenaLlamada({ conAviso }) {
       await c.esperar(3);
       if (c.cancelada) return;
       Sonido.aviso();
-      gsap.to(cajaElena, { opacity: 1, scale: 1, duration: 0.4 });
+      gsap.to(cajaMarta, { opacity: 1, scale: 1, duration: 0.4 });
       gsap.to(cajaBanco, { opacity: 0.25, duration: 0.4 });
-      gsap.fromTo(elena.querySelector('.aviso'), { autoAlpha: 0, y: -40 }, { autoAlpha: 1, y: 0, duration: 0.8, ease: 'back.out(1.5)' });
+      gsap.fromTo(marta.querySelector('.aviso'), { autoAlpha: 0, y: -40 }, { autoAlpha: 1, y: 0, duration: 0.8, ease: 'back.out(1.5)' });
       subtitulo.innerHTML = `<div class="aviso-texto"><span class="titulo-aviso">POSIBLE ESTAFA</span>${AVISO.motivo}<strong>${AVISO.accion}</strong></div>`;
       gsap.fromTo(subtitulo, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.8, delay: 0.3, ease: 'expo.out' });
       await c.esperar(6);
@@ -152,7 +150,7 @@ function escenaLlamada({ conAviso }) {
       await c.esperar(0.5);
       gsap.set(subtitulo, { opacity: 1, y: 0 });
       subtitulo.innerHTML = '';
-      hablar('Elena');
+      hablar('Marta');
       mostrarSubtitulo(LINEA_CIERRE);
       await Sonido.voz(LINEA_CIERRE.n, c);
       if (c.cancelada) return;
@@ -162,11 +160,11 @@ function escenaLlamada({ conAviso }) {
     clearInterval(reloj);
     Sonido.cortado();
     fijarEstado(banco, 'finalizada');
-    fijarEstado(elena, 'finalizada');
+    fijarEstado(marta, 'finalizada');
     gsap.to(subtitulo, { opacity: 0, duration: 0.4 });
     await c.esperar(1.6);
     if (c.cancelada) return;
-    gsap.to([cajaBanco, cajaElena], { opacity: 0, duration: 1.2, ease: 'power2.in' });
+    gsap.to([cajaBanco, cajaMarta], { opacity: 0, duration: 1.2, ease: 'power2.in' });
     await c.esperar(1.3);
     ocupada = false;
   }
@@ -184,12 +182,12 @@ function escenaLlamada({ conAviso }) {
     preparar(el) {
       uno = el.classList.contains('uno');
       cajaBanco = el.querySelector('.tel-izq');
-      cajaElena = el.querySelector('.tel-der');
+      cajaMarta = el.querySelector('.tel-der');
       subtitulo = el.querySelector('.subtitulo');
-      banco = crearIphone({ quien: 'Elena Ruiz', estado: 'saliente' });
-      elena = crearIphone({ quien: '+54 11 •••• 4821', estado: 'entrante' });
+      banco = crearIphone({ quien: 'Marta Ruiz', estado: 'saliente' });
+      marta = crearIphone({ quien: '+54 11 •••• 4821', estado: 'entrante' });
       cajaBanco.prepend(banco);
-      cajaElena.prepend(elena);
+      cajaMarta.prepend(marta);
       LINEAS.concat([LINEA_CIERRE]).forEach((l) => Sonido.cargarVoz(l.n));
       reiniciar();
     },
@@ -246,7 +244,7 @@ ESCENAS.inmersion = (() => {
         chip: el.querySelector('.p-chip'), slm: el.querySelector('.p-slm'),
       };
 
-      // El teléfono de Elena, en llamada.
+      // El teléfono de Marta, en llamada.
       s.tel = crearIphone({ quien: '+54 11 •••• 4821', estado: 'en-llamada' });
       fijarReloj(s.tel, 14);
       s.frente.appendChild(s.tel);
@@ -358,6 +356,7 @@ ESCENAS.inmersion = (() => {
       s.ambar = getComputedStyle(el).getPropertyValue('--ambar').trim();
       s.nota1 = el.querySelector('.riesgo .n1');
       s.nota2 = el.querySelector('.riesgo .n2');
+      s.patron = [...el.querySelectorAll('.vista-modelo .patron')];
 
       // Aviso grande.
       s.avisoGrande.querySelector('.titulo-aviso').innerHTML = `${htmlAlerta()}POSIBLE ESTAFA`;
@@ -372,6 +371,7 @@ ESCENAS.inmersion = (() => {
       gsap.set([s.llCpu, s.llGpu, s.chipRotulo, s.conversacion, s.salida, ...s.lineasModelo, s.alto], { autoAlpha: 0 });
       gsap.set([s.avisoTel, s.placa, s.trasera], { autoAlpha: 0 });
       gsap.set([s.nota1, s.nota2], { opacity: 0 });
+      if (s.patron.length) gsap.set(s.patron, { backgroundSize: '0% 100%' });
 
       // Los centros se miden con el mismo encuadre que tendrá cada punto de partida.
       s.plegado = { rotationX: 0, scale: 1, x: 0, y: 0 };
@@ -504,6 +504,11 @@ ESCENAS.inmersion = (() => {
         tl.set(s.bajo, { autoAlpha: 0 }, `${inicio}+=${cruce}`);
         tl.set(s.alto, { autoAlpha: 1, color }, `${inicio}+=${cruce}`);
         tl.to(s.nota2, { opacity: 1, duration: 0.5 }, `${inicio}+=${cruce + 0.14}`);
+        // Alguien que dice ser del banco, un problema que preocupa y un pedido de datos.
+        if (s.patron.length) {
+          tl.to(s.patron, { backgroundSize: '100% 100%', duration: 0.45, ease: 'power2.out', stagger: 0.55 },
+            `${inicio}+=${salida + duracion + 0.5}`);
+        }
       }
       if (p === 7) {
         luz(2, '#ff453a');
@@ -548,9 +553,12 @@ ESCENAS.chat = {
 
 ESCENAS.prompt = {
   paso(tl, p, inicio, el) {
-    if (p === 0) {
-      tl.fromTo(el.querySelectorAll('.resaltar'), { backgroundSize: '0% 0.32em' },
-        { backgroundSize: '100% 0.32em', duration: 0.48 * duracionVisual, ease: 'power2.out', stagger: 0.26 * duracionVisual }, `${inicio}+=0.62`);
+    const fragmento = el.querySelectorAll('.fragmento')[p];
+    const marcas = fragmento ? fragmento.querySelectorAll('.resaltar') : [];
+    if (marcas.length) {
+      tl.fromTo(marcas, { backgroundSize: '0% 0.32em' },
+        { backgroundSize: '100% 0.32em', duration: 0.48 * duracionVisual, ease: 'power2.out', stagger: 0.3 * duracionVisual },
+        `${inicio}+=${p === 0 ? 0.9 : 1}`);
     }
   },
 };
@@ -576,19 +584,6 @@ ESCENAS.corpus = {
   },
 };
 
-ESCENAS.cuando = {
-  paso(tl, p, inicio, el) {
-    const avance = el.querySelector('.avance-tiempo');
-    if (p === 1) {
-      tl.to(avance, { scaleX: 1 / 3, duration: 0.52 * duracionVisual, ease: 'power2.inOut' }, inicio);
-    }
-    if (p === 2) {
-      tl.to(avance, { scaleX: 1, duration: 0.75 * duracionVisual, ease: 'power2.inOut' }, inicio);
-      tl.to(el.querySelector('.margen-tiempo'), { scaleX: 1, duration: 0.52 * duracionVisual, ease: 'power2.inOut' }, `${inicio}+=0.28`);
-    }
-  },
-};
-
 ESCENAS.nueve = {
   preparar(el) {
     const caja = el.querySelector('.puntos');
@@ -608,11 +603,11 @@ ESCENAS.nueve = {
 
 ESCENAS.falsas = {
   paso(tl, p, inicio, el) {
-    const barras = el.querySelectorAll('.barra .llenado');
-    if (barras[p]) {
-      const escala = parseFloat(barras[p].dataset.ancho) / 100;
-      tl.fromTo(barras[p], { scaleX: 0 },
-        { scaleX: escala, duration: 0.94 * duracionVisual, ease: 'power3.out' }, `${inicio}+=0.22`);
+    if (p === 0) {
+      const casillas = el.querySelectorAll('.cuatro i');
+      tl.fromTo(el.querySelector('.cuatro'), { opacity: 0 }, { opacity: 1, duration: 0.45 * duracionVisual }, inicio);
+      tl.to(casillas[0], { backgroundColor: getComputedStyle(el).getPropertyValue('--ambar').trim() || '#ff9f0a',
+        duration: 0.4 * duracionVisual }, `${inicio}+=0.7`);
     }
   },
 };
@@ -624,99 +619,3 @@ ESCENAS.segundo = {
     el.querySelector('.tel-segundo').appendChild(tel);
   },
 };
-
-// ---------- Curva de riesgo: el diálogo de la apertura, frase por frase (anexo B del guion) ----------
-
-ESCENAS.curva = (() => {
-  const ns = 'http://www.w3.org/2000/svg';
-  const X = (n) => 70 + (n - 1) * (930 / 13);
-  const Y = (v) => 560 - v * 450;
-  const PUNTOS = [[2, 0.1], [4, 0.6], [6, 0.7], [8, 0.8], [10, 0.8], [12, 0.95], [14, 0.95]];
-  const s = {};
-  const nuevo = (tag, attrs, padre) => {
-    const e = document.createElementNS(ns, tag);
-    Object.entries(attrs).forEach(([k, v]) => e.setAttribute(k, v));
-    (padre || s.svg).appendChild(e);
-    return e;
-  };
-  const marca = (n, texto, color, yInicio, ancla = 'middle', dx = 0) => {
-    const g = nuevo('g', { class: 'marca', opacity: 0 });
-    nuevo('line', { x1: X(n), x2: X(n), y1: yInicio, y2: 560, stroke: color, 'stroke-width': 1.5, 'stroke-dasharray': '4 8' }, g);
-    const t = nuevo('text', { x: X(n) + dx, y: 665, 'text-anchor': ancla }, g);
-    t.style.fill = color;
-    t.textContent = texto;
-    return g;
-  };
-  return {
-    preparar(el) {
-      s.svg = el.querySelector('svg.grafico');
-      s.ejes = nuevo('g', {});
-      for (const y of [110, 200, 290, 380, 470, 560]) {
-        nuevo('line', { x1: 40, x2: 1030, y1: y, y2: y, stroke: y === 560 ? '#55555b' : '#222225' }, s.ejes);
-      }
-      for (let n = 1; n <= 14; n++) {
-        const t = nuevo('text', { x: X(n), y: 608, 'text-anchor': 'middle' }, s.ejes);
-        t.textContent = n;
-      }
-      s.umbral = nuevo('g', {});
-      nuevo('line', { x1: 40, x2: 1030, y1: Y(0.3), y2: Y(0.3), stroke: 'rgba(255,255,255,.55)', 'stroke-width': 2, 'stroke-dasharray': '10 10' }, s.umbral);
-      const tu = nuevo('text', { x: 590, y: Y(0.3) - 16 }, s.umbral);
-      tu.textContent = 'umbral 0,3';
-      s.mAviso = marca(4, 'Aviso', '#ff453a', Y(0.6));
-      s.mPedido = marca(12, 'Pide el código', '#f5f5f7', Y(0.95), 'end', -10);
-      s.mEntrega = marca(13, 'Lo dicta', '#a1a1a6', Y(0.95), 'start', -16);
-      s.segmentos = [];
-      for (let i = 0; i < PUNTOS.length - 1; i++) {
-        const [n1, v1] = PUNTOS[i];
-        const [n2, v2] = PUNTOS[i + 1];
-        const l = nuevo('line', { x1: X(n1), y1: Y(v1), x2: X(n2), y2: Y(v2), stroke: colorRiesgo(v2), 'stroke-width': 4, 'stroke-linecap': 'butt' });
-        const largo = Math.hypot(X(n2) - X(n1), Y(v2) - Y(v1));
-        l.style.strokeDasharray = largo;
-        l.style.strokeDashoffset = largo;
-        s.segmentos.push(l);
-      }
-      s.puntos = PUNTOS.map(([n, v]) => {
-        const g = nuevo('g', { opacity: 0 });
-        const anillo = nuevo('circle', { cx: X(n), cy: Y(v), r: 17, fill: '#000', stroke: colorRiesgo(v), 'stroke-width': 1.5 }, g);
-        nuevo('circle', { cx: X(n), cy: Y(v), r: 7, fill: colorRiesgo(v) }, g);
-        const t = nuevo('text', { x: X(n) - (n === 2 ? 19 : 0), y: Y(v) - 26, 'text-anchor': 'middle' }, g);
-        t.style.fill = '#f5f5f7';
-        t.textContent = v === 0.95 ? '0,95' : coma(v);
-        return { g, anillo };
-      });
-      gsap.set([s.ejes, s.umbral], { opacity: 0 });
-    },
-    paso(tl, p, inicio) {
-      const punto = (i, en) => {
-        if (i > 0) {
-          tl.to(s.segmentos[i - 1], { strokeDashoffset: 0, duration: 0.48 * duracionVisual, ease: 'power2.inOut' }, en);
-          tl.to(s.puntos[i - 1].anillo, { opacity: 0, duration: 0.24 * duracionVisual }, en);
-        }
-        tl.to(s.puntos[i].g, { opacity: 1, duration: 0.28 * duracionVisual, ease: 'power2.out' },
-          `${en}+=${i > 0 ? 0.34 * duracionVisual : 0}`);
-      };
-      if (p === 0) {
-        tl.to(s.ejes, { opacity: 1, duration: 0.8 }, `${inicio}+=0.3`);
-        tl.to(s.umbral, { opacity: 1, duration: 0.8 }, `${inicio}+=0.6`);
-      }
-      if (p === 1) punto(0, `${inicio}+=0.3`);
-      if (p === 2) {
-        punto(1, `${inicio}+=0.3`);
-        tl.to(s.mAviso, { opacity: 1, duration: 0.6 }, `${inicio}+=1.1`);
-      }
-      if (p === 3) {
-        punto(2, `${inicio}+=0.32`);
-        punto(3, `${inicio}+=0.86`);
-        punto(4, `${inicio}+=1.40`);
-      }
-      if (p === 4) {
-        punto(5, `${inicio}+=0.3`);
-        tl.to(s.mPedido, { opacity: 1, duration: 0.6 }, `${inicio}+=1.1`);
-      }
-      if (p === 5) {
-        tl.to(s.mEntrega, { opacity: 1, duration: 0.6 }, `${inicio}+=0.3`);
-        punto(6, `${inicio}+=0.5`);
-      }
-    },
-  };
-})();
