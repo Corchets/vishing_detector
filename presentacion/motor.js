@@ -151,6 +151,18 @@ document.addEventListener('keydown', (e) => {
   else if (/^[1-7]$/.test(k)) irBloque(+k);
 });
 
+// El mouse también maneja la presentación: clic avanza y clic derecho retrocede, como → y ←. Los clics en un botón,
+// un enlace o el panel del modo ensayo hacen lo suyo y no cambian de paso.
+function clicDeMouse(e, accion) {
+  if (e.target.closest('a, button, input, select, textarea, #ensayo')) return;
+  e.preventDefault();
+  Sonido.habilitar();
+  if (inicio.style.display !== 'none') { inicio.style.display = 'none'; return; }
+  accion();
+}
+document.addEventListener('click', (e) => { if (e.button === 0) clicDeMouse(e, siguiente); });
+document.addEventListener('contextmenu', (e) => clicDeMouse(e, anterior));
+
 // ---------- Arranque ----------
 
 (function arrancar() {
