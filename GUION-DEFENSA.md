@@ -142,8 +142,8 @@ y se enciende la CPU.)* Ese reconocedor corre en la CPU del teléfono.
 
 [→] *(Entra al modelo. Aparecen «¿Hola?» y «Buenas tardes, ¿hablo con la señora Marta Ruiz?», sin sonido, y a los
 cuatro segundos el medidor marca 0,1.)* Cada vez que quien llama termina de hablar, lee toda la conversación hasta
-ese momento y responde con un solo número, entre cero y uno: qué tan probable es que sea una estafa. Con el saludo de
-la llamada del principio, 0,1: que sepan su nombre todavía no dice nada.
+ese momento y responde con un solo número, entre cero y uno, que significa qué tan probable es que sea una estafa. Con el saludo de
+la llamada del principio nos da 0,1: que sepan su nombre todavía no dice nada.
 
 [→] *(Aparecen «Sí, ¿quién habla?» y «La llamo del banco. Hubo un problema con su cuenta y necesito confirmar unos
 datos con usted». El medidor pasa el umbral y se resaltan las tres partes de la frase.)* Pero con la frase siguiente
@@ -175,11 +175,11 @@ llamadas solo sumaría falsas alarmas.
 
 *[`funcion` · «Una función del teléfono, no una app.»]*
 
-Y lo pensamos como una función del teléfono, no como una app: Android e iOS solo le dan el audio de una llamada a lo
+Y lo pensamos como una función del teléfono, no como una aplicación: Android e iOS solo le dan el audio de una llamada a lo
 que viene de fábrica. Por eso una protección así tiene que estar incluida en el teléfono, y no depender de que alguien la
 pague.
 
-Lograr que funcione, y que entre en un celular, no fue fácil.
+Lograr que funcione, y que entre en un celular, fue un gran desafío.
 
 ---
 
