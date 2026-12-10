@@ -219,8 +219,8 @@ que mejor funcionó entre los que entran en un teléfono.
 [→] Tercero, cambiar la pregunta. Al principio le preguntábamos si a la persona ya le habían pedido algo peligroso.
 Ahora, qué busca el que llama: su intención. Con ese cambio, muchas más estafas recibieron el aviso antes del pedido.
 
-[→] Y cuarto, pedirle menos. Antes consultaba en cada frase y escribía el riesgo y el motivo: en el teléfono no
-llegaba a tiempo. Ahora consulta solo cuando habla quien llama y contesta un número; el motivo lo escribe únicamente
+[→] Y cuarto, pedirle menos. Antes consultaba en cada frase y escribía el riesgo y el motivo, pero en el teléfono
+no llegaba a tiempo. Ahora consulta solo cuando habla quien llama y contesta un número; el motivo lo escribe únicamente
 cuando avisa.
 
 *[`segundo` · «≈ 1 s» · «por respuesta, en el teléfono, junto con el reconocedor de voz».]*

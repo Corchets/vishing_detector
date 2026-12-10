@@ -386,7 +386,7 @@ const NOTAS = {
    [
     {
      "o": "Ignacio",
-     "t": "Y cuarto, pedirle menos. Antes consultaba en cada frase y escribía el riesgo y el motivo: en el teléfono no llegaba a tiempo. Ahora consulta solo cuando habla quien llama y contesta un número; el motivo lo escribe únicamente cuando avisa."
+     "t": "Y cuarto, pedirle menos. Antes consultaba en cada frase y escribía el riesgo y el motivo, pero en el teléfono no llegaba a tiempo. Ahora consulta solo cuando habla quien llama y contesta un número; el motivo lo escribe únicamente cuando avisa."
     }
    ]
   ]
