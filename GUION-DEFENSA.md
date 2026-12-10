@@ -91,7 +91,7 @@ de audio pueden imitar la voz de quien quieran, hasta la de un familiar.
 
 *[`cualquiera` · «Le puede pasar a cualquiera.»]*
 
-No les pasa solo a los mayores: le puede pasar a cualquiera. Te llaman cuando no lo esperás, te ponen nervioso y
+Y no les pasa solo a los mayores: le puede pasar a cualquiera. Te llaman cuando no lo esperás, te ponen nervioso y
 tenés que decidir en el momento, mientras del otro lado te siguen hablando.
 
 *[`especialista` · Una llamada en tres pistas: «Número desconocido» y «Vos», con sus voces, y debajo «Un especialista
@@ -108,7 +108,7 @@ Para que esa ayuda sirva, tiene que cumplir tres cosas.
 1. Avisar a tiempo: antes de que digas el código, no después.
 2. [→] No avisar por cualquier cosa: que alguien diga «código» o «banco» no convierte la llamada en una estafa. Si el
    aviso salta siempre, uno deja de hacerle caso.
-3. [→] Y no contarle nada a nadie: una conversación es de lo más privado que tenemos, y no tiene que salir del
+3. [→] Y no contarle nada a nadie: una conversación es de lo más privado que tenemos, y no queremos que salga del
    teléfono.
 
 ---

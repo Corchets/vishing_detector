@@ -108,7 +108,7 @@ const NOTAS = {
    [
     {
      "o": "Mateo",
-     "t": "No les pasa solo a los mayores: le puede pasar a cualquiera. Te llaman cuando no lo esperás, te ponen nervioso y tenés que decidir en el momento, mientras del otro lado te siguen hablando."
+     "t": "Y no les pasa solo a los mayores: le puede pasar a cualquiera. Te llaman cuando no lo esperás, te ponen nervioso y tenés que decidir en el momento, mientras del otro lado te siguen hablando."
     }
    ]
   ]
@@ -148,7 +148,7 @@ const NOTAS = {
    [
     {
      "o": "Mateo",
-     "t": "Y no contarle nada a nadie: una conversación es de lo más privado que tenemos, y no tiene que salir del teléfono."
+     "t": "Y no contarle nada a nadie: una conversación es de lo más privado que tenemos, y no queremos que salga del teléfono."
     }
    ]
   ]
