@@ -54,7 +54,7 @@ const NOTAS = {
    [
     {
      "o": "Mateo",
-     "t": "Algunos te hablan con amabilidad y te hacen el cuento."
+     "t": "Algunos te hablan con amabilidad y te van haciendo el cuento, hasta ganarse tu confianza."
     }
    ],
    [
