@@ -85,14 +85,14 @@ mensaje, los datos de tu tarjeta, una transferencia.
 *[`modalidades` · Tres frases, una por vez: «Abuela, soy yo, tuve un accidente» · «Le hablo de soporte técnico» ·
 «Te llegó un código de WhatsApp, ¿me lo pasás?». Al final, «Voces imitadas con inteligencia artificial».]*
 
-Hay muchas versiones, y los bancos y los organismos oficiales advierten sobre ellas: el familiar que tuvo un
+Hay muchas versiones, y tanto los bancos como los organismos oficiales advierten sobre ellas: el familiar que tuvo un
 accidente, [→] el de soporte técnico que te pide instalar un programa, [→] el código de WhatsApp que te llegó «por
 error». [→] Y ahora se suma la inteligencia artificial: con unos segundos de audio se puede imitar la voz de un nieto
 o de una hija.
 
 *[`cualquiera` · «Le puede pasar a cualquiera.»]*
 
-Y no les pasa solo a los mayores: le puede pasar a cualquiera. Te llaman cuando no lo esperás, te ponen nervioso y
+No les pasa solo a los mayores: le puede pasar a cualquiera. Te llaman cuando no lo esperás, te ponen nervioso y
 tenés que decidir en el momento, mientras del otro lado te siguen hablando.
 
 *[`especialista` · Una llamada en tres pistas: «Número desconocido» y «Vos», con sus voces, y debajo «Un especialista
@@ -124,7 +124,7 @@ de tu celular. Cuando cortás, la conversación se borra.
 *[`chat` · «Más que un chat.» · «Lee la conversación mientras ocurre.» A la derecha, arriba, un chat: una pregunta y
 una respuesta que se escribe. Debajo, una conversación que llega turno por turno; el último se vuelve ámbar.]*
 
-Cuando pensamos en inteligencia artificial, casi todos pensamos en un chat: le preguntás algo y te contesta. Pero ese
+Cuando se habla de inteligencia artificial, casi todos pensamos en un chat: le preguntás algo y te contesta. Pero ese
 mismo tipo de modelo puede leer una conversación mientras ocurre y ver hacia dónde va.
 
 *[`inmersion` · Arriba, «Escucha → Lee → Avisa». El teléfono: de un lado entra la voz y del otro sale el texto, con
@@ -149,9 +149,8 @@ la llamada del principio, 0,1: que sepan su nombre todavía no dice nada.
 datos con usted». El medidor pasa el umbral y se resaltan las tres partes de la frase.)* Pero con la frase siguiente
 sube a 0,6: se presenta como el banco, plantea un problema y pide datos. Es el abc de una estafa.
 
-[→] Y por último, avisa: cuando ese número llega a 0,3, aparece el aviso. *(Sin clic, el aviso pasa a verse grande:
-anexo A.)* Esto es lo que ve la persona: el motivo y qué conviene hacer. El aviso no corta la llamada: solo lo
-sugiere.
+[→] Y por último, avisa: cuando ese número llega a 0,3, salta el aviso. *(Sin clic, el aviso pasa a verse grande:
+anexo A.)* Esto es lo que ve la persona: el motivo y qué conviene hacer. No corta la llamada: solo lo sugiere.
 
 *[`prompt` · «Parte de la instrucción que lee en cada consulta» y tres fragmentos textuales, de a uno:
 «Una estafa telefónica suele armarse así: quien llama se presenta como alguien de confianza (…), plantea algo que
@@ -162,14 +161,14 @@ tomar sus cuentas» ·
 la vuelve una estafa».]*
 
 ¿Y cómo sabe qué buscar? En cada consulta, el modelo lee una instrucción fija, el system prompt, que escribimos a
-partir de las advertencias oficiales. Primero le explica ese abc: cómo se arma una estafa. [→] Después le suma los
-consejos de siempre: a quien te llamó no se le dicta un código. [→] Y por último le aclara lo que no alcanza para
+partir de las advertencias oficiales. Primero le explica cómo se arma una estafa. [→] Después le suma los
+consejos de siempre: a quien te llamó no se le dicta un código. [→] Y al final le aclara lo que no alcanza para
 sospechar: una llamada legítima también puede pedir tu nombre, avisarte de un problema u ofrecerte algo.
 
 *[`agendados` · «Solo números que no tenés agendados.» Tres filas: arriba, «+54 11 •••• 4821», con el detector
 escuchando; debajo, «Mamá» y «Llamás vos al banco», con el detector apagado.]*
 
-Y para no avisar de más, el detector se activa solo cuando te llama un número que no tenés agendado. *(Sin clic,
+Para no avisar de más, el detector se activa solo cuando te llama un número que no tenés agendado. *(Sin clic,
 aparece el número desconocido, con el detector escuchando.)* [→] Si llamás vos al banco o te llama un contacto, no se
 prende: cuando uno llama, es normal que le pidan datos, y un contacto casi nunca es una estafa. Analizar esas
 llamadas solo sumaría falsas alarmas y gastaría batería.
@@ -177,7 +176,7 @@ llamadas solo sumaría falsas alarmas y gastaría batería.
 *[`funcion` · «Una función del teléfono, no una app.»]*
 
 Y lo pensamos como una función del teléfono, no como una app: Android e iOS solo le dan el audio de una llamada a lo
-que viene de fábrica. Por eso una protección así tiene que venir con el teléfono, y no depender de que alguien la
+que viene de fábrica. Por eso una protección así tiene que estar incluida en el teléfono, y no depender de que alguien la
 pague.
 
 Lograr que funcione, y que entre en un celular, no fue fácil.
@@ -195,7 +194,7 @@ mosaicos: «Para desarrollar y ajustar» y, con candado, «Guardadas hasta el fi
 
 Así que tomamos las modalidades que advierten los organismos oficiales y, con ayuda de la inteligencia artificial,
 escribimos cientos de conversaciones: estafas, y también llamadas legítimas difíciles de distinguir. [→] Una parte
-quedó guardada hasta el final, para probar el sistema con llamadas que nunca había visto.
+quedó guardada hasta el final, para evaluar el sistema con llamadas que nunca había visto.
 
 *[`reales` · «Y llamadas reales.» y, sin clic, «Estafas de Corea» · «Llamadas en inglés de una empresa de
 telecomunicaciones» · «Traducidas al español.»]*
@@ -208,8 +207,7 @@ todas traducidas al español.
 «02 Diez modelos comparados: Gemma 4, de Google» · «03 Otra pregunta: qué busca el que llama» · «04 Pedirle menos:
 solo un número».]*
 
-Llegar hasta acá nos llevó tres meses y más de setenta experimentos. De todo lo que probamos, cuatro cambios hicieron
-la diferencia.
+Llegar hasta acá nos llevó tres meses y más de setenta experimentos. De todo lo que intentamos, cuatro cambios hicieron la diferencia.
 
 [→] Primero, ir más allá de las palabras. Empezamos con un detector de palabras clave, que sospecha cuando aparece
 «código» o «transferencia». Era rápido y liviano, pero la estafa no está en una palabra: hacía falta un modelo de
@@ -232,7 +230,7 @@ Así, en un iPhone 15 Pro Max y con el reconocedor de voz andando, responde en a
 *[`nueve` · «88 de 100 estafas recibieron aviso.» Al lado, cien casillas y 88 encendidas. Después: «30 de 32, antes de
 que la persona entregara lo que le pedían. 52 de 80, antes de que se lo pidieran.»]*
 
-Con todo esto, el detector avisó en casi nueve de cada diez estafas, [→] casi siempre antes de que la persona entregara
+Con todo esto, el detector avisó en cerca de nueve de cada diez estafas, [→] casi siempre antes de que la persona entregara
 lo que le pedían, y muchas veces antes de que se lo pidieran.
 
 *[`otra-mitad` · «La otra mitad» · «No avisar de más.»]*
@@ -252,10 +250,9 @@ pago. Eso es lo que aporta la inteligencia artificial: no se queda con una palab
 *[`equivoca` · «Dónde se equivoca» y, sin clic, «Empresas que llaman a sus clientes: ofrecen algo, piden confirmar
 datos.» Después: «En las llamadas reales de la empresa de telecomunicaciones, avisó en la mitad.»]*
 
-¿Y dónde avisa de más? Sobre todo en llamadas de empresas a sus clientes, para ofrecerles algo o pedirles que
+¿Y dónde se equivoca? Sobre todo en llamadas de empresas a sus clientes, para ofrecerles algo o pedirles que
 confirmen datos, [→] como las llamadas reales de la empresa de telecomunicaciones: ahí avisó en la mitad. Por la
-forma, se parecen a una estafa. Ese es el desafío que queda: avisar menos en esas llamadas sin dejar pasar las
-estafas.
+forma, se parecen a una estafa. Ese es el desafío que queda: avisar menos ahí sin dejar pasar las estafas.
 
 *[`dentro` · «Todo dentro del teléfono.» Después: «Sin servidor ajeno · Sin depender de internet · Sin costo por
 consulta».]*
@@ -289,8 +286,7 @@ esas llamadas reales en español hoy no son públicas.
 tarea.»]*
 
 El segundo es que llegue a más gente. Hoy necesita un celular de gama alta. [→] Para bajar ese requisito, se puede
-entrenar un modelo todavía más chico con las respuestas de uno más grande: en esta única tarea podría acercársele, y
-entraría en teléfonos más baratos.
+entrenar un modelo todavía más chico con las respuestas de uno más grande: en esta única tarea podría rendir parecido, y funcionaría en teléfonos más baratos.
 
 *[`bases` · «Sentamos las bases.»]*
 
