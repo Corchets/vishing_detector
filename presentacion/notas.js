@@ -160,7 +160,7 @@ const NOTAS = {
    [
     {
      "o": "Luciano",
-     "t": "Nosotros desarrollamos ese especialista. Se llama Vishing Detector: una inteligencia artificial que funciona dentro de tu celular. Cuando cortás, la conversación se borra."
+     "t": "Nosotros desarrollamos ese especialista. Se llama Vishing Detector: una inteligencia artificial que funciona dentro de tu celular."
     }
    ]
   ]

@@ -119,7 +119,7 @@ Para que esa ayuda sirva, tiene que cumplir tres cosas.
 *[`ia-celular` · «Vishing Detector» y, debajo, «Una inteligencia artificial dentro del celular».]*
 
 Nosotros desarrollamos ese especialista. Se llama Vishing Detector: una inteligencia artificial que funciona dentro
-de tu celular. Cuando cortás, la conversación se borra.
+de tu celular.
 
 *[`chat` · «Más que un chat.» · «Lee la conversación mientras ocurre.» A la derecha, arriba, un chat: una pregunta y
 una respuesta que se escribe. Debajo, una conversación que llega turno por turno; el último se vuelve ámbar.]*
@@ -373,7 +373,7 @@ Para responder si el jurado pregunta de dónde sale algo que se dijo. Las seccio
 | Todos los días, miles de personas reciben llamadas parecidas | La UFECI recibió 34.468 reportes en 2024, unos 94 por día; 5.509 fueron ataques a cuentas de WhatsApp, que en general empiezan con un llamado | [UFECI, informe 2024](https://www.mpf.gob.ar/ufeci/files/2025/06/UFECI_informe_anual_2024-1.pdf), secciones 4.2 y 4.3 |
 | Vishing, la estafa por teléfono | *Voice phishing* | Resumen y sección 3.1 |
 | Las modalidades y quién las advierte | BCRA, Ministerio Público Fiscal, Gobierno de la Nación, Banco Galicia | Sección 3.2 |
-| Cuando cortás, la conversación se borra | La transcripción se descarta al terminar la llamada; el audio no se graba | Tabla 4.3 |
+| No se acuerda de nada después | La transcripción se descarta al terminar la llamada; el audio no se graba | Tabla 4.3 |
 | Cientos de conversaciones; una parte guardada hasta el final | La reserva: 100 estafas y 56 legítimas, usadas solo en la evaluación final | Sección 9.1 |
 | Llamadas reales | 33 estafas de KorCCVi y 33 llamadas de telecomunicaciones de CallCenterEN, traducidas | Secciones 6.3.3 y 9.3 |
 | Tres meses y más de setenta experimentos | Primer commit el 2026-09-02; 79 carpetas de corridas en `experiments/` | Repositorio |
