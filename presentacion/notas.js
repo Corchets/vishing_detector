@@ -285,7 +285,7 @@ const NOTAS = {
    [
     {
      "o": "Luciano",
-     "t": "Si llamás vos al banco o te llama un contacto, no se prende: cuando uno llama, es normal que le pidan datos, y un contacto casi nunca es una estafa. Analizar esas llamadas solo sumaría falsas alarmas y gastaría batería."
+     "t": "Si llamás vos al banco o te llama un contacto, no se prende: cuando uno llama, es normal que le pidan datos, y un contacto casi nunca es una estafa. Analizar esas llamadas solo sumaría falsas alarmas."
     }
    ]
   ]

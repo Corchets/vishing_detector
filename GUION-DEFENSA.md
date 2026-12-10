@@ -171,7 +171,7 @@ escuchando; debajo, «Mamá» y «Llamás vos al banco», con el detector apagad
 Para no avisar de más, el detector se activa solo cuando te llama un número que no tenés agendado. *(Sin clic,
 aparece el número desconocido, con el detector escuchando.)* [→] Si llamás vos al banco o te llama un contacto, no se
 prende: cuando uno llama, es normal que le pidan datos, y un contacto casi nunca es una estafa. Analizar esas
-llamadas solo sumaría falsas alarmas y gastaría batería.
+llamadas solo sumaría falsas alarmas.
 
 *[`funcion` · «Una función del teléfono, no una app.»]*
 
