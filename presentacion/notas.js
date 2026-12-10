@@ -96,7 +96,7 @@ const NOTAS = {
    [
     {
      "o": "Mateo",
-     "t": "Y ahora se suma la inteligencia artificial: con unos segundos de audio se puede imitar la voz de un nieto o de una hija."
+     "t": "Y ahora se suma la inteligencia artificial: con unos segundos de audio pueden imitar la voz de cualquiera, hasta la de un familiar."
     }
    ]
   ]
