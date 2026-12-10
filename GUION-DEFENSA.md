@@ -87,7 +87,7 @@ por mensaje, los datos de tu tarjeta, una transferencia.
 
 Hay muchas versiones: el familiar que tuvo un accidente, [→] el de soporte técnico que te pide instalar un programa,
 [→] el código de WhatsApp que te llegó «por error». [→] Y ahora se suma la inteligencia artificial: con unos segundos
-de audio pueden imitar la voz de cualquiera, hasta la de un familiar.
+de audio pueden imitar la voz de quien quieran, hasta la de un familiar.
 
 *[`cualquiera` · «Le puede pasar a cualquiera.»]*
 
