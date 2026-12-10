@@ -85,10 +85,9 @@ por mensaje, los datos de tu tarjeta, una transferencia.
 *[`modalidades` · Tres frases, una por vez: «Abuela, soy yo, tuve un accidente» · «Le hablo de soporte técnico» ·
 «Te llegó un código de WhatsApp, ¿me lo pasás?». Al final, «Voces imitadas con inteligencia artificial».]*
 
-Hay muchas versiones, y tanto los bancos como los organismos oficiales advierten sobre ellas: el familiar que tuvo un
-accidente, [→] el de soporte técnico que te pide instalar un programa, [→] el código de WhatsApp que te llegó «por
-error». [→] Y ahora se suma la inteligencia artificial: con unos segundos de audio se puede imitar la voz de un nieto
-o de una hija.
+Hay muchas versiones: el familiar que tuvo un accidente, [→] el de soporte técnico que te pide instalar un programa,
+[→] el código de WhatsApp que te llegó «por error». [→] Y ahora se suma la inteligencia artificial: con unos segundos
+de audio se puede imitar la voz de un nieto o de una hija.
 
 *[`cualquiera` · «Le puede pasar a cualquiera.»]*
 

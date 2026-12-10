@@ -78,7 +78,7 @@ const NOTAS = {
    [
     {
      "o": "Mateo",
-     "t": "Hay muchas versiones, y tanto los bancos como los organismos oficiales advierten sobre ellas: el familiar que tuvo un accidente,"
+     "t": "Hay muchas versiones: el familiar que tuvo un accidente,"
     }
    ],
    [
