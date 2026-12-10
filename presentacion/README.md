@@ -56,6 +56,10 @@ generadas frase por frase con Text to Speech sobre el texto exacto de `LINEAS`. 
 subtítulos y el anexo B del guion dependen de ese texto. Para reemplazar una voz, alcanza con reemplazar el archivo
 con el mismo nombre: los subtítulos se sincronizan solos con la duración de cada uno.
 
+Los trece archivos están un 8 % más rápidos que como salieron de ElevenLabs, para acortar la apertura, sin cambio de
+tono: `ffmpeg -i NN.mp3 -af "atempo=1.08" -c:a libmp3lame -q:a 2 salida.mp3`. Una voz nueva se acelera igual antes de
+reemplazar el archivo.
+
 En la inmersión (clics 4 y 5), las líneas 01 a 04 aparecen en la conversación que lee el modelo, en silencio: ahí
 habla el orador, y la llamada ya se escuchó en la apertura y vuelve en el cierre. Con `index.html?voces` además
 suenan, cada una al aparecer, y `→` espera a que terminen; es la versión para comparar. En ese modo los tiempos salen

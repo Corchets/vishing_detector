@@ -54,7 +54,7 @@ const LINEAS = [
   { n: '04', quien: 'Número desconocido', texto: 'La llamo del banco. Hubo un problema con su cuenta y necesito confirmar unos datos con usted.' },
   { n: '05', quien: 'Marta', texto: 'Ah, no, no. Mire, yo no les voy a dar ningún dato.' },
   { n: '06', quien: 'Número desconocido', texto: 'No, señora, no queremos que nos comparta nada. Solo le leo los datos que tenemos y usted me confirma que está todo bien.' },
-  { n: '07', quien: 'Marta', texto: 'Bueno… espere que busco la tarjeta.', pausa: 1 },
+  { n: '07', quien: 'Marta', texto: 'Bueno… espere que busco la tarjeta.', pausa: 0.8 },
   { n: '08', quien: 'Número desconocido', texto: 'Tarjeta número cuatro, cinco, nueve, uno… terminada en ocho, cero, dos, seis.' },
   { n: '09', quien: 'Marta', texto: 'Sí, esa es.' },
   { n: '10', quien: 'Número desconocido', texto: 'Y el código de seguridad, los tres números de atrás: ocho, ocho, cinco.' },
@@ -133,12 +133,12 @@ function escenaLlamada({ conAviso, arrancaSola = false }) {
 
   async function correr(c) {
     ocupada = true;
-    // La apertura se toma su tiempo: silencio y dos timbres. El cierre repite una llamada que el público ya vio,
-    // así que entra antes, suena una vez y el aviso llega a poco más de un segundo de la frase, que es lo que
-    // tarda el detector. Su silencio es el único negro entre la pantalla anterior y el timbre.
+    // La apertura arranca corta, para que el minuto en que nadie habla no se alargue: un segundo de silencio y el
+    // timbre lo justo para reconocerlo. En el cierre, el aviso llega a poco más de un segundo de la frase, que es lo
+    // que tarda el detector. Su silencio es el único negro entre la pantalla anterior y el timbre.
     const t = conAviso
       ? { silencio: 1.5, timbres: 1, suena: 2.4, antesDelAviso: 1.5, aviso: 5 }
-      : { silencio: 2.2, timbres: 2, suena: 3.6 }; // el tono del iPhone dura 3,3 s: entra entero
+      : { silencio: 1.2, timbres: 1, suena: 2.4 };
     await c.esperar(t.silencio);
     if (c.cancelada) return;
 
@@ -168,7 +168,7 @@ function escenaLlamada({ conAviso, arrancaSola = false }) {
       mostrarSubtitulo(linea);
       await Sonido.voz(linea.n, c);
       if (c.cancelada) return;
-      await c.esperar(linea.pausa ?? 0.45);
+      await c.esperar(linea.pausa ?? 0.3);
     }
 
     if (conAviso) {
@@ -256,7 +256,7 @@ ESCENAS.cierre = escenaLlamada({ conAviso: true, arrancaSola: true });
 // entra cuando empieza a sonar: ahí los tiempos se arman con estas duraciones, en segundos. Si se cambian los audios
 // 01 a 04, se actualizan acá (con `?voces`, la consola avisa si no coinciden).
 const CON_VOCES = new URLSearchParams(location.search).has('voces');
-const DURACION_VOZ = { '01': 0.99, '02': 3.00, '03': 2.43, '04': 5.25 };
+const DURACION_VOZ = { '01': 0.93, '02': 2.77, '03': 2.26, '04': 4.87 };
 const PAUSA_VOZ = 0.35;
 const ENTRE_FRASES = 0.7; // sin voces: lo que tarda en entrar una frase antes de la siguiente
 

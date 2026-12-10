@@ -3,7 +3,7 @@
 const NOTAS = {
  "apertura": {
   "bloque": "1. Apertura",
-  "pantalla": "Negro y dos segundos de silencio. Suena el teléfono. Dos teléfonos, sin rótulos: el de quien llama, con una silueta y «llamando…», y el de Marta, con «+54 11 •••• 4821 · llamada entrante», sin nombre, porque no está agendado. Se ilumina el teléfono de quien habla. Subtítulos grandes, con el nombre de quien habla arriba: «Número desconocido» o «Marta».",
+  "pantalla": "Negro y un segundo de silencio. Suena el teléfono. Dos teléfonos, sin rótulos: el de quien llama, con una silueta y «llamando…», y el de Marta, con «+54 11 •••• 4821 · llamada entrante», sin nombre, porque no está agendado. Se ilumina el teléfono de quien habla. Subtítulos grandes, con el nombre de quien habla arriba: «Número desconocido» o «Marta».",
   "pasos": [
    [],
    [

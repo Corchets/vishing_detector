@@ -15,7 +15,7 @@ Versión del 2026-12-09. Unos 17 minutos, con los cuatro hablando.
 
 | # | Bloque | Quién | Tiempo |
 |---|---|---|---|
-| 1 | Apertura: la llamada | Audio y Mateo | 1:10 |
+| 1 | Apertura: la llamada | Audio y Mateo | 1:00 |
 | 2 | Presentación del equipo | Mateo | 0:20 |
 | 3 | Cómo te estafan | Mateo | 2:35 |
 | 4 | La idea | Luciano | 3:10 |
@@ -30,7 +30,7 @@ Cada uno habla alrededor de tres minutos. Los cambios de orador caen al final de
 
 ## 1. Apertura · Mateo
 
-*[`apertura` · Negro y dos segundos de silencio. Suena el teléfono. Dos teléfonos, sin rótulos: el de quien llama, con
+*[`apertura` · Negro y un segundo de silencio. Suena el teléfono. Dos teléfonos, sin rótulos: el de quien llama, con
 una silueta y «llamando…», y el de Marta, con «+54 11 •••• 4821 · llamada entrante», sin nombre, porque no está
 agendado. Se ilumina el teléfono de quien habla. Subtítulos grandes, con el nombre de quien habla arriba: «Número
 desconocido» o «Marta».]*
