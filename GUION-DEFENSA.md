@@ -77,10 +77,10 @@ estafas por teléfono que manipulan a una persona para que haga algo que no har�
 
 *[`tacticas` · «Amabilidad.» · «Miedo.» · «Apuro.», de a una.]*
 
-Algunos te hablan con amabilidad y te arman un cuento creíble. [→] Otros te asustan: un problema con tu cuenta, un
-familiar en peligro. [→] Te apuran y te piden que no cortes, para que actúes antes de pensar. A veces hasta tienen
-datos tuyos, y eso te hace confiar. Todo con un mismo objetivo: que entregues algo. Un código que te llegó por
-mensaje, los datos de tu tarjeta, una transferencia.
+Algunos te hablan con amabilidad y te hacen el cuento. [→] Otros te asustan: un problema con tu cuenta, un familiar
+en peligro. [→] Y encima te apuran: te piden que no cortes, para que actúes antes de pensar. A veces hasta tienen
+datos tuyos, y eso lo hace aún más creíble. Todo con un mismo objetivo: que entregues algo. Un código que te llegó
+por mensaje, los datos de tu tarjeta, una transferencia.
 
 *[`modalidades` · Tres frases, una por vez: «Abuela, soy yo, tuve un accidente» · «Le hablo de soporte técnico» ·
 «Te llegó un código de WhatsApp, ¿me lo pasás?». Al final, «Voces imitadas con inteligencia artificial».]*

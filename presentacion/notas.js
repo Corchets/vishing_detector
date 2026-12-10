@@ -54,7 +54,7 @@ const NOTAS = {
    [
     {
      "o": "Mateo",
-     "t": "Algunos te hablan con amabilidad y te arman un cuento creíble."
+     "t": "Algunos te hablan con amabilidad y te hacen el cuento."
     }
    ],
    [
@@ -66,7 +66,7 @@ const NOTAS = {
    [
     {
      "o": "Mateo",
-     "t": "Te apuran y te piden que no cortes, para que actúes antes de pensar. A veces hasta tienen datos tuyos, y eso te hace confiar. Todo con un mismo objetivo: que entregues algo. Un código que te llegó por mensaje, los datos de tu tarjeta, una transferencia."
+     "t": "Y encima te apuran: te piden que no cortes, para que actúes antes de pensar. A veces hasta tienen datos tuyos, y eso lo hace aún más creíble. Todo con un mismo objetivo: que entregues algo. Un código que te llegó por mensaje, los datos de tu tarjeta, una transferencia."
     }
    ]
   ]
