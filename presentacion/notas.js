@@ -589,7 +589,7 @@ const NOTAS = {
  },
  "gracias": {
   "bloque": "7. Cierre",
-  "pantalla": "«Vishing Detector» · «Muchas gracias.»",
+  "pantalla": "«Vishing Detector», solo: es la pantalla que queda durante las preguntas.",
   "pasos": [
    [
     {

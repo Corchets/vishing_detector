@@ -318,7 +318,7 @@ corta.)*
 
 **Mateo:** Ese aviso no decide por nosotros. Nos devuelve lo que estas llamadas nos quitan: un momento para dudar.
 
-*[`gracias` · «Vishing Detector» · «Muchas gracias.»]*
+*[`gracias` · «Vishing Detector», solo: es la pantalla que queda durante las preguntas.]*
 
 **Mateo:** Muchas gracias.
 
