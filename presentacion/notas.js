@@ -78,7 +78,7 @@ const NOTAS = {
    [
     {
      "o": "Mateo",
-     "t": "Hay muchas versiones, y los bancos y los organismos oficiales advierten sobre ellas: el familiar que tuvo un accidente,"
+     "t": "Hay muchas versiones, y tanto los bancos como los organismos oficiales advierten sobre ellas: el familiar que tuvo un accidente,"
     }
    ],
    [
@@ -108,7 +108,7 @@ const NOTAS = {
    [
     {
      "o": "Mateo",
-     "t": "Y no les pasa solo a los mayores: le puede pasar a cualquiera. Te llaman cuando no lo esperás, te ponen nervioso y tenés que decidir en el momento, mientras del otro lado te siguen hablando."
+     "t": "No les pasa solo a los mayores: le puede pasar a cualquiera. Te llaman cuando no lo esperás, te ponen nervioso y tenés que decidir en el momento, mientras del otro lado te siguen hablando."
     }
    ]
   ]
@@ -172,7 +172,7 @@ const NOTAS = {
    [
     {
      "o": "Luciano",
-     "t": "Cuando pensamos en inteligencia artificial, casi todos pensamos en un chat: le preguntás algo y te contesta. Pero ese mismo tipo de modelo puede leer una conversación mientras ocurre y ver hacia dónde va."
+     "t": "Cuando se habla de inteligencia artificial, casi todos pensamos en un chat: le preguntás algo y te contesta. Pero ese mismo tipo de modelo puede leer una conversación mientras ocurre y ver hacia dónde va."
     }
    ]
   ]
@@ -233,14 +233,14 @@ const NOTAS = {
    [
     {
      "o": "Luciano",
-     "t": "Y por último, avisa: cuando ese número llega a 0,3, aparece el aviso."
+     "t": "Y por último, avisa: cuando ese número llega a 0,3, salta el aviso."
     },
     {
      "n": "Sin clic, el aviso pasa a verse grande: anexo A."
     },
     {
      "o": "Luciano",
-     "t": "Esto es lo que ve la persona: el motivo y qué conviene hacer. El aviso no corta la llamada: solo lo sugiere."
+     "t": "Esto es lo que ve la persona: el motivo y qué conviene hacer. No corta la llamada: solo lo sugiere."
     }
    ]
   ]
@@ -252,7 +252,7 @@ const NOTAS = {
    [
     {
      "o": "Luciano",
-     "t": "¿Y cómo sabe qué buscar? En cada consulta, el modelo lee una instrucción fija, el system prompt, que escribimos a partir de las advertencias oficiales. Primero le explica ese abc: cómo se arma una estafa."
+     "t": "¿Y cómo sabe qué buscar? En cada consulta, el modelo lee una instrucción fija, el system prompt, que escribimos a partir de las advertencias oficiales. Primero le explica cómo se arma una estafa."
     }
    ],
    [
@@ -264,7 +264,7 @@ const NOTAS = {
    [
     {
      "o": "Luciano",
-     "t": "Y por último le aclara lo que no alcanza para sospechar: una llamada legítima también puede pedir tu nombre, avisarte de un problema u ofrecerte algo."
+     "t": "Y al final le aclara lo que no alcanza para sospechar: una llamada legítima también puede pedir tu nombre, avisarte de un problema u ofrecerte algo."
     }
    ]
   ]
@@ -276,7 +276,7 @@ const NOTAS = {
    [
     {
      "o": "Luciano",
-     "t": "Y para no avisar de más, el detector se activa solo cuando te llama un número que no tenés agendado."
+     "t": "Para no avisar de más, el detector se activa solo cuando te llama un número que no tenés agendado."
     },
     {
      "n": "Sin clic, aparece el número desconocido, con el detector escuchando."
@@ -297,7 +297,7 @@ const NOTAS = {
    [
     {
      "o": "Luciano",
-     "t": "Y lo pensamos como una función del teléfono, no como una app: Android e iOS solo le dan el audio de una llamada a lo que viene de fábrica. Por eso una protección así tiene que venir con el teléfono, y no depender de que alguien la pague."
+     "t": "Y lo pensamos como una función del teléfono, no como una app: Android e iOS solo le dan el audio de una llamada a lo que viene de fábrica. Por eso una protección así tiene que estar incluida en el teléfono, y no depender de que alguien la pague."
     },
     {
      "o": "Luciano",
@@ -331,7 +331,7 @@ const NOTAS = {
    [
     {
      "o": "Ignacio",
-     "t": "Una parte quedó guardada hasta el final, para probar el sistema con llamadas que nunca había visto."
+     "t": "Una parte quedó guardada hasta el final, para evaluar el sistema con llamadas que nunca había visto."
     }
    ]
   ]
@@ -362,7 +362,7 @@ const NOTAS = {
    [
     {
      "o": "Ignacio",
-     "t": "Llegar hasta acá nos llevó tres meses y más de setenta experimentos. De todo lo que probamos, cuatro cambios hicieron la diferencia."
+     "t": "Llegar hasta acá nos llevó tres meses y más de setenta experimentos. De todo lo que intentamos, cuatro cambios hicieron la diferencia."
     }
    ],
    [
@@ -410,7 +410,7 @@ const NOTAS = {
    [
     {
      "o": "Ignacio",
-     "t": "Con todo esto, el detector avisó en casi nueve de cada diez estafas,"
+     "t": "Con todo esto, el detector avisó en cerca de nueve de cada diez estafas,"
     }
    ],
    [
@@ -452,13 +452,13 @@ const NOTAS = {
    [
     {
      "o": "Evaristo",
-     "t": "¿Y dónde avisa de más? Sobre todo en llamadas de empresas a sus clientes, para ofrecerles algo o pedirles que confirmen datos,"
+     "t": "¿Y dónde se equivoca? Sobre todo en llamadas de empresas a sus clientes, para ofrecerles algo o pedirles que confirmen datos,"
     }
    ],
    [
     {
      "o": "Evaristo",
-     "t": "como las llamadas reales de la empresa de telecomunicaciones: ahí avisó en la mitad. Por la forma, se parecen a una estafa. Ese es el desafío que queda: avisar menos en esas llamadas sin dejar pasar las estafas."
+     "t": "como las llamadas reales de la empresa de telecomunicaciones: ahí avisó en la mitad. Por la forma, se parecen a una estafa. Ese es el desafío que queda: avisar menos ahí sin dejar pasar las estafas."
     }
    ]
   ]
@@ -542,7 +542,7 @@ const NOTAS = {
    [
     {
      "o": "Evaristo",
-     "t": "Para bajar ese requisito, se puede entrenar un modelo todavía más chico con las respuestas de uno más grande: en esta única tarea podría acercársele, y entraría en teléfonos más baratos."
+     "t": "Para bajar ese requisito, se puede entrenar un modelo todavía más chico con las respuestas de uno más grande: en esta única tarea podría rendir parecido, y funcionaría en teléfonos más baratos."
     }
    ]
   ]
