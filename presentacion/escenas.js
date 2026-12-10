@@ -546,19 +546,22 @@ ESCENAS.inmersion = (() => {
       }
       if (p === 2) {
         tl.to([s.ondas, ...s.lineasTr, s.pies.entra, s.pies.sale, s.pies.asr], { opacity: 0, duration: 0.4 }, inicio);
-        const pose = { duration: movimiento ? 1.45 : 0.01, ease: 'power3.inOut' };
-        const abrir = `${inicio}+=0.25`;
+        // Se abre y entra al procesador casi de corrido (la pausa está en data-sigue): la CPU tiene que quedar
+        // encendida mientras todavía se dice la frase, que es corta.
+        const pose = { duration: movimiento ? 1.2 : 0.01, ease: 'power3.inOut' };
+        const abrir = `${inicio}+=0.15`;
         tl.to([s.placa, s.trasera], { autoAlpha: 1, duration: 0.52 }, abrir);
         tl.to(s.iphone3d, { ...s.abierto, ...pose }, abrir);
         tl.to(s.giro, { ...s.giroAbierto, ...pose }, abrir);
         tl.to(s.frente, { ...s.frenteAbierto, '--canto': 1, ...pose }, abrir);
         tl.to(s.trasera, { ...s.traseraAbierta, ...pose }, abrir);
         tl.to(s.estudio, { opacity: 1, duration: 1.1 }, abrir);
-        tl.to(s.chip, { '--reflejo-chip': 1, duration: 0.7 }, `${inicio}+=0.95`);
-        tl.to(s.pies.dentro, { opacity: 1, duration: 0.65 }, `${inicio}+=0.65`);
+        tl.to(s.chip, { '--reflejo-chip': 1, duration: 0.7 }, `${inicio}+=0.6`);
+        tl.to(s.pies.dentro, { opacity: 1, duration: 0.5 }, `${inicio}+=0.4`);
       }
       if (p === 3) {
-        tl.to(s.pies.dentro, { opacity: 0, duration: 0.25 }, inicio);
+        // «Todo pasa dentro del teléfono» se queda mientras arranca el acercamiento, para que se llegue a leer.
+        tl.to(s.pies.dentro, { opacity: 0, duration: 0.25 }, `${inicio}+=0.35`);
 
         // El zoom toma como eje el A17 Pro del despiece y lleva ese punto al encapsulado.
         tl.set(s.camara, { transformOrigin: s.origenChip }, inicio);

@@ -191,16 +191,16 @@ const NOTAS = {
     },
     {
      "o": "Luciano",
-     "t": "un reconocedor de voz pasa a texto lo que dice cada uno. Para eso usamos Parakeet, de NVIDIA."
+     "t": "un reconocedor de voz pasa a texto lo que dice cada uno."
     }
    ],
    [
     {
-     "n": "El teléfono se abre en capas: «Todo pasa dentro del teléfono». Enseguida, sin clic, va al procesador del iPhone y se enciende la CPU."
+     "n": "El teléfono se abre en capas: «Todo pasa dentro del teléfono». Enseguida, sin clic, va al procesador del iPhone y a los tres segundos del clic se enciende la CPU."
     },
     {
      "o": "Luciano",
-     "t": "Ese reconocedor corre en la CPU del teléfono."
+     "t": "Para eso usamos Parakeet, de NVIDIA. Ese reconocedor corre en la CPU del teléfono."
     }
    ],
    [
