@@ -83,11 +83,12 @@ de pensar. A veces hasta tienen datos tuyos, y eso lo hace aún más creíble. T
 algo. Un código que te llegó por mensaje, los datos de tu tarjeta, una transferencia.
 
 *[`modalidades` · Tres frases, una por vez: «Abuela, soy yo, tuve un accidente» · «Le hablo de soporte técnico» ·
-«Te llegó un código de WhatsApp, ¿me lo pasás?». Al final, «Voces imitadas con inteligencia artificial».]*
+«Tengo un paquete a su nombre. ¿Me pasa el código que le llegó?». Al final, «Voces imitadas con inteligencia
+artificial».]*
 
 Hay muchas versiones: el familiar que tuvo un accidente, [→] el de soporte técnico que te pide instalar un programa,
-[→] el código de WhatsApp que te llegó «por error». [→] Y ahora se suma la inteligencia artificial: con unos segundos
-de audio pueden imitar la voz de quien quieran, hasta la de un familiar.
+[→] el del correo que te pide un código para entregarte un paquete. [→] Y ahora se suma la inteligencia artificial:
+con unos segundos de audio pueden imitar la voz de quien quieran, hasta la de un familiar.
 
 *[`cualquiera` · «Le puede pasar a cualquiera.»]*
 

@@ -73,7 +73,7 @@ const NOTAS = {
  },
  "modalidades": {
   "bloque": "3. Cómo te estafan",
-  "pantalla": "Tres frases, una por vez: «Abuela, soy yo, tuve un accidente» · «Le hablo de soporte técnico» · «Te llegó un código de WhatsApp, ¿me lo pasás?». Al final, «Voces imitadas con inteligencia artificial».",
+  "pantalla": "Tres frases, una por vez: «Abuela, soy yo, tuve un accidente» · «Le hablo de soporte técnico» · «Tengo un paquete a su nombre. ¿Me pasa el código que le llegó?». Al final, «Voces imitadas con inteligencia artificial».",
   "pasos": [
    [
     {
@@ -90,7 +90,7 @@ const NOTAS = {
    [
     {
      "o": "Mateo",
-     "t": "el código de WhatsApp que te llegó «por error»."
+     "t": "el del correo que te pide un código para entregarte un paquete."
     }
    ],
    [
