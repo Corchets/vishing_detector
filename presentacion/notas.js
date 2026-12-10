@@ -191,7 +191,7 @@ const NOTAS = {
     },
     {
      "o": "Luciano",
-     "t": "un reconocedor de voz pasa a texto lo que dice cada uno. Usamos Parakeet, de NVIDIA."
+     "t": "un reconocedor de voz pasa a texto lo que dice cada uno. Para eso usamos Parakeet, de NVIDIA."
     }
    ],
    [
@@ -200,7 +200,7 @@ const NOTAS = {
     },
     {
      "o": "Luciano",
-     "t": "Ese reconocedor, el ASR, corre en la CPU del teléfono."
+     "t": "Ese reconocedor corre en la CPU del teléfono."
     }
    ],
    [
