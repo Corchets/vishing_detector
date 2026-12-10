@@ -1173,8 +1173,21 @@ body.sin-cursor { cursor: none; }
   bottom: auto;
   width: 590px;
   text-align: left;
+  font-size: 42px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: var(--texto);
+}
+
+/* El nombre va tan grande como las frases: es lo que se dice justo después, ya con el teléfono abierto. */
+#inmersion .p-asr span {
+  display: block;
+  margin-bottom: 6px;
   font-size: 30px;
-  line-height: 1.25;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--gris);
 }
 
 #inmersion .p-dentro,
@@ -1327,10 +1340,19 @@ body.sin-cursor { cursor: none; }
   letter-spacing: -0.04em;
 }
 
+/* El nombre del modelo va en su propio renglón: al pasar de la CPU a la GPU es lo que se ve cambiar. */
+.llamador .modelo {
+  margin-top: 14px;
+  font-size: 54px;
+  font-weight: 650;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+}
+
 .llamador .detalle {
-  margin-top: 12px;
+  margin-top: 10px;
   font-size: 44px;
-  color: #e6e6ea;
+  color: var(--texto-2);
   line-height: 1.18;
   text-wrap: pretty;
 }

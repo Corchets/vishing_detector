@@ -132,19 +132,20 @@ quién lo dijo («¿Hola?», «Buenas tardes, ¿hablo con la señora Marta Ruiz?
 procesador, el modelo leyendo la llamada y el aviso. En esta escena cada clic mueve la pantalla entre uno y seis
 segundos: se aprieta y se habla encima.]*
 
-El sistema hace tres cosas. Primero, escucha: *(sin clic, del otro lado del teléfono sale el texto y, al final, el
-nombre del reconocedor)* un reconocedor de voz pasa a texto lo que dice cada uno.
+El sistema hace tres cosas. Primero, escucha: *(sin clic, del otro lado del teléfono sale el texto, con el nombre
+del reconocedor debajo)* un reconocedor de voz pasa a texto lo que dice cada uno.
 
 [→] *(El teléfono se abre en capas: «Todo pasa dentro del teléfono». Enseguida, sin clic, va al procesador del iPhone
-y a los tres segundos del clic se enciende la CPU.)* Para eso usamos Parakeet, de NVIDIA. Ese reconocedor corre en la
-CPU del teléfono.
+y a los tres segundos del clic se enciende la CPU, con «Parakeet, de NVIDIA» al lado.)* Ese reconocedor corre en la
+CPU del teléfono. El que elegimos es Parakeet, de NVIDIA.
 
-[→] *(Se enciende la GPU.)* Después, lee. En la GPU corre un modelo de lenguaje.
+[→] *(Se enciende la GPU, con «Gemma 4 E4B, de Google» al lado.)* Después, lee. El texto que deja el reconocedor pasa
+a un modelo de lenguaje, que corre en la GPU.
 
 [→] *(Entra al modelo. Aparecen «¿Hola?» y «Buenas tardes, ¿hablo con la señora Marta Ruiz?», sin sonido, y a los
-cuatro segundos el medidor marca 0,1.)* Cada vez que quien llama termina de hablar, lee toda la conversación hasta
-ese momento y responde con un solo número, entre cero y uno, que significa qué tan probable es que sea una estafa. Con el saludo de
-la llamada del principio nos da 0,1: que sepan su nombre todavía no dice nada.
+cuatro segundos el medidor marca 0,1.)* A medida que avanza la llamada, lee toda la conversación hasta ese momento
+y responde con un solo número, entre cero y uno, que significa qué tan probable es que sea una estafa. Con el saludo
+de la llamada del principio nos da 0,1: que sepan su nombre todavía no dice nada.
 
 [→] *(Aparecen «Sí, ¿quién habla?» y «La llamo del banco. Hubo un problema con su cuenta y necesito confirmar unos
 datos con usted». El medidor pasa el umbral y se resaltan las tres partes de la frase.)* Pero con la frase siguiente

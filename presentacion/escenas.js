@@ -399,8 +399,8 @@ ESCENAS.inmersion = (() => {
 
       // La alternativa con scroll también arma esta escena con el mismo código.
       [s.chipRotulo, s.llCpu, s.llGpu].forEach((nodo) => nodo.removeAttribute('style'));
-      s.llCpu.innerHTML = '<div class="titulo">CPU</div><div class="detalle">Parakeet, de NVIDIA, convierte la llamada en texto.</div><div class="especificacion">2 núcleos de rendimiento · 4 de eficiencia</div>';
-      s.llGpu.innerHTML = '<div class="titulo">GPU</div><div class="detalle">Gemma 4 E4B, de Google, lee la conversación con Metal.</div><div class="especificacion">6 núcleos</div>';
+      s.llCpu.innerHTML = '<div class="titulo">CPU</div><div class="modelo">Parakeet, de NVIDIA</div><div class="detalle">Convierte la llamada en texto.</div><div class="especificacion">2 núcleos de rendimiento · 4 de eficiencia</div>';
+      s.llGpu.innerHTML = '<div class="titulo">GPU</div><div class="modelo">Gemma 4 E4B, de Google</div><div class="detalle">Lee la conversación, con Metal.</div><div class="especificacion">6 núcleos</div>';
 
       // Las láminas representan el procesamiento de forma esquemática.
       const red = el.querySelector('.red svg');
@@ -531,8 +531,10 @@ ESCENAS.inmersion = (() => {
       }
       if (p === 1) {
         // La voz sigue entrando por un lado y por el otro sale el texto: cada palabra asoma desde el borde del
-        // teléfono, con quién la dijo. Al final, quién lo escribe.
+        // teléfono, con quién la dijo. Debajo, quién lo escribe: entra al principio, cuando se dice «un reconocedor
+        // de voz», porque el clic que sigue llega apenas termina la frase.
         tl.to(s.pies.sale, { opacity: 1, duration: 0.5 }, inicio);
+        tl.to(s.pies.asr, { opacity: 1, duration: 0.6 }, `${inicio}+=0.3`);
         let t = 0.3;
         s.lineasTr.forEach((linea, k) => {
           const palabras = s.palabrasTr[k];
@@ -542,7 +544,6 @@ ESCENAS.inmersion = (() => {
             `${inicio}+=${t + 0.15}`);
           t += 0.15 + palabras.length * 0.11 + 0.45;
         });
-        tl.to(s.pies.asr, { opacity: 1, duration: 0.6 }, `${inicio}+=${t}`);
       }
       if (p === 2) {
         tl.to([s.ondas, ...s.lineasTr, s.pies.entra, s.pies.sale, s.pies.asr], { opacity: 0, duration: 0.4 }, inicio);

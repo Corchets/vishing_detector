@@ -187,7 +187,7 @@ const NOTAS = {
      "t": "El sistema hace tres cosas. Primero, escucha:"
     },
     {
-     "n": "sin clic, del otro lado del teléfono sale el texto y, al final, el nombre del reconocedor"
+     "n": "sin clic, del otro lado del teléfono sale el texto, con el nombre del reconocedor debajo"
     },
     {
      "o": "Luciano",
@@ -196,20 +196,20 @@ const NOTAS = {
    ],
    [
     {
-     "n": "El teléfono se abre en capas: «Todo pasa dentro del teléfono». Enseguida, sin clic, va al procesador del iPhone y a los tres segundos del clic se enciende la CPU."
+     "n": "El teléfono se abre en capas: «Todo pasa dentro del teléfono». Enseguida, sin clic, va al procesador del iPhone y a los tres segundos del clic se enciende la CPU, con «Parakeet, de NVIDIA» al lado."
     },
     {
      "o": "Luciano",
-     "t": "Para eso usamos Parakeet, de NVIDIA. Ese reconocedor corre en la CPU del teléfono."
+     "t": "Ese reconocedor corre en la CPU del teléfono. El que elegimos es Parakeet, de NVIDIA."
     }
    ],
    [
     {
-     "n": "Se enciende la GPU."
+     "n": "Se enciende la GPU, con «Gemma 4 E4B, de Google» al lado."
     },
     {
      "o": "Luciano",
-     "t": "Después, lee. En la GPU corre un modelo de lenguaje."
+     "t": "Después, lee. El texto que deja el reconocedor pasa a un modelo de lenguaje, que corre en la GPU."
     }
    ],
    [
@@ -218,7 +218,7 @@ const NOTAS = {
     },
     {
      "o": "Luciano",
-     "t": "Cada vez que quien llama termina de hablar, lee toda la conversación hasta ese momento y responde con un solo número, entre cero y uno, que significa qué tan probable es que sea una estafa. Con el saludo de la llamada del principio nos da 0,1: que sepan su nombre todavía no dice nada."
+     "t": "A medida que avanza la llamada, lee toda la conversación hasta ese momento y responde con un solo número, entre cero y uno, que significa qué tan probable es que sea una estafa. Con el saludo de la llamada del principio nos da 0,1: que sepan su nombre todavía no dice nada."
     }
    ],
    [
